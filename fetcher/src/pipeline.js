@@ -13,6 +13,7 @@ export const DEFAULTS = {
   foreignOnlyFactor: 0.6,    // world story no Indian outlet covered: likely less relevant to Indian readers
   topicSimilarity: 0.18,     // looser than `similarity`: different articles on the same broad topic
   maxPerTopic: 2,            // e.g. at most 2 stories about the same Bill
+  trendingMinStories: 3,     // a headline word in this many stories counts as a trending topic
   summaryWords: 60,
 };
 
@@ -83,6 +84,12 @@ const STOP = new Set(('a an the and or but of to in on at for from by with as is
   'it its this that these those after before over under into about amid against says said say will would could ' +
   'new latest live updates update news today india indian his her their they he she we you i not no more than up ' +
   'out what why how who when where all also can may first two three one per cent percent').split(' '));
+
+// Common headline words that don't identify a topic on their own.
+const GENERIC = new Set(('government minister ministers court supreme police state states party union report ' +
+  'talks record years crore lakh people world global national country countries chief leader leaders ' +
+  'centre central public delhi official officials amid calls seeks urges plans scheme issue issues ' +
+  'meeting first major announce announced likely second third month week since under').split(' '));
 
 export function tokens(text) {
   return text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
@@ -194,13 +201,24 @@ export function selectBalanced(stories, opts = DEFAULTS) {
   const sorted = [...stories].sort((a, b) => b.score - a.score);
   const vecs = new Map(vectorize(sorted.map((s) => ({ title: s.title, summary: s.summary })))
     .map((v, i) => [sorted[i], v]));
+
+  // Trending terms: distinctive words that appear in several of today's headlines (e.g. "delimitation").
+  // Two stories sharing one are on the same topic, even if the rest of the wording differs.
+  const titleTerms = new Map(sorted.map((s) => [s, new Set(tokens(s.title).filter((t) => t.length >= 5 && !GENERIC.has(t)))]));
+  const df = new Map();
+  titleTerms.forEach((set) => set.forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+  const topicTerms = new Map([...titleTerms].map(([s, set]) => [s, [...set].filter((t) => df.get(t) >= opts.trendingMinStories)]));
+  const sharesTopic = (a, b) =>
+    cosine(vecs.get(a), vecs.get(b)) >= opts.topicSimilarity ||
+    topicTerms.get(a).some((t) => topicTerms.get(b).includes(t));
+
   const counts = {};
   const picked = [];
   for (const s of sorted) {
     if (picked.length >= opts.maxStories) break;
     const cap = Math.max(1, Math.floor((opts.categoryCap[s.category] ?? opts.categoryCap.default) * opts.maxStories));
     if ((counts[s.category] || 0) >= cap) continue;
-    const sameTopic = picked.filter((p) => cosine(vecs.get(p), vecs.get(s)) >= opts.topicSimilarity).length;
+    const sameTopic = picked.filter((p) => sharesTopic(p, s)).length;
     if (sameTopic >= opts.maxPerTopic) continue;
     counts[s.category] = (counts[s.category] || 0) + 1;
     picked.push(s);

@@ -117,3 +117,16 @@ test('a world story no Indian outlet covered ranks below one that Indian outlets
 test('catches spurious liquor deaths as noise', () => {
   assert.ok(isNoise(item({ src: 'a', title: 'Seven people die after allegedly consuming spurious liquor in Odisha' })));
 });
+
+test('treats stories sharing a trending headline word as one topic', () => {
+  const items = [
+    item({ src: 'a', title: 'Delimitation Bill: how the numbers stack up in the Upper House' }),
+    item({ src: 'b', title: 'RJD chief fumes over cross-voting on delimitation' }),
+    item({ src: 'c', title: 'Court declines to restrain former MPs from voting on delimitation' }),
+    item({ src: 'd', title: 'How the Lok Sabha voted on delimitation in December' }),
+    item({ src: 'e', title: 'ISRO readies Gaganyaan crew module for uncrewed test flight' }),
+  ];
+  const { stories } = run(items, { now: NOW });
+  assert.equal(stories.filter((s) => /delimitation/i.test(s.title)).length, 2);
+  assert.ok(stories.some((s) => /ISRO/.test(s.title)));
+});
