@@ -4,6 +4,8 @@ A news app that shows only the news worth knowing from the last 24 hours: what's
 
 Shortly finds and ranks the news itself. No AI service or paid news API is involved.
 
+**Open the app:** https://apexbharat.github.io/Shortly/ (install it to your home screen from the browser).
+
 ## How it works
 
 1. **Collect.** Every hour, a GitHub Actions job reads RSS feeds from credible outlets listed in [`fetcher/sources.json`](fetcher/sources.json). Only items from the last 24 hours are kept.
@@ -20,6 +22,21 @@ npm install
 npm test
 npm run fetch        # writes ../data/news.json and ../data/report.json
 ```
+
+## Run the app locally
+
+```bash
+cd app
+npm install
+npm run dev          # http://localhost:5173, reads the live news.json
+npm run build && npm run preview   # production build with offline support
+```
+
+Swipe up and down (or use the arrow keys) to move between stories. Tap a category to filter. The app works offline and can be installed to the home screen.
+
+## Deploy
+
+`.github/workflows/deploy-app.yml` tests and builds `app/` and publishes it to GitHub Pages whenever `app/` changes on `main` (or run it by hand from the Actions tab). The repository's Pages source must be set to GitHub Actions.
 
 ## Tuning
 
