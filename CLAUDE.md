@@ -17,6 +17,7 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
   - `src/pipeline.js` 24h window, dedupe, noise flag, classify, TF-IDF clustering, scoring, balanced selection (`DEFAULTS` holds all tuning knobs)
   - `src/feeds.js` RSS 2.0 / Atom / RDF parsing
   - `test/` node:test unit tests: `npm test`
+- `.github/workflows/deploy-app.yml` tests, builds `app/` (base path from Pages) and deploys to GitHub Pages on app changes to `main`.
 - `.github/workflows/fetch-news.yml` runs hourly at :17 and on manual dispatch; force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
 - `app/` React + Vite PWA (plain JSX). `npm run dev`, `npm run build`, `npm test`.
   - `src/news.js` feed URL, fetch, normalize, saved copy in localStorage, formatting (unit tested)
@@ -51,8 +52,8 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 ## Next steps
 
 1. ~~App~~ done: swipe cards, category filter, offline, install.
-2. **Deploy (next):** build with `BASE_PATH=/shortly/`. GitHub Actions workflow builds `app/` and deploys to GitHub Pages.
-3. **Tune:** review a few days of `report.json` and results; adjust rules and weights.
+2. ~~Deploy~~ `.github/workflows/deploy-app.yml` builds `app/` and publishes to Pages on app changes to `main` (Pages source: GitHub Actions). Site: https://apexbharat.github.io/Shortly/
+3. **Tune (next):** review a few days of `report.json` and results; adjust rules and weights.
 
 ## Known issues
 
