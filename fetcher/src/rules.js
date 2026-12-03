@@ -10,6 +10,7 @@ export const NOISE_WORDS = [
   'robbery', 'robbed', 'theft', 'thief', 'thieves', 'stolen', 'burglary', 'looted', 'chain snatching',
   'kidnap', 'kidnapped', 'kidnapping', 'abducted', 'abduction', 'extortion', 'dowry',
   'lynched', 'lynching', 'honour killing', 'body found', 'bodies found', 'dead body', 'decomposed',
+  'seizes', 'seized', 'drug haul', 'narcotics', 'ganja', 'smuggling', 'smuggled', 'graffiti',
   'strangled', 'acid attack', 'gangster', 'goons', 'arrested for killing', 'held for killing',
   // accidents & tragedy
   'accident', 'mishap', 'road crash', 'car crash', 'bus crash', 'truck crash', 'collided', 'collision',

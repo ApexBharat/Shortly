@@ -116,6 +116,7 @@ test('a world story no Indian outlet covered ranks below one that Indian outlets
 
 test('catches spurious liquor deaths as noise', () => {
   assert.ok(isNoise(item({ src: 'a', title: 'Seven people die after allegedly consuming spurious liquor in Odisha' })));
+  assert.ok(isNoise(item({ src: 'a', title: 'Kochi City DANSAF seizes 118 suspected LSD stamps, arrests two' })));
 });
 
 test('treats stories sharing a trending headline word as one topic', () => {
