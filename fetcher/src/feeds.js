@@ -77,6 +77,7 @@ export function parseFeed(xml, source) {
       sourceId: source.id,
       sourceName: source.name,
       region: source.region,
+      foreign: Boolean(source.foreign),
       weight: source.weight ?? 0.8,
       categoryHint: source.category || null,
       title: stripHtml(text(raw.title)),

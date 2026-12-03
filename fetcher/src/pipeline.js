@@ -10,6 +10,9 @@ export const DEFAULTS = {
     politics: 0.2, world: 0.3, sports: 0.1, default: 0.25,
   },
   freshnessHalfLifeHours: 12,
+  foreignOnlyFactor: 0.6,    // world story no Indian outlet covered: likely less relevant to Indian readers
+  topicSimilarity: 0.18,     // looser than `similarity`: different articles on the same broad topic
+  maxPerTopic: 2,            // e.g. at most 2 stories about the same Bill
   summaryWords: 60,
 };
 
@@ -167,6 +170,7 @@ export function buildStory(group, now, opts = DEFAULTS) {
     .sort((a, b) => b.weight - a.weight || b.summary.length - a.summary.length)[0] || lead;
 
   const noisy = group.filter((it) => it.noise).length > group.length / 2;
+  const indianCoverage = outlets.some((it) => !it.foreign);
 
   return {
     id: canonicalUrl(lead.link).replace(/[^a-z0-9]+/gi, '-').slice(-60),
@@ -181,18 +185,23 @@ export function buildStory(group, now, opts = DEFAULTS) {
     sourceCount: outlets.length,
     noisy,
     // Coverage matters most: log keeps 10 outlets from swamping everything else.
-    score: Number((Math.log2(1 + coverage) * (0.55 + 0.45 * freshness)).toFixed(4)),
+    score: Number((Math.log2(1 + coverage) * (0.55 + 0.45 * freshness)
+      * (indianCoverage ? 1 : opts.foreignOnlyFactor)).toFixed(4)),
   };
 }
 
 export function selectBalanced(stories, opts = DEFAULTS) {
   const sorted = [...stories].sort((a, b) => b.score - a.score);
+  const vecs = new Map(vectorize(sorted.map((s) => ({ title: s.title, summary: s.summary })))
+    .map((v, i) => [sorted[i], v]));
   const counts = {};
   const picked = [];
   for (const s of sorted) {
     if (picked.length >= opts.maxStories) break;
     const cap = Math.max(1, Math.floor((opts.categoryCap[s.category] ?? opts.categoryCap.default) * opts.maxStories));
     if ((counts[s.category] || 0) >= cap) continue;
+    const sameTopic = picked.filter((p) => cosine(vecs.get(p), vecs.get(s)) >= opts.topicSimilarity).length;
+    if (sameTopic >= opts.maxPerTopic) continue;
     counts[s.category] = (counts[s.category] || 0) + 1;
     picked.push(s);
   }

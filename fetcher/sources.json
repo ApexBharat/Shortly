@@ -1,8 +1,6 @@
 {
-  "_comment": "Credible outlets Shortly reads every run. weight = trust (0.5-1.0); a story covered by many high-weight sources ranks higher. category is a hint used when a story's own words don't make it clear.",
+  "_comment": "Credible outlets Shortly reads every run. weight = trust (0.5-1.0); a story covered by many high-weight sources ranks higher. foreign = outlet based outside India (stories only foreign outlets cover rank lower). category is a hint used when a story's own words don't make it clear.",
   "sources": [
-    { "id": "pib", "name": "PIB (Govt of India)", "region": "india", "weight": 0.9, "category": "governance", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" },
-
     { "id": "thehindu-national", "name": "The Hindu", "region": "india", "weight": 1.0, "url": "https://www.thehindu.com/news/national/feeder/default.rss" },
     { "id": "thehindu-business", "name": "The Hindu", "region": "india", "weight": 1.0, "category": "economy", "url": "https://www.thehindu.com/business/feeder/default.rss" },
     { "id": "thehindu-scitech", "name": "The Hindu", "region": "india", "weight": 1.0, "category": "science-tech", "url": "https://www.thehindu.com/sci-tech/feeder/default.rss" },
@@ -21,13 +19,12 @@
     { "id": "mint", "name": "Mint", "region": "india", "weight": 0.9, "category": "economy", "url": "https://www.livemint.com/rss/news" },
     { "id": "et-economy", "name": "Economic Times", "region": "india", "weight": 0.85, "category": "economy", "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms" },
     { "id": "scroll", "name": "Scroll", "region": "india", "weight": 0.8, "url": "https://feeds.feedburner.com/ScrollinArticles.rss" },
-    { "id": "dte", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/rss/india" },
 
-    { "id": "bbc-india", "name": "BBC", "region": "india", "weight": 1.0, "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml" },
-    { "id": "bbc-world", "name": "BBC", "region": "world", "weight": 1.0, "category": "world", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
-    { "id": "bbc-science", "name": "BBC", "region": "world", "weight": 1.0, "category": "science-tech", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
-    { "id": "guardian-world", "name": "The Guardian", "region": "world", "weight": 0.95, "category": "world", "url": "https://www.theguardian.com/world/rss" },
-    { "id": "aljazeera", "name": "Al Jazeera", "region": "world", "weight": 0.85, "category": "world", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
-    { "id": "dw", "name": "DW", "region": "world", "weight": 0.9, "category": "world", "url": "https://rss.dw.com/rdf/rss-en-world" }
+    { "id": "bbc-india", "name": "BBC", "foreign": true, "region": "india", "weight": 1.0, "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml" },
+    { "id": "bbc-world", "name": "BBC", "foreign": true, "region": "world", "weight": 1.0, "category": "world", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "id": "bbc-science", "name": "BBC", "foreign": true, "region": "world", "weight": 1.0, "category": "science-tech", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+    { "id": "guardian-world", "name": "The Guardian", "foreign": true, "region": "world", "weight": 0.95, "category": "world", "url": "https://www.theguardian.com/world/rss" },
+    { "id": "aljazeera", "name": "Al Jazeera", "foreign": true, "region": "world", "weight": 0.85, "category": "world", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "id": "dw", "name": "DW", "foreign": true, "region": "world", "weight": 0.9, "category": "world", "url": "https://rss.dw.com/rdf/rss-en-world" }
   ]
 }

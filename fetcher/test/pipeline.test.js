@@ -6,7 +6,7 @@ import { isNoise, classify, cluster, run, truncateWords, canonicalUrl } from '..
 const NOW = Date.parse('2026-12-03T08:00:00Z');
 const hoursAgo = (h) => new Date(NOW - h * 36e5);
 const item = (o) => ({
-  sourceId: o.src, sourceName: o.src, region: o.region || 'india', weight: o.weight ?? 1,
+  sourceId: o.src, sourceName: o.src, region: o.region || 'india', foreign: !!o.foreign, weight: o.weight ?? 1,
   categoryHint: o.hint || null, title: o.title, summary: o.summary || '', link: o.link || `https://${o.src}.com/${encodeURIComponent(o.title)}`,
   image: null, feedCategories: [], publishedAt: o.at ?? hoursAgo(2),
 });
@@ -90,4 +90,30 @@ test('a very widely covered noisy story still gets through', () => {
 test('helpers', () => {
   assert.equal(canonicalUrl('https://www.x.com/a/?utm_source=rss#top'), 'x.com/a');
   assert.equal(truncateWords('one two three four', 2), 'one two…');
+});
+
+test('keeps at most two stories on the same topic', () => {
+  const items = [
+    ...['a', 'b', 'c'].map((s) => item({ src: s, title: 'Delimitation Bill passed in Rajya Sabha after long debate' })),
+    ...['d', 'e'].map((s) => item({ src: s, title: 'Opposition walks out over Delimitation Bill vote in Rajya Sabha' })),
+    ...['f', 'g'].map((s) => item({ src: s, title: 'Delimitation Bill: MPs cross-vote in Rajya Sabha, party seeks details' })),
+    item({ src: 'h', title: 'RBI keeps repo rate unchanged amid inflation worries' }),
+  ];
+  const { stories } = run(items, { now: NOW, similarity: 0.9 }); // force separate clusters
+  assert.equal(stories.filter((s) => /Delimitation/.test(s.title)).length, 2);
+  assert.ok(stories.some((s) => /RBI/.test(s.title)));
+});
+
+test('a world story no Indian outlet covered ranks below one that Indian outlets covered', () => {
+  const items = [
+    ...['The Guardian', 'Al Jazeera'].map((s) => item({ src: s, region: 'world', foreign: true, title: 'Paraguay charges former first lady with laundering cash' })),
+    item({ src: 'The Hindu', region: 'world', title: 'India and EU hold trade talks on tariffs in Brussels' }),
+    item({ src: 'BBC', region: 'world', foreign: true, title: 'India and EU hold trade talks on tariffs in Brussels' }),
+  ];
+  const { stories } = run(items, { now: NOW });
+  assert.match(stories[0].title, /India and EU/);
+});
+
+test('catches spurious liquor deaths as noise', () => {
+  assert.ok(isNoise(item({ src: 'a', title: 'Seven people die after allegedly consuming spurious liquor in Odisha' })));
 });

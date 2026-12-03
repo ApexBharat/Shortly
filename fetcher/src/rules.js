@@ -15,6 +15,7 @@ export const NOISE_WORDS = [
   'accident', 'mishap', 'road crash', 'car crash', 'bus crash', 'truck crash', 'collided', 'collision',
   'overturned', 'drowned', 'drowns', 'drowning', 'electrocuted', 'charred', 'fire breaks out', 'blaze',
   'suicide', 'dies by suicide', 'ends life', 'found dead', 'falls to death', 'run over', 'hit-and-run',
+  'spurious liquor', 'hooch', 'die after', 'dies after', 'died after',
   'wall collapse', 'building collapse', 'stray dog', 'dog bite', 'snakebite', 'mauled',
   // gossip & soft news
   'bollywood', 'tollywood', 'celebrity', 'actress', 'actor', 'box office', 'trailer', 'bigg boss',
