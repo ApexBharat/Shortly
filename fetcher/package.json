@@ -1,0 +1,13 @@
+{
+  "name": "shortly-fetcher",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "fetch": "node src/index.js"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  }
+}

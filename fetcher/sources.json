@@ -1,0 +1,33 @@
+{
+  "_comment": "Credible outlets Shortly reads every run. weight = trust (0.5-1.0); a story covered by many high-weight sources ranks higher. category is a hint used when a story's own words don't make it clear.",
+  "sources": [
+    { "id": "pib", "name": "PIB (Govt of India)", "region": "india", "weight": 0.9, "category": "governance", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" },
+
+    { "id": "thehindu-national", "name": "The Hindu", "region": "india", "weight": 1.0, "url": "https://www.thehindu.com/news/national/feeder/default.rss" },
+    { "id": "thehindu-business", "name": "The Hindu", "region": "india", "weight": 1.0, "category": "economy", "url": "https://www.thehindu.com/business/feeder/default.rss" },
+    { "id": "thehindu-scitech", "name": "The Hindu", "region": "india", "weight": 1.0, "category": "science-tech", "url": "https://www.thehindu.com/sci-tech/feeder/default.rss" },
+    { "id": "thehindu-world", "name": "The Hindu", "region": "world", "weight": 1.0, "category": "world", "url": "https://www.thehindu.com/news/international/feeder/default.rss" },
+
+    { "id": "ie-india", "name": "Indian Express", "region": "india", "weight": 1.0, "url": "https://indianexpress.com/section/india/feed/" },
+    { "id": "ie-business", "name": "Indian Express", "region": "india", "weight": 1.0, "category": "economy", "url": "https://indianexpress.com/section/business/feed/" },
+    { "id": "ie-tech", "name": "Indian Express", "region": "india", "weight": 1.0, "category": "science-tech", "url": "https://indianexpress.com/section/technology/feed/" },
+    { "id": "ie-world", "name": "Indian Express", "region": "world", "weight": 1.0, "category": "world", "url": "https://indianexpress.com/section/world/feed/" },
+
+    { "id": "ht-india", "name": "Hindustan Times", "region": "india", "weight": 0.85, "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml" },
+    { "id": "ht-business", "name": "Hindustan Times", "region": "india", "weight": 0.85, "category": "economy", "url": "https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml" },
+
+    { "id": "toi-india", "name": "Times of India", "region": "india", "weight": 0.75, "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms" },
+    { "id": "ndtv-india", "name": "NDTV", "region": "india", "weight": 0.85, "url": "https://feeds.feedburner.com/ndtvnews-india-news" },
+    { "id": "mint", "name": "Mint", "region": "india", "weight": 0.9, "category": "economy", "url": "https://www.livemint.com/rss/news" },
+    { "id": "et-economy", "name": "Economic Times", "region": "india", "weight": 0.85, "category": "economy", "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms" },
+    { "id": "scroll", "name": "Scroll", "region": "india", "weight": 0.8, "url": "https://feeds.feedburner.com/ScrollinArticles.rss" },
+    { "id": "dte", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/rss/india" },
+
+    { "id": "bbc-india", "name": "BBC", "region": "india", "weight": 1.0, "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml" },
+    { "id": "bbc-world", "name": "BBC", "region": "world", "weight": 1.0, "category": "world", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "id": "bbc-science", "name": "BBC", "region": "world", "weight": 1.0, "category": "science-tech", "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml" },
+    { "id": "guardian-world", "name": "The Guardian", "region": "world", "weight": 0.95, "category": "world", "url": "https://www.theguardian.com/world/rss" },
+    { "id": "aljazeera", "name": "Al Jazeera", "region": "world", "weight": 0.85, "category": "world", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "id": "dw", "name": "DW", "region": "world", "weight": 0.9, "category": "world", "url": "https://rss.dw.com/rdf/rss-en-world" }
+  ]
+}

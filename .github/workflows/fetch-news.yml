@@ -1,0 +1,55 @@
+name: Fetch news
+
+# Every hour: read the feeds, rank the last 24 hours of news,
+# and publish data/news.json to the `data` branch for the app to read.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fetcher/package-lock.json
+
+      - name: Install
+        working-directory: fetcher
+        run: npm ci
+
+      - name: Test
+        working-directory: fetcher
+        run: npm test
+
+      - name: Fetch and rank news
+        working-directory: fetcher
+        env:
+          SHORTLY_OUT_DIR: ${{ runner.temp }}/out
+        run: npm run fetch
+
+      - name: Publish to data branch
+        env:
+          OUT: ${{ runner.temp }}/out
+        run: |
+          mkdir -p "$RUNNER_TEMP/data-branch" && cd "$RUNNER_TEMP/data-branch"
+          git init -q -b data
+          mkdir -p data && cp "$OUT"/*.json data/
+          git add data
+          git -c user.name="shortly-bot" -c user.email="shortly-bot@users.noreply.github.com" \
+            commit -q -m "News update $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Single-commit branch: history stays tiny no matter how often this runs.
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
