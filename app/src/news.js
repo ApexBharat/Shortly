@@ -4,10 +4,12 @@ export const NEWS_URL =
   import.meta.env?.VITE_NEWS_URL ||
   'https://raw.githubusercontent.com/ApexBharat/shortly/data/data/news.json';
 
+// Resolves to { news, fromCache }. fromCache is true when the service worker
+// answered from its cache because the network was down or too slow.
 export async function fetchNews(url = NEWS_URL) {
   const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`News feed returned HTTP ${res.status}`);
-  return normalize(await res.json());
+  return { news: normalize(await res.json()), fromCache: res.headers.get('X-Shortly-From-Cache') === '1' };
 }
 
 // Defensive: keep only stories with the fields a card needs, so one bad item
@@ -87,4 +89,32 @@ export function categoryOptions(news) {
       .filter((k) => counts[k])
       .map((k) => ({ key: k, label: news.categories[k] || k, count: counts[k] })),
   ];
+}
+
+// Last good feed, so the app opens instantly and still works offline.
+const CACHE_KEY = 'shortly:news';
+
+export function loadSavedNews(storage = globalThis.localStorage) {
+  try {
+    const raw = storage?.getItem(CACHE_KEY);
+    return raw ? normalize(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveNews(news, storage = globalThis.localStorage) {
+  try {
+    storage?.setItem(CACHE_KEY, JSON.stringify(news));
+  } catch {
+    /* quota or private mode: the service worker cache still has it */
+  }
+}
+
+// Keep whichever feed is newer (a slow network reply can be older than what we show).
+// On a tie keep the one on screen, so the reader isn't moved.
+export function newer(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  return Date.parse(b.generatedAt || 0) > Date.parse(a.generatedAt || 0) ? b : a;
 }

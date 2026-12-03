@@ -18,7 +18,12 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
   - `src/feeds.js` RSS 2.0 / Atom / RDF parsing
   - `test/` node:test unit tests: `npm test`
 - `.github/workflows/fetch-news.yml` runs hourly at :17 and on manual dispatch; force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
-- `app/` (to build next) React + Vite PWA.
+- `app/` React + Vite PWA (plain JSX). `npm run dev`, `npm run build`, `npm test`.
+  - `src/news.js` feed URL, fetch, normalize, saved copy in localStorage, formatting (unit tested)
+  - `src/App.jsx` scroll-snap feed (one card per screen), category filter, offline/stale bar, refresh on return
+  - `src/Card.jsx` one story; image flexes so text never clips; category-coloured fallback if the image fails
+  - `src/pwa.js` service worker registration (updates apply when the app is in the background), image warming
+  - `vite.config.js` manifest and Workbox caching: news.json network-first (cache answers tagged `X-Shortly-From-Cache`), images cache-first. `BASE_PATH` env sets the Pages base (e.g. `/shortly/`).
 
 ## Ranking in one paragraph
 
@@ -45,14 +50,15 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 
 ## Next steps
 
-1. **App (next):** React + Vite PWA in `app/`. InShorts-style full-screen cards, swipe up/down to move between stories. Each card: image, headline, summary, category chip, "Covered by N outlets" with source names, "Read full story" link. Category filter. Works offline (service worker caches the last news.json and images). Installable (manifest, icons). Mobile-first, readable, light and dark mode.
-2. **Deploy:** GitHub Actions workflow builds `app/` and deploys to GitHub Pages.
+1. ~~App~~ done: swipe cards, category filter, offline, install.
+2. **Deploy (next):** build with `BASE_PATH=/shortly/`. GitHub Actions workflow builds `app/` and deploys to GitHub Pages.
 3. **Tune:** review a few days of `report.json` and results; adjust rules and weights.
 
 ## Known issues
 
 - Indian Express returns HTTP 403 when hit several times in a few minutes; fine at hourly cadence, watch `report.json`.
 - Tail of the list can include weak 1–2 source stories; tune via rules.
+- A cluster's summary can come from a different article than its headline (seen: Lalu Prasad headline with a Prashant Kishor summary). Take title and summary from the same item.
 
 ## Conventions
 

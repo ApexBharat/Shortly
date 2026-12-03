@@ -21,6 +21,17 @@ npm test
 npm run fetch        # writes ../data/news.json and ../data/report.json
 ```
 
+## Run the app locally
+
+```bash
+cd app
+npm install
+npm run dev          # http://localhost:5173, reads the live news.json
+npm run build && npm run preview   # production build with offline support
+```
+
+Swipe up and down (or use the arrow keys) to move between stories. Tap a category to filter. The app works offline and can be installed to the home screen.
+
 ## Tuning
 
 - Add or remove outlets, or change their trust `weight`, in `fetcher/sources.json`.

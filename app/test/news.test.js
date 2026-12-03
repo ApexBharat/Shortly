@@ -44,3 +44,25 @@ test('categoryOptions lists only categories with stories, in feed order', async 
   });
   assert.deepEqual(opts.map((o) => [o.key, o.count]), [['all', 4], ['politics', 1], ['world', 2], ['mystery', 1]]);
 });
+
+test('newer keeps the shown feed on a tie and takes a strictly newer one', async () => {
+  const { newer } = await import('../src/news.js');
+  const a = { generatedAt: '2026-12-03T08:00:00Z' };
+  const same = { generatedAt: '2026-12-03T08:00:00Z' };
+  const later = { generatedAt: '2026-12-03T09:00:00Z' };
+  assert.equal(newer(a, same), a);
+  assert.equal(newer(a, later), later);
+  assert.equal(newer(later, a), later);
+  assert.equal(newer(null, a), a);
+});
+
+test('saved news round-trips through storage and survives bad JSON', async () => {
+  const { loadSavedNews, saveNews } = await import('../src/news.js');
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  assert.equal(loadSavedNews(storage), null);
+  saveNews({ generatedAt: 'x', categories: {}, stories: [{ id: '1', title: 't', link: 'https://a.b/c' }] }, storage);
+  assert.equal(loadSavedNews(storage).stories.length, 1);
+  mem.set('shortly:news', '{broken');
+  assert.equal(loadSavedNews(storage), null);
+});
