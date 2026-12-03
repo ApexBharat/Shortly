@@ -72,3 +72,19 @@ export function sourceLine(sources, shown = 2) {
   }
   return `${names.slice(0, shown).join(', ')} and ${names.length - shown} more`;
 }
+
+// Filter options in the feed's category order, only those with stories.
+export function categoryOptions(news) {
+  const counts = {};
+  for (const s of news.stories) counts[s.category] = (counts[s.category] || 0) + 1;
+  const ordered = [
+    ...Object.keys(news.categories),
+    ...Object.keys(counts).filter((k) => !(k in news.categories)),
+  ];
+  return [
+    { key: 'all', label: 'All', count: news.stories.length },
+    ...ordered
+      .filter((k) => counts[k])
+      .map((k) => ({ key: k, label: news.categories[k] || k, count: counts[k] })),
+  ];
+}

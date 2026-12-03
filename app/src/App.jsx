@@ -1,11 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Card from './Card.jsx';
-import { fetchNews, timeAgo } from './news.js';
+import CategoryBar from './CategoryBar.jsx';
+import { categoryOptions, fetchNews, timeAgo } from './news.js';
+
+const FILTER_KEY = 'shortly:category';
+const readFilter = () => {
+  try { return localStorage.getItem(FILTER_KEY) || 'all'; } catch { return 'all'; }
+};
 
 export default function App() {
   const [news, setNews] = useState(null);
   const [error, setError] = useState(null);
   const [current, setCurrent] = useState(0);
+  const [filter, setFilter] = useState(readFilter);
   const feedRef = useRef(null);
 
   const load = useCallback(() => {
@@ -15,7 +22,20 @@ export default function App() {
 
   useEffect(load, [load]);
 
-  const stories = news?.stories || [];
+  const options = useMemo(() => (news ? categoryOptions(news) : []), [news]);
+  // A remembered category with no stories today falls back to All.
+  const active = options.some((o) => o.key === filter) ? filter : 'all';
+  const stories = useMemo(() => {
+    const all = news?.stories || [];
+    return active === 'all' ? all : all.filter((s) => s.category === active);
+  }, [news, active]);
+
+  const changeFilter = useCallback((key) => {
+    setFilter(key);
+    try { localStorage.setItem(FILTER_KEY, key); } catch { /* private mode */ }
+    if (feedRef.current) feedRef.current.scrollTop = 0;
+    setCurrent(0);
+  }, []);
 
   // Track which card is snapped into view.
   const onScroll = useCallback(() => {
@@ -52,6 +72,10 @@ export default function App() {
         )}
       </header>
 
+      {news && options.length > 2 && (
+        <CategoryBar options={options} value={active} onChange={changeFilter} />
+      )}
+
       {!news && !error && <div className="status">Loading the last 24 hours…</div>}
 
       {error && !news && (
@@ -76,10 +100,18 @@ export default function App() {
           <section className="card end-card">
             <p className="end-title">You're all caught up</p>
             <p className="end-sub">
-              {stories.length} stories from the last {news.windowHours} hours.
+              {stories.length} {active === 'all' ? '' : `${news.categories[active] || active} `}
+              {stories.length === 1 ? 'story' : 'stories'} from the last {news.windowHours} hours.
               {news.generatedAt && ` Updated ${timeAgo(news.generatedAt)}.`}
             </p>
-            <button type="button" className="button" onClick={() => goTo(0)}>Back to top</button>
+            <div className="end-actions">
+              <button type="button" className="button" onClick={() => goTo(0)}>Back to top</button>
+              {active !== 'all' && (
+                <button type="button" className="button" onClick={() => changeFilter('all')}>
+                  See all stories
+                </button>
+              )}
+            </div>
           </section>
         </main>
       )}

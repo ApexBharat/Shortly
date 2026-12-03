@@ -35,3 +35,12 @@ test('sourceLine', () => {
   assert.equal(sourceLine(s('A', 'B', 'C')), 'A, B and C');
   assert.equal(sourceLine(s('A', 'B', 'C', 'D', 'E')), 'A, B and 3 more');
 });
+
+test('categoryOptions lists only categories with stories, in feed order', async () => {
+  const { categoryOptions } = await import('../src/news.js');
+  const opts = categoryOptions({
+    categories: { politics: 'Politics', economy: 'Economy', world: 'World' },
+    stories: [{ category: 'world' }, { category: 'politics' }, { category: 'world' }, { category: 'mystery' }],
+  });
+  assert.deepEqual(opts.map((o) => [o.key, o.count]), [['all', 4], ['politics', 1], ['world', 2], ['mystery', 1]]);
+});
