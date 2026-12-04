@@ -18,7 +18,7 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
   - `src/feeds.js` RSS 2.0 / Atom / RDF parsing
   - `test/` node:test unit tests: `npm test`
 - `.github/workflows/deploy-app.yml` tests, builds `app/` (base path from Pages) and deploys to GitHub Pages on app changes to `main`.
-- `.github/workflows/fetch-news.yml` runs hourly at :17 and on manual dispatch; force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
+- `.github/workflows/fetch-news.yml` runs hourly at :07 (when GitHub's scheduler fires; see Known issues) and on manual dispatch; a manual run with `dry_run: true` ranks and prints the full list in the log without publishing (use it to trial tuning on a branch). Force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
 - `app/` React + Vite PWA (plain JSX). `npm run dev`, `npm run build`, `npm test`.
   - `src/news.js` feed URL, fetch, normalize, saved copy in localStorage, formatting (unit tested)
   - `src/App.jsx` scroll-snap feed (one card per screen), category filter, offline/stale bar, refresh on return
@@ -28,7 +28,7 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
 
 ## Ranking in one paragraph
 
-Stories reported by many independent trusted outlets rank highest (one vote per outlet, log-scaled), weighted by freshness (12h half-life). Stories only foreign outlets covered get x0.6. Selection caps each category (politics 20%, world 30%, sports 10%, others 25%) and allows at most 2 stories per topic (topic = similar text or a shared trending headline word).
+Stories reported by many independent trusted outlets rank highest (one vote per outlet, log-scaled), weighted by freshness (12h half-life). Stories only foreign outlets covered get x0.6. Informative stories (science-tech, environment, health, education) are usually single-outlet and can't win on coverage, so ~34% of the list is reserved for them and the final order puts at least one in every 3 cards. Selection caps each category (politics 15%, world 30%, sports 10%, others 25%) and allows at most 2 stories per topic (topic = similar text or a shared trending headline word). Politics and governance mean India's; a foreign story that matches them is filed as world.
 
 ## news.json shape
 
@@ -57,9 +57,10 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 
 ## Known issues
 
-- Indian Express returns HTTP 403 when hit several times in a few minutes; fine at hourly cadence, watch `report.json`.
+- Indian Express returns HTTP 403 to all four feeds from GitHub's runners (since 2026-12-04). Not worked around; drop or replace those feeds if it persists.
+- GitHub's hourly schedule has not fired once (checked over 21h, also after the owner re-committed the cron line). News only updates on manual runs until an outside timer (e.g. cron-job.org calling the workflow_dispatch API with a fine-grained token, Actions: write) is set up.
+- Some single-source picks are state-level news (e.g. a district hospital unit). A location filter would need a list of place names; not done.
 - Tail of the list can include weak 1–2 source stories; tune via rules.
-- A cluster's summary can come from a different article than its headline (seen: Lalu Prasad headline with a Prashant Kishor summary). Take title and summary from the same item.
 
 ## Conventions
 
