@@ -198,6 +198,7 @@ test('drops local events and keeps the noisy-headline check strict', () => {
     item({ src: 'ht', weight: 0.85, title: 'Fifteen dead in Odisha village; probe ordered into deaths' }),
     item({ src: 'x', title: 'RBI keeps repo rate unchanged amid inflation worries' }),
   ];
-  const { stories } = run(items, { now: NOW, similarity: 0.2 });
+  const { stories } = run(items, { now: NOW, similarity: 0.05 }); // the two Odisha items form one cluster
   assert.ok(!stories.some((s) => /Odisha/.test(s.title)));
+  assert.ok(stories.some((s) => /RBI/.test(s.title)));
 });
