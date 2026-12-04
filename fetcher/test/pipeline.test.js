@@ -185,3 +185,19 @@ test("a story's summary comes from the same article as its headline", () => {
   assert.ok(lalu, 'Lalu story published');
   assert.match(lalu.summary, /Lalu Prasad/);
 });
+
+test('drops local events and keeps the noisy-headline check strict', () => {
+  assert.ok(isNoise(item({ src: 'a', title: 'Ramakrishna Mission organises Purple Fair to celebrate persons with disabilities' })));
+  assert.ok(isNoise(item({ src: 'a', title: "'Engineers must evolve'; 3-day tech fest begins at GMU Davangere" })));
+  assert.ok(isNoise(item({ src: 'a', title: 'Former NASA contractor admits to stealing lunar rover wheel' })));
+  assert.ok(!isNoise(item({ src: 'a', title: 'Neurological recovery possible despite loss of signals, finds study' })));
+  assert.notEqual(classify(item({ src: 'a', title: 'Ramakrishna Mission hospital expands wing' })), 'science-tech');
+  // headline is noise, the other outlet's wording isn't: still dropped
+  const items = [
+    item({ src: 'hindu', title: 'Fifteen die after consuming spurious liquor in Odisha' }),
+    item({ src: 'ht', weight: 0.85, title: 'Fifteen dead in Odisha village; probe ordered into deaths' }),
+    item({ src: 'x', title: 'RBI keeps repo rate unchanged amid inflation worries' }),
+  ];
+  const { stories } = run(items, { now: NOW, similarity: 0.2 });
+  assert.ok(!stories.some((s) => /Odisha/.test(s.title)));
+});

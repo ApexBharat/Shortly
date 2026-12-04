@@ -190,7 +190,8 @@ export function buildStory(group, now, opts = DEFAULTS) {
     : group.filter((it) => it !== lead && it.summary.length > 80 && overlap(it) >= 2)
       .sort((a, b) => overlap(b) - overlap(a) || b.weight - a.weight)[0] || lead;
 
-  const noisy = group.filter((it) => it.noise).length > group.length / 2;
+  // Noisy if the headline we'd show is, or most of the cluster is.
+  const noisy = lead.noise || group.filter((it) => it.noise).length > group.length / 2;
   const indianCoverage = outlets.some((it) => !it.foreign);
 
   return {
