@@ -37,7 +37,7 @@ report.filter((r) => !r.ok).forEach((r) => console.log(`  FAILED ${r.id}: ${r.er
 console.log(`Items: ${stats.fetched} fetched, ${stats.last24h} in last 24h, ${stats.noiseItems} flagged noise`);
 console.log(`Stories: ${stats.clusters} clusters, ${stats.droppedAsNoise} dropped as noise, ${stats.published} published`);
 console.log('By category:', stats.byCategory);
-stories.slice(0, 10).forEach((s, i) => console.log(`${i + 1}. [${s.category}] (${s.sourceCount} src) ${s.title}`));
+stories.forEach((s, i) => console.log(`${i + 1}. [${s.category}] (${s.sourceCount} src: ${s.sources.map((x) => x.name).join(', ')}) ${s.title}`));
 
 // Fail the job only if almost nothing worked, so one dead feed never blocks publishing.
 if (okFeeds < Math.ceil(sources.length / 3) || stories.length < 5) {

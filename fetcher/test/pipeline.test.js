@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseFeed } from '../src/feeds.js';
-import { isNoise, classify, cluster, run, truncateWords, canonicalUrl } from '../src/pipeline.js';
+import { isNoise, classify, cluster, run, truncateWords, canonicalUrl, interleave } from '../src/pipeline.js';
 
 const NOW = Date.parse('2026-12-03T08:00:00Z');
 const hoursAgo = (h) => new Date(NOW - h * 36e5);
@@ -130,4 +130,58 @@ test('treats stories sharing a trending headline word as one topic', () => {
   const { stories } = run(items, { now: NOW });
   assert.equal(stories.filter((s) => /delimitation/i.test(s.title)).length, 2);
   assert.ok(stories.some((s) => /ISRO/.test(s.title)));
+});
+
+test('reserves part of the list for informative stories, spread through the feed', () => {
+  const outlets = ['a', 'b', 'c', 'd', 'e'];
+  const big = (title) => outlets.map((src) => item({ src, title }));
+  const items = [
+    // widely covered, distinct stories
+    ...big('RBI hikes repo rate by 50 basis points to curb inflation'),
+    ...big('Sensex tumbles 900 points as crude oil prices surge'),
+    ...big('GST council trims tax on medicines and insurance premiums'),
+    ...big('India and Japan sign bullet train financing pact in Tokyo'),
+    ...big('Russia and Ukraine agree to prisoner swap brokered by Turkey'),
+    ...big('Nepal opposition calls nationwide strike over fuel prices'),
+    ...big('Bangladesh interim government sets date for general election'),
+    ...big('EU fines tech firm over competition breaches in Brussels'),
+    // single-source informative stories
+    item({ src: 'hindu-sci', hint: 'science-tech', title: 'Scientists map how coral reefs recover after marine heat stress' }),
+    item({ src: 'hindu-health', hint: 'health', title: 'ICMR study links air quality to rising childhood asthma cases' }),
+    item({ src: 'mongabay', hint: 'environment', title: 'Western Ghats frog species rediscovered after eighty years' }),
+    item({ src: 'hindu-edu', hint: 'education', title: 'UGC drafts guidelines for four-year undergraduate degrees' }),
+  ];
+  const { stories } = run(items, { now: NOW, maxStories: 9 });
+  const learning = ['science-tech', 'environment', 'health', 'education'];
+  const isL = (s) => learning.includes(s.category);
+  assert.equal(stories.filter(isL).length, 3, '34% of 9 slots reserved for informative stories');
+  // never 3 non-learning cards in a row while learning ones remain
+  const flags = stories.map(isL);
+  const lastL = flags.lastIndexOf(true);
+  for (let i = 2; i <= lastL; i++) assert.ok(flags[i] || flags[i - 1] || flags[i - 2], `run of 3 at ${i}`);
+});
+
+test('interleave keeps score order but spaces out learning stories', () => {
+  const s = (name, l) => ({ name, l });
+  const order = interleave([s('A'), s('B'), s('C'), s('D'), s('x', true), s('y', true)], (v) => v.l, 3).map((v) => v.name);
+  assert.deepEqual(order, ['A', 'B', 'x', 'C', 'D', 'y']);
+});
+
+test("another country's election is world news, not Indian politics", () => {
+  const it = item({ src: 'g', region: 'world', hint: 'world', title: 'Venezuela opposition leader returns for election campaign rally' });
+  assert.equal(classify(it), 'world');
+  assert.equal(classify(item({ src: 'h', title: 'BJP and Congress launch election campaign rally' })), 'politics');
+});
+
+test("a story's summary comes from the same article as its headline", () => {
+  const items = [
+    item({ src: 'hindu', title: 'Delimitation Bills: Lalu Prasad fumes over cross-voting by party MPs',
+      summary: 'RJD chief Lalu Prasad said he would seek details from the Lok Sabha Speaker about MPs who cross-voted on the delimitation Bills on Wednesday.' }),
+    item({ src: 'hindu', weight: 1, title: 'Prashant Kishor warns Congress over RJD alliance after cross-voting',
+      summary: 'Mr. Kishor warned RJD alliance partner Congress and other parties in Bihar to think over their alliance with RJD after the cross-voting episode, at length.' }),
+  ];
+  const { stories } = run(items, { now: NOW, similarity: 0.05 }); // force one cluster
+  const lalu = stories.find((s) => /Lalu/.test(s.title));
+  assert.ok(lalu, 'Lalu story published');
+  assert.match(lalu.summary, /Lalu Prasad/);
 });

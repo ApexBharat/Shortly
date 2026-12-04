@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Rank and print the list in the log, but do not publish it'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,6 +47,8 @@ jobs:
         run: npm run fetch
 
       - name: Publish to data branch
+        # Scheduled runs have no inputs, so they always publish.
+        if: ${{ !inputs.dry_run }}
         env:
           OUT: ${{ runner.temp }}/out
         run: |
