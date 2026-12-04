@@ -65,8 +65,8 @@ export function classify(item) {
   let cat = (bestScore >= 2 || (bestScore === 1 && !item.categoryHint))
     ? best
     : item.categoryHint || best || (item.region === 'world' ? 'world' : 'india');
-  // 'politics' means Indian politics; another country's election is world news.
-  if (cat === 'politics' && item.region === 'world') cat = 'world';
+  // 'politics' and 'governance' mean India's; another country's election or law is world news.
+  if ((cat === 'politics' || cat === 'governance') && item.region === 'world') cat = 'world';
   return cat;
 }
 

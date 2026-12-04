@@ -202,3 +202,10 @@ test('drops local events and keeps the noisy-headline check strict', () => {
   assert.ok(!stories.some((s) => /Odisha/.test(s.title)));
   assert.ok(stories.some((s) => /RBI/.test(s.title)));
 });
+
+test('product reviews are noise; foreign laws and El Niño are filed correctly', () => {
+  assert.ok(isNoise(item({ src: 'a', title: 'Apple HomeView Review: The first piece of an Apple smart home ecosystem' })));
+  assert.ok(!isNoise(item({ src: 'a', title: 'Supreme Court to review petition on electoral bonds' })));
+  assert.equal(classify(item({ src: 'a', region: 'world', hint: 'world', title: 'Trump signs energy and infrastructure permitting Bill into law' })), 'world');
+  assert.equal(classify(item({ src: 'a', region: 'world', hint: 'world', title: 'Supersized El Niño to persist into 2027, prolonging extreme weather risk: WMO' })), 'environment');
+});

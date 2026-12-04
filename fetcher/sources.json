@@ -33,9 +33,7 @@
     { "id": "thehindu-education", "name": "The Hindu", "region": "india", "weight": 1.0, "category": "education", "url": "https://www.thehindu.com/education/feeder/default.rss" },
     { "id": "businessline-economy", "name": "BusinessLine", "region": "india", "weight": 0.9, "category": "economy", "url": "https://www.thehindubusinessline.com/economy/feeder/default.rss" },
     { "id": "mongabay-india", "name": "Mongabay India", "region": "india", "weight": 0.85, "category": "environment", "url": "https://india.mongabay.com/feed/" },
-    { "id": "downtoearth-a", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/rss/latest-news" },
-    { "id": "downtoearth-b", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/feed" },
-    { "id": "downtoearth-c", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/rss.xml" },
+    { "id": "downtoearth", "name": "Down To Earth", "region": "india", "weight": 0.85, "category": "environment", "url": "https://www.downtoearth.org.in/feed" },
     { "id": "bbc-health", "name": "BBC", "foreign": true, "region": "world", "weight": 1.0, "category": "health", "url": "https://feeds.bbci.co.uk/news/health/rss.xml" },
     { "id": "bbc-tech", "name": "BBC", "foreign": true, "region": "world", "weight": 1.0, "category": "science-tech", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml" }
   ]

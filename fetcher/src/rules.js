@@ -28,6 +28,8 @@ export const NOISE_WORDS = [
   'inaugurates', 'inaugurated', 'felicitates', 'felicitated', 'felicitation', 'workshop', 'seminar',
   'walkathon', 'awareness rally', 'awareness programme', 'convocation', 'annual day', 'alumni meet',
   'begins at', 'held at',
+  // product reviews
+  'Review:', 'unboxing', 'hands-on',
 ];
 
 /** URL path segments that almost always mean soft or gossip content. */
@@ -35,6 +37,7 @@ export const NOISE_URL_PARTS = [
   '/entertainment/', '/bollywood/', '/movies/', '/tv/', '/lifestyle/', '/life-style/', '/astrology/',
   '/horoscope/', '/photos/', '/photogallery/', '/videos/', '/video/', '/web-stories/', '/webstories/',
   '/viral/', '/trending/', '/crime/', '/cities/', '/city/', '/fashion/', '/food/', '/relationships/',
+  '/gadgets/', '/reviews/',
 ];
 
 /** Category keywords. A story goes to the category with the most matches;
@@ -70,6 +73,7 @@ export const CATEGORY_WORDS = {
     'climate', 'pollution', 'air quality', 'AQI', 'emissions', 'carbon', 'heatwave', 'monsoon', 'rainfall',
     'forest', 'wildlife', 'tiger', 'biodiversity', 'renewable', 'solar', 'wind energy', 'COP', 'glacier',
     'flood', 'floods', 'cyclone', 'drought', 'water crisis', 'environment', 'environmental',
+    'El Niño', 'El Nino', 'La Niña', 'La Nina', 'extreme weather', 'WMO', 'species', 'conservation',
   ],
   health: [
     'health', 'hospital', 'hospitals', 'disease', 'outbreak', 'virus', 'WHO', 'ICMR', 'medicine', 'medical',
