@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Card from './Card.jsx';
 import CategoryBar from './CategoryBar.jsx';
+import Snackbar from './Snackbar.jsx';
 import { categoryOptions, fetchNews, loadSavedNews, newer, saveNews, timeAgo } from './news.js';
 import { warmImages } from './pwa.js';
 import useInstall from './useInstall.js';
@@ -14,6 +15,24 @@ const readFilter = () => {
 const STALE_MS = 15 * 60 * 1000;
 // The feed is rebuilt hourly; older than this means we're not seeing fresh news.
 const OLD_FEED_MS = 2 * 60 * 60 * 1000;
+// Keep the spinner up at least this long so a quick check is still visible.
+const MIN_SPIN_MS = 600;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// What a manual refresh found, as a snackbar message.
+function refreshMessage(result, news) {
+  const age = timeAgo(news?.generatedAt);
+  switch (result) {
+    case 'new':
+      return { text: `Updated · news from ${age}`, tone: 'good' };
+    case 'same':
+      return { text: `No newer news yet · last update ${age}` };
+    case 'offline':
+      return { text: "You're offline · showing saved news", tone: 'warn' };
+    default:
+      return { text: "Couldn't reach Shortly · try again in a bit", tone: 'warn' };
+  }
+}
 
 export default function App() {
   const [news, setNews] = useState(loadSavedNews);
@@ -25,40 +44,61 @@ export default function App() {
   const lastFetch = useRef(0);
   const { canInstall, install, iosHint } = useInstall();
   const [showIosHint, setShowIosHint] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [snack, setSnack] = useState(null);
+  const newsRef = useRef(news);
+  newsRef.current = news;
 
-  const load = useCallback(() => {
+  // Fetch the feed. Resolves to what happened: 'new' (a newer feed is now shown),
+  // 'same' (nothing newer), 'offline' (answered from the offline cache) or 'error'.
+  const load = useCallback(async () => {
     lastFetch.current = Date.now();
     setError(null);
-    fetchNews().then(
-      ({ news: fresh, fromCache }) => {
-        setOffline(fromCache);
-        saveNews(fresh);
-        setNews((shown) => {
-          const next = newer(shown, fresh);
-          // A newer feed replaces what's on screen: start from its top story.
-          if (shown && next !== shown && feedRef.current) {
-            feedRef.current.scrollTop = 0;
-            setCurrent(0);
-          }
-          return next;
-        });
-      },
-      (e) => {
-        setOffline(true);
-        setError(e.message || 'Could not load news');
-      },
-    );
+    try {
+      const { news: fresh, fromCache } = await fetchNews();
+      setOffline(fromCache);
+      saveNews(fresh);
+      const shown = newsRef.current;
+      const next = newer(shown, fresh);
+      if (next === shown) return fromCache ? 'offline' : 'same';
+      // A newer feed replaces what's on screen: start from its top story.
+      if (shown && feedRef.current) {
+        feedRef.current.scrollTop = 0;
+        setCurrent(0);
+      }
+      newsRef.current = next;
+      setNews(next);
+      return fromCache ? 'offline' : 'new';
+    } catch (e) {
+      setOffline(true);
+      setError(e.message || 'Could not load news');
+      return 'error';
+    }
   }, []);
 
-  useEffect(load, [load]);
+  // A refresh the reader asked for: spinner on the button, result in a snackbar.
+  const refresh = useCallback(async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    const [result] = await Promise.all([load(), wait(MIN_SPIN_MS)]);
+    setRefreshing(false);
+    setSnack({ id: Date.now(), ...refreshMessage(result, newsRef.current) });
+  }, [load, refreshing]);
+
+  const hideSnack = useCallback(() => setSnack(null), []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   // First visit: refetch once the service worker takes control, so its cache
   // also holds the feed for offline use.
   useEffect(() => {
     const sw = navigator.serviceWorker;
     if (!sw || sw.controller) return;
-    sw.addEventListener('controllerchange', load, { once: true });
-    return () => sw.removeEventListener('controllerchange', load);
+    const onControl = () => load();
+    sw.addEventListener('controllerchange', onControl, { once: true });
+    return () => sw.removeEventListener('controllerchange', onControl);
   }, [load]);
 
   // Back online, or back in the foreground after a while: refresh.
@@ -156,7 +196,7 @@ export default function App() {
       {news && (offline || feedAge > OLD_FEED_MS) && (
         <div className="notice offline" role="status">
           {offline ? 'Offline · showing' : 'Showing'} news from {timeAgo(news.generatedAt) || 'earlier'}
-          <button type="button" className="notice-action" onClick={load}>Retry</button>
+          <RefreshButton busy={refreshing} onClick={refresh} className="notice-action" label="Retry" />
         </div>
       )}
 
@@ -169,9 +209,11 @@ export default function App() {
       {error && !news && (
         <div className="status">
           <p>{error}</p>
-          <button type="button" className="button" onClick={load}>Try again</button>
+          <RefreshButton busy={refreshing} onClick={refresh} className="button" label="Try again" />
         </div>
       )}
+
+      <Snackbar message={snack} onDone={hideSnack} />
 
       {news && (
         <main className="feed" ref={feedRef} onScroll={onScroll}>
@@ -204,5 +246,20 @@ export default function App() {
         </main>
       )}
     </div>
+  );
+}
+
+function RefreshButton({ busy, onClick, className, label }) {
+  return (
+    <button
+      type="button"
+      className={`${className} refresh-btn`}
+      onClick={onClick}
+      disabled={busy}
+      aria-busy={busy}
+    >
+      {busy && <span className="spinner" aria-hidden="true" />}
+      {busy ? 'Checking…' : label}
+    </button>
   );
 }

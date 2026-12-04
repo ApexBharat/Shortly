@@ -341,3 +341,61 @@ a:focus-visible, button:focus-visible {
   cursor: pointer;
 }
 .notice-close { font-size: 1.1rem; line-height: 1; color: var(--muted); }
+
+/* Refresh feedback: spinner on the button, result in a snackbar */
+.refresh-btn { display: inline-flex; align-items: center; gap: 6px; }
+.refresh-btn:disabled { cursor: progress; opacity: 0.85; }
+.spinner {
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.app { position: relative; }
+.snackbar-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Above the card footer so "Read full story" stays tappable. */
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+  z-index: 10;
+}
+.snackbar {
+  pointer-events: auto;
+  max-width: 100%;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #26282c;
+  color: #f4f4f2;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  animation: snack-in 0.2s ease-out;
+}
+.snackbar::before { content: 'ⓘ '; opacity: 0.8; }
+.snackbar.good::before { content: '✓ '; color: #4ade80; }
+.snackbar.warn::before { content: '! '; color: #fbbf24; font-weight: 800; }
+@media (prefers-color-scheme: dark) {
+  .snackbar { background: #ecebe8; color: #17181a; }
+  .snackbar.good::before { color: #15803d; }
+  .snackbar.warn::before { color: #b45309; }
+}
+@keyframes snack-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snackbar, .spinner { animation: none; }
+}
