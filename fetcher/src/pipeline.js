@@ -7,8 +7,13 @@ export const DEFAULTS = {
   similarity: 0.32,          // TF-IDF cosine needed to call two headlines "the same story"
   noiseOverrideSources: 6,   // a noisy story covered by this many outlets is national news: keep it
   categoryCap: {             // max share of the final list per category
-    politics: 0.2, world: 0.3, sports: 0.1, default: 0.25,
+    politics: 0.15, world: 0.3, sports: 0.1, default: 0.25,
   },
+  // Informative stories (the kind a good newspaper's inside pages are full of) are usually
+  // reported by one outlet, so they can't win on coverage. Reserve part of the list for them.
+  learningCategories: ['science-tech', 'environment', 'health', 'education'],
+  learningShare: 0.34,       // ~10 of 30 stories
+  learningEvery: 3,          // in the final order, at least one of every 3 cards is a learning story
   freshnessHalfLifeHours: 12,
   foreignOnlyFactor: 0.6,    // world story no Indian outlet covered: likely less relevant to Indian readers
   topicSimilarity: 0.18,     // looser than `similarity`: different articles on the same broad topic
@@ -57,8 +62,12 @@ export function classify(item) {
     const score = match(text).length;
     if (score > bestScore) { best = cat; bestScore = score; }
   }
-  if (bestScore >= 2 || (bestScore === 1 && !item.categoryHint)) return best;
-  return item.categoryHint || best || (item.region === 'world' ? 'world' : 'india');
+  let cat = (bestScore >= 2 || (bestScore === 1 && !item.categoryHint))
+    ? best
+    : item.categoryHint || best || (item.region === 'world' ? 'world' : 'india');
+  // 'politics' and 'governance' mean India's; another country's election or law is world news.
+  if ((cat === 'politics' || cat === 'governance') && item.region === 'world') cat = 'world';
+  return cat;
 }
 
 export function truncateWords(text, n) {
@@ -173,10 +182,16 @@ export function buildStory(group, now, opts = DEFAULTS) {
   // Lead item: most trusted source, preferring a real summary and an image.
   const lead = [...group].sort((a, b) =>
     (b.weight - a.weight) || ((b.summary.length > 80) - (a.summary.length > 80)) || (!!b.image - !!a.image))[0];
-  const summarySource = group.filter((it) => it.summary.length > 80)
-    .sort((a, b) => b.weight - a.weight || b.summary.length - a.summary.length)[0] || lead;
+  // Summary must describe the headline's story: use the lead's own, else the item whose
+  // headline overlaps the lead's most (a cluster can hold related but different articles).
+  const leadTerms = new Set(tokens(lead.title));
+  const overlap = (it) => tokens(it.title).filter((t) => leadTerms.has(t)).length;
+  const summarySource = lead.summary.length > 80 ? lead
+    : group.filter((it) => it !== lead && it.summary.length > 80 && overlap(it) >= 2)
+      .sort((a, b) => overlap(b) - overlap(a) || b.weight - a.weight)[0] || lead;
 
-  const noisy = group.filter((it) => it.noise).length > group.length / 2;
+  // Noisy if the headline we'd show is, or most of the cluster is.
+  const noisy = lead.noise || group.filter((it) => it.noise).length > group.length / 2;
   const indianCoverage = outlets.some((it) => !it.foreign);
 
   return {
@@ -213,17 +228,48 @@ export function selectBalanced(stories, opts = DEFAULTS) {
     topicTerms.get(a).some((t) => topicTerms.get(b).includes(t));
 
   const counts = {};
-  const picked = [];
-  for (const s of sorted) {
-    if (picked.length >= opts.maxStories) break;
-    const cap = Math.max(1, Math.floor((opts.categoryCap[s.category] ?? opts.categoryCap.default) * opts.maxStories));
-    if ((counts[s.category] || 0) >= cap) continue;
-    const sameTopic = picked.filter((p) => sharesTopic(p, s)).length;
-    if (sameTopic >= opts.maxPerTopic) continue;
-    counts[s.category] = (counts[s.category] || 0) + 1;
-    picked.push(s);
+  const picked = new Set();
+  const isLearning = (st) => opts.learningCategories.includes(st.category);
+  const tryPick = (st) => {
+    if (picked.has(st) || picked.size >= opts.maxStories) return;
+    const cap = Math.max(1, Math.floor((opts.categoryCap[st.category] ?? opts.categoryCap.default) * opts.maxStories));
+    if ((counts[st.category] || 0) >= cap) return;
+    let sameTopic = 0;
+    for (const p of picked) if (sharesTopic(p, st)) sameTopic++;
+    if (sameTopic >= opts.maxPerTopic) return;
+    counts[st.category] = (counts[st.category] || 0) + 1;
+    picked.add(st);
+  };
+
+  // 1. The best informative stories first, up to their reserved share.
+  const learningTarget = Math.round(opts.learningShare * opts.maxStories);
+  for (const st of sorted) {
+    if (picked.size >= learningTarget) break;
+    if (isLearning(st)) tryPick(st);
   }
-  return picked;
+  // 2. Fill the rest by score, as before.
+  for (const st of sorted) tryPick(st);
+
+  return interleave([...picked].sort((a, b) => b.score - a.score), isLearning, opts.learningEvery);
+}
+
+/** Highest score first, but never more than `every - 1` cards in a row without a learning story
+ *  (while any remain), so they are spread through the feed rather than left at the end. */
+export function interleave(stories, isLearning, every) {
+  const rest = [...stories];
+  const out = [];
+  let sinceLearning = 0;
+  while (rest.length) {
+    let i = 0;
+    if (sinceLearning >= every - 1 && !isLearning(rest[0])) {
+      const j = rest.findIndex(isLearning);
+      if (j >= 0) i = j;
+    }
+    const [st] = rest.splice(i, 1);
+    sinceLearning = isLearning(st) ? 0 : sinceLearning + 1;
+    out.push(st);
+  }
+  return out;
 }
 
 /** Full pipeline. Returns the published stories plus counts for the run report. */

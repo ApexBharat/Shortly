@@ -7,7 +7,7 @@ export const NOISE_WORDS = [
   // crime
   'murder', 'murdered', 'murders', 'killed by', 'hacked to death', 'stabbed', 'stabbing', 'shot dead',
   'rape', 'raped', 'gang-rape', 'gangrape', 'molested', 'molestation', 'sexual assault',
-  'robbery', 'robbed', 'theft', 'thief', 'thieves', 'stolen', 'burglary', 'looted', 'chain snatching',
+  'robbery', 'robbed', 'theft', 'stealing', 'thief', 'thieves', 'stolen', 'burglary', 'looted', 'chain snatching',
   'kidnap', 'kidnapped', 'kidnapping', 'abducted', 'abduction', 'extortion', 'dowry',
   'lynched', 'lynching', 'honour killing', 'body found', 'bodies found', 'dead body', 'decomposed',
   'seizes', 'seized', 'drug haul', 'narcotics', 'ganja', 'smuggling', 'smuggled', 'graffiti',
@@ -23,6 +23,13 @@ export const NOISE_WORDS = [
   'viral video', 'goes viral', 'netizens', 'horoscope', 'astrology', 'zodiac', 'tarot',
   'wardrobe', 'outfit', 'red carpet', 'dating', 'breakup', 'wedding photos', 'birthday bash',
   'web series', 'ott release', 'recipe', 'weight loss', 'quiz', 'photos:', 'watch:', 'in pics',
+  // local events and PR: fills section feeds but teaches nothing
+  'fest', 'tech fest', 'fair', 'organises', 'organised', 'organizes', 'organized', 'celebrates', 'celebrate',
+  'inaugurates', 'inaugurated', 'felicitates', 'felicitated', 'felicitation', 'workshop', 'seminar',
+  'walkathon', 'awareness rally', 'awareness programme', 'convocation', 'annual day', 'alumni meet',
+  'begins at', 'held at',
+  // product reviews
+  'Review:', 'unboxing', 'hands-on',
 ];
 
 /** URL path segments that almost always mean soft or gossip content. */
@@ -30,6 +37,7 @@ export const NOISE_URL_PARTS = [
   '/entertainment/', '/bollywood/', '/movies/', '/tv/', '/lifestyle/', '/life-style/', '/astrology/',
   '/horoscope/', '/photos/', '/photogallery/', '/videos/', '/video/', '/web-stories/', '/webstories/',
   '/viral/', '/trending/', '/crime/', '/cities/', '/city/', '/fashion/', '/food/', '/relationships/',
+  '/gadgets/', '/reviews/',
 ];
 
 /** Category keywords. A story goes to the category with the most matches;
@@ -58,12 +66,14 @@ export const CATEGORY_WORDS = {
     'ISRO', 'NASA', 'space', 'satellite', 'launch', 'rocket', 'AI', 'artificial intelligence', 'chip', 'chips',
     'semiconductor', 'semiconductors', 'technology', 'tech', 'research', 'scientists', 'study', 'quantum',
     'cyber', 'data protection', 'smartphone', 'internet', 'telecom', '5g', 'software', 'google', 'Apple',
-    'microsoft', 'openai', 'Meta', 'vaccine', 'DRDO', 'Mission',
+    'microsoft', 'openai', 'Meta', 'vaccine', 'DRDO', 'space mission', 'lunar mission', 'Gaganyaan',
+    'Chandrayaan', 'Aditya-L1',
   ],
   environment: [
     'climate', 'pollution', 'air quality', 'AQI', 'emissions', 'carbon', 'heatwave', 'monsoon', 'rainfall',
     'forest', 'wildlife', 'tiger', 'biodiversity', 'renewable', 'solar', 'wind energy', 'COP', 'glacier',
     'flood', 'floods', 'cyclone', 'drought', 'water crisis', 'environment', 'environmental',
+    'El Niño', 'El Nino', 'La Niña', 'La Nina', 'extreme weather', 'WMO', 'species', 'conservation',
   ],
   health: [
     'health', 'hospital', 'hospitals', 'disease', 'outbreak', 'virus', 'WHO', 'ICMR', 'medicine', 'medical',
