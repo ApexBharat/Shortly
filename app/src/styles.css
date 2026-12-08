@@ -1,12 +1,12 @@
 :root {
-  --bg: #f6f5f2;
-  --card: #ffffff;
+  --bg: #eeece7;
+  --surface: #ffffff;
   --text: #17181a;
   --muted: #5d6168;
-  --line: #e4e2dc;
+  --line: #dedbd3;
   --accent: #c2410c;
-  --chip-text: #ffffff;
-  --topbar-h: 52px;
+  --like: #e11d48;
+  --radius: 28px;
   color-scheme: light dark;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -14,111 +14,149 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111214;
-    --card: #1a1b1e;
+    --bg: #0e0f11;
+    --surface: #1c1d21;
     --text: #ecebe8;
     --muted: #a3a6ad;
     --line: #2c2e33;
     --accent: #fb923c;
+    --like: #fb7185;
   }
 }
 
 * { box-sizing: border-box; }
-
 html, body, #root { height: 100%; margin: 0; }
-
 body {
   background: var(--bg);
   color: var(--text);
   overscroll-behavior: none;
+  overflow: hidden;
 }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Full-screen: the card stack, then the two buttons. Nothing else. */
 .app {
+  position: relative;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
   max-width: 560px;
   margin: 0 auto;
-  background: var(--card);
-}
-
-@media (min-width: 600px) {
-  .app { border-inline: 1px solid var(--line); }
-}
-
-/* Top bar */
-.topbar {
-  flex: none;
-  min-height: var(--topbar-h);
-  padding: env(safe-area-inset-top) 16px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-
-.updated { font-size: 0.8rem; color: var(--muted); }
-
-/* Feed: one card per screen, vertical snap */
-.feed {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  overscroll-behavior-y: contain;
-  scrollbar-width: none;
-}
-.feed::-webkit-scrollbar { display: none; }
-
-.card {
-  height: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 10px);
   overflow: hidden;
-  background: var(--card);
 }
 
-.card-media {
+/* Card stack */
+.stage {
   position: relative;
-  /* The image takes whatever the text leaves, so text never clips. */
-  flex: 1 1 auto;
-  min-height: 96px;
-  max-height: 48%;
-  background: linear-gradient(135deg, var(--cat, #64748b), color-mix(in srgb, var(--cat, #64748b) 55%, #000));
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.stage.dragging { cursor: grabbing; }
+
+.slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.32s;
+}
+.stage.dragging .slot { transition: none; }
+
+.ncard {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* Fallback when there is no photo: the category colour. */
+  background: linear-gradient(150deg, var(--cat, #475569), color-mix(in srgb, var(--cat, #475569) 45%, #000));
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.12);
+  color: #fff;
 }
 
-.card-media img {
+.ncard-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  pointer-events: none;
 }
 
-.chip {
+/* Words sit on their own dark fade, so they stay readable on any photo at any length. */
+.ncard-text {
   position: absolute;
-  left: 16px;
-  bottom: -13px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--chip-text);
-  background: var(--cat, #64748b);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 100%;
+  overflow: hidden;
+  padding: 120px 22px 22px;
+  background: linear-gradient(to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / 0.18) 36px,
+    rgb(0 0 0 / 0.45) 76px,
+    rgb(0 0 0 / 0.72) 120px,
+    rgb(0 0 0 / 0.86) 180px,
+    rgb(0 0 0 / 0.9) 100%);
 }
 
-/* Category colours */
+.ncard-meta {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+.ncard-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat, #94a3b8);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+
+.ncard-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 5.6vw, 1.6rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ncard-summary {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.9vw, 1.04rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.ncard-hint {
+  margin: 12px 0 0;
+  font-size: 0.74rem;
+  color: rgb(255 255 255 / 0.55);
+}
+
+/* Category colours (used for the dot and the no-photo fallback) */
 .cat-politics { --cat: #b91c1c; }
 .cat-governance { --cat: #7c3aed; }
 .cat-economy { --cat: #047857; }
@@ -130,224 +168,40 @@ body {
 .cat-world { --cat: #334155; }
 .cat-india { --cat: #c2410c; }
 
-.card-body {
-  /* Normally natural height; only if the image is already at its minimum
-     does the text block give way, so the footer always stays on screen. */
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  padding: 26px 18px 14px;
-}
-
-.headline {
-  margin: 0 0 12px;
-  font-size: clamp(1.2rem, 4.6vw, 1.4rem);
-  line-height: 1.3;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.summary {
-  margin: 0 0 12px;
-  font-size: clamp(1rem, 4vw, 1.08rem);
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--text) 88%, var(--muted));
-}
-
-.meta { margin: 0; font-size: 0.8rem; color: var(--muted); }
-
-.card-foot {
-  flex: none;
-  margin-top: auto;
-  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+/* End card, loading and error */
+.end-card, .placeholder {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-}
-
-.coverage {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.coverage strong { display: block; font-size: 0.85rem; white-space: nowrap; }
-.coverage-names {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.read-more {
-  flex: none;
-  padding: 9px 12px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-@media (prefers-color-scheme: dark) {
-  .read-more { color: #1a1b1e; }
-}
-
-.source-list {
-  flex-basis: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.source-list a {
-  display: inline-block;
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  color: var(--text);
-  text-decoration: none;
-}
-
-/* End card and status screens */
-.end-card, .status {
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  padding: 28px;
   text-align: center;
-  padding: 24px;
-  gap: 8px;
+  background: var(--surface);
+  color: var(--text);
 }
-.status { flex: 1; display: flex; flex-direction: column; color: var(--muted); }
-.end-title { margin: 0; font-size: 1.3rem; font-weight: 700; }
-.end-sub { margin: 0 0 12px; color: var(--muted); }
+.placeholder { position: absolute; inset: 0 calc(12px * 3) 0 0; }
+.end-title { margin: 0; font-size: 1.35rem; font-weight: 800; }
+.end-sub { margin: 0 0 8px; color: var(--muted); line-height: 1.5; }
+.end-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
-.button {
-  padding: 10px 18px;
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Short screens (iPhone SE, landscape): tighten type so 60 words fit. */
-@media (max-height: 700px) {
-  :root { --topbar-h: 44px; }
-  .catbar { padding-block: 6px; }
-  .card-media { min-height: 72px; }
-  .card-body { padding: 20px 18px 8px; }
-  .headline { font-size: 1.12rem; margin-bottom: 8px; }
-  .summary { font-size: 0.97rem; line-height: 1.5; margin-bottom: 8px; }
-  .card-foot { padding-top: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .feed { scroll-behavior: auto; }
-}
-
-/* Category filter */
-.catbar {
-  flex: none;
-  display: flex;
-  gap: 8px;
-  padding: 10px 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--line);
-  overscroll-behavior-x: contain;
-}
-.catbar::-webkit-scrollbar { display: none; }
-
-.catchip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.catchip.cat-all { --cat: var(--accent); }
-.catchip[aria-pressed='true'] {
-  background: var(--cat);
-  border-color: var(--cat);
-  color: #fff;
-}
-@media (prefers-color-scheme: dark) {
-  .catchip.cat-all[aria-pressed='true'] { color: #1a1b1e; }
-}
-.catcount { font-size: 0.72rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
-
-.end-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-
-/* Install button and notices */
-.topbar-right { display: flex; align-items: center; gap: 10px; }
-.install {
-  padding: 5px 12px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
-.notice {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  font-size: 0.82rem;
-  background: color-mix(in srgb, var(--accent) 12%, var(--card));
-  border-bottom: 1px solid var(--line);
-}
-.notice.offline { background: color-mix(in srgb, var(--muted) 16%, var(--card)); }
-.notice-action, .notice-close {
-  margin-left: auto;
-  padding: 2px 8px;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.notice-close { font-size: 1.1rem; line-height: 1; color: var(--muted); }
-
-/* Refresh feedback: spinner on the button, result in a snackbar */
-.refresh-btn { display: inline-flex; align-items: center; gap: 6px; }
 .refresh-btn:disabled { cursor: progress; opacity: 0.85; }
 .spinner {
-  width: 0.9em;
-  height: 0.9em;
+  width: 0.95em;
+  height: 0.95em;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
@@ -355,18 +209,65 @@ a:focus-visible, button:focus-visible {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.app { position: relative; }
+/* Like and share */
+.actions {
+  flex: none;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding-right: calc(12px * 3); /* centre under the front card, not the peeking ones */
+}
+.actions.hidden { visibility: hidden; }
+
+.action {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.action svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.action.like.on { color: var(--like); }
+.action.like.on svg { fill: currentColor; animation: pop 0.32s ease-out; }
+.action:active { transform: scale(0.94); }
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Snackbar: above the buttons */
 .snackbar-slot {
   position: absolute;
   left: 0;
   right: 0;
-  /* Above the card footer so "Read full story" stays tappable. */
-  bottom: calc(84px + env(safe-area-inset-bottom));
+  bottom: calc(env(safe-area-inset-bottom) + 104px);
   display: flex;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 20px;
   pointer-events: none;
-  z-index: 10;
+  z-index: 200;
 }
 .snackbar {
   pointer-events: auto;
@@ -380,7 +281,7 @@ a:focus-visible, button:focus-visible {
   font-size: 0.88rem;
   font-weight: 600;
   text-align: left;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
   cursor: pointer;
   animation: snack-in 0.2s ease-out;
 }
@@ -396,6 +297,18 @@ a:focus-visible, button:focus-visible {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Short screens: smaller type so a 60-word summary still leaves some photo showing. */
+@media (max-height: 700px) {
+  .app { padding-top: calc(env(safe-area-inset-top) + 10px); }
+  .ncard-text { padding: 60px 18px 16px; }
+  .ncard-title { font-size: 1.18rem; }
+  .ncard-summary { font-size: 0.92rem; line-height: 1.45; }
+  .ncard-hint { margin-top: 8px; }
+  .actions { height: 76px; }
+  .action { width: 52px; height: 52px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snackbar, .spinner { animation: none; }
+  .slot, .snackbar, .spinner, .action.like.on svg { transition: none; animation: none; }
 }

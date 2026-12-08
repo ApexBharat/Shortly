@@ -1,76 +1,58 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Card from './Card.jsx';
-import CategoryBar from './CategoryBar.jsx';
+import CardStack from './CardStack.jsx';
 import Snackbar from './Snackbar.jsx';
-import { categoryOptions, fetchNews, loadSavedNews, newer, saveNews, timeAgo } from './news.js';
+import { fetchNews, loadLikes, loadSavedNews, newer, saveLikes, saveNews, timeAgo, toggleLike } from './news.js';
 import { warmImages } from './pwa.js';
-import useInstall from './useInstall.js';
-
-const FILTER_KEY = 'shortly:category';
-const readFilter = () => {
-  try { return localStorage.getItem(FILTER_KEY) || 'all'; } catch { return 'all'; }
-};
+import { shareStory } from './share.js';
 
 // Refetch when the app comes back to the foreground after this long.
 const STALE_MS = 15 * 60 * 1000;
-// The feed is rebuilt hourly; older than this means we're not seeing fresh news.
+// Older than this, tell the reader the news isn't fresh.
 const OLD_FEED_MS = 2 * 60 * 60 * 1000;
 // Keep the spinner up at least this long so a quick check is still visible.
 const MIN_SPIN_MS = 600;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// What a manual refresh found, as a snackbar message.
 function refreshMessage(result, news) {
   const age = timeAgo(news?.generatedAt);
   switch (result) {
-    case 'new':
-      return { text: `Updated · news from ${age}`, tone: 'good' };
-    case 'same':
-      return { text: `No newer news yet · last update ${age}` };
-    case 'offline':
-      return { text: "You're offline · showing saved news", tone: 'warn' };
-    default:
-      return { text: "Couldn't reach Shortly · try again in a bit", tone: 'warn' };
+    case 'new': return { text: `Updated · news from ${age}`, tone: 'good' };
+    case 'same': return { text: `No newer stories yet · last update ${age}` };
+    case 'offline': return { text: "You're offline · showing saved news", tone: 'warn' };
+    default: return { text: "Couldn't reach Shortly · try again in a bit", tone: 'warn' };
   }
 }
 
 export default function App() {
   const [news, setNews] = useState(loadSavedNews);
   const [error, setError] = useState(null);
-  const [offline, setOffline] = useState(() => !navigator.onLine);
-  const [current, setCurrent] = useState(0);
-  const [filter, setFilter] = useState(readFilter);
-  const feedRef = useRef(null);
-  const lastFetch = useRef(0);
-  const { canInstall, install, iosHint } = useInstall();
-  const [showIosHint, setShowIosHint] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [likes, setLikes] = useState(loadLikes);
   const [refreshing, setRefreshing] = useState(false);
   const [snack, setSnack] = useState(null);
   const newsRef = useRef(news);
   newsRef.current = news;
+  const lastFetch = useRef(0);
 
-  // Fetch the feed. Resolves to what happened: 'new' (a newer feed is now shown),
-  // 'same' (nothing newer), 'offline' (answered from the offline cache) or 'error'.
+  const notify = useCallback((msg) => setSnack({ id: Date.now(), ...msg }), []);
+  const hideSnack = useCallback(() => setSnack(null), []);
+
+  // Fetch the feed. Resolves to 'new', 'same', 'offline' (answered from the offline cache) or 'error'.
   const load = useCallback(async () => {
     lastFetch.current = Date.now();
     setError(null);
     try {
       const { news: fresh, fromCache } = await fetchNews();
-      setOffline(fromCache);
       saveNews(fresh);
       const shown = newsRef.current;
       const next = newer(shown, fresh);
       if (next === shown) return fromCache ? 'offline' : 'same';
-      // A newer feed replaces what's on screen: start from its top story.
-      if (shown && feedRef.current) {
-        feedRef.current.scrollTop = 0;
-        setCurrent(0);
-      }
       newsRef.current = next;
       setNews(next);
+      setIndex(0); // a newer feed starts from its top story
       return fromCache ? 'offline' : 'new';
     } catch (e) {
-      setOffline(true);
       setError(e.message || 'Could not load news');
       return 'error';
     }
@@ -82,17 +64,24 @@ export default function App() {
     setRefreshing(true);
     const [result] = await Promise.all([load(), wait(MIN_SPIN_MS)]);
     setRefreshing(false);
-    setSnack({ id: Date.now(), ...refreshMessage(result, newsRef.current) });
-  }, [load, refreshing]);
+    notify(refreshMessage(result, newsRef.current));
+  }, [load, notify, refreshing]);
 
-  const hideSnack = useCallback(() => setSnack(null), []);
-
+  // First load: say so if what we can show is offline or old.
   useEffect(() => {
-    load();
-  }, [load]);
+    load().then((result) => {
+      const shown = newsRef.current;
+      if (!shown) return;
+      const age = Date.now() - Date.parse(shown.generatedAt);
+      if (result === 'offline' || (result === 'error' && !navigator.onLine)) {
+        notify({ text: `You're offline · news from ${timeAgo(shown.generatedAt)}`, tone: 'warn' });
+      } else if (age > OLD_FEED_MS) {
+        notify({ text: `Showing news from ${timeAgo(shown.generatedAt)}` });
+      }
+    });
+  }, [load, notify]);
 
-  // First visit: refetch once the service worker takes control, so its cache
-  // also holds the feed for offline use.
+  // First visit: refetch once the service worker takes control, so its cache holds the feed.
   useEffect(() => {
     const sw = navigator.serviceWorker;
     if (!sw || sw.controller) return;
@@ -101,19 +90,16 @@ export default function App() {
     return () => sw.removeEventListener('controllerchange', onControl);
   }, [load]);
 
-  // Back online, or back in the foreground after a while: refresh.
+  // Back online, or back in the foreground after a while: refresh quietly.
   useEffect(() => {
     const onOnline = () => load();
-    const onOffline = () => setOffline(true);
     const onVisible = () => {
       if (document.visibilityState === 'visible' && Date.now() - lastFetch.current > STALE_MS) load();
     };
     window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [load]);
@@ -123,141 +109,111 @@ export default function App() {
     if (news && import.meta.env.PROD) warmImages(news.stories);
   }, [news]);
 
-  const feedAge = news?.generatedAt ? Date.now() - Date.parse(news.generatedAt) : 0;
+  const stories = news?.stories || [];
+  const count = stories.length ? stories.length + 1 : 0; // + the "all caught up" card
+  const current = index < stories.length ? stories[index] : null;
+  const liked = Boolean(current && likes[current.id]);
 
-  const options = useMemo(() => (news ? categoryOptions(news) : []), [news]);
-  // A remembered category with no stories today falls back to All.
-  const active = options.some((o) => o.key === filter) ? filter : 'all';
-  const stories = useMemo(() => {
-    const all = news?.stories || [];
-    return active === 'all' ? all : all.filter((s) => s.category === active);
-  }, [news, active]);
+  const like = () => {
+    if (!current) return;
+    const next = toggleLike(likes, current);
+    setLikes(next);
+    saveLikes(next);
+  };
 
-  const changeFilter = useCallback((key) => {
-    setFilter(key);
-    try { localStorage.setItem(FILTER_KEY, key); } catch { /* private mode */ }
-    if (feedRef.current) feedRef.current.scrollTop = 0;
-    setCurrent(0);
+  const share = async () => {
+    if (!current) return;
+    const result = await shareStory(current);
+    if (result === 'copied') notify({ text: 'Link copied', tone: 'good' });
+    if (result === 'failed') notify({ text: "Couldn't share this story", tone: 'warn' });
+  };
+
+  const openStory = useCallback((i) => {
+    const s = newsRef.current?.stories[i];
+    if (s) window.open(s.link, '_blank', 'noopener,noreferrer');
   }, []);
 
-  // Track which card is snapped into view.
-  const onScroll = useCallback(() => {
-    const el = feedRef.current;
-    if (el) setCurrent(Math.round(el.scrollTop / el.clientHeight));
-  }, []);
+  const renderCard = useCallback((i) => {
+    if (i < stories.length) {
+      const s = stories[i];
+      return <Card story={s} categoryLabel={news.categories[s.category] || s.category} />;
+    }
+    return (
+      <section className="ncard end-card">
+        <p className="end-title">You're all caught up</p>
+        <p className="end-sub">
+          {stories.length} stories worth knowing from the last {news.windowHours} hours.
+          {news.generatedAt && ` Updated ${timeAgo(news.generatedAt)}.`}
+        </p>
+        <div className="end-actions">
+          <button type="button" className="pill" onClick={() => setIndex(0)}>Start again</button>
+          <RefreshButton busy={refreshing} onClick={refresh} label="Check for new stories" />
+        </div>
+      </section>
+    );
+  }, [news, refresh, refreshing, stories]);
 
-  const goTo = useCallback((i) => {
-    const el = feedRef.current;
-    if (!el) return;
-    el.scrollTo({ top: i * el.clientHeight, behavior: 'smooth' });
-  }, []);
-
-  // Keyboard: arrows, j/k, page keys, space.
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.target.closest?.('input, textarea, select')) return;
-      const next = ['ArrowDown', 'j', 'PageDown', ' '].includes(e.key);
-      const prev = ['ArrowUp', 'k', 'PageUp'].includes(e.key);
-      if (!next && !prev) return;
-      e.preventDefault();
-      goTo(Math.max(0, Math.min(stories.length, current + (next ? 1 : -1))));
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [current, goTo, stories.length]);
+  const keyFor = useCallback((i) => (i < stories.length ? stories[i].id : 'end'), [stories]);
 
   return (
     <div className="app">
-      <header className="topbar">
-        <h1 className="brand">Shortly</h1>
-        <div className="topbar-right">
-          {news?.generatedAt && (
-            <span className="updated">Updated {timeAgo(news.generatedAt)}</span>
-          )}
-          {canInstall && (
-            <button
-              type="button"
-              className="install"
-              onClick={iosHint ? () => setShowIosHint((v) => !v) : install}
-            >
-              Install
-            </button>
-          )}
-        </div>
-      </header>
-
-      {showIosHint && (
-        <div className="notice" role="status">
-          To install, tap <strong>Share</strong> then <strong>Add to Home Screen</strong>.
-          <button type="button" className="notice-close" aria-label="Close" onClick={() => setShowIosHint(false)}>×</button>
-        </div>
-      )}
-
-      {news && (offline || feedAge > OLD_FEED_MS) && (
-        <div className="notice offline" role="status">
-          {offline ? 'Offline · showing' : 'Showing'} news from {timeAgo(news.generatedAt) || 'earlier'}
-          <RefreshButton busy={refreshing} onClick={refresh} className="notice-action" label="Retry" />
-        </div>
-      )}
-
-      {news && options.length > 2 && (
-        <CategoryBar options={options} value={active} onChange={changeFilter} />
-      )}
-
-      {!news && !error && <div className="status">Loading the last 24 hours…</div>}
-
-      {error && !news && (
-        <div className="status">
-          <p>{error}</p>
-          <RefreshButton busy={refreshing} onClick={refresh} className="button" label="Try again" />
-        </div>
-      )}
-
-      <Snackbar message={snack} onDone={hideSnack} />
+      <h1 className="visually-hidden">Shortly</h1>
 
       {news && (
-        <main className="feed" ref={feedRef} onScroll={onScroll}>
-          {stories.map((story, i) => (
-            <Card
-              key={story.id}
-              story={story}
-              categoryLabel={news.categories[story.category] || story.category}
-              index={i}
-              total={stories.length}
-              eager={Math.abs(i - current) <= 1}
-            />
-          ))}
-          <section className="card end-card">
-            <p className="end-title">You're all caught up</p>
-            <p className="end-sub">
-              {stories.length} {active === 'all' ? '' : `${news.categories[active] || active} `}
-              {stories.length === 1 ? 'story' : 'stories'} from the last {news.windowHours} hours.
-              {news.generatedAt && ` Updated ${timeAgo(news.generatedAt)}.`}
-            </p>
-            <div className="end-actions">
-              <button type="button" className="button" onClick={() => goTo(0)}>Back to top</button>
-              {active !== 'all' && (
-                <button type="button" className="button" onClick={() => changeFilter('all')}>
-                  See all stories
-                </button>
-              )}
-            </div>
-          </section>
-        </main>
+        <CardStack
+          count={count}
+          index={Math.min(index, count - 1)}
+          onIndexChange={setIndex}
+          renderCard={renderCard}
+          keyFor={keyFor}
+          onTap={openStory}
+          label="News stories"
+        />
       )}
+
+      {!news && (
+        <div className="stage">
+          <div className="ncard placeholder">
+            {error ? (
+              <>
+                <p className="end-title">Couldn't load the news</p>
+                <p className="end-sub">{error}</p>
+                <RefreshButton busy={refreshing} onClick={refresh} label="Try again" />
+              </>
+            ) : (
+              <p className="end-sub">Loading the last 24 hours…</p>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className={`actions${current ? '' : ' hidden'}`}>
+        <button
+          type="button"
+          className={`action like${liked ? ' on' : ''}`}
+          aria-pressed={liked}
+          aria-label={liked ? 'Unlike' : 'Like'}
+          onClick={like}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+        <button type="button" className="action share" aria-label="Share" onClick={share}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+        </button>
+      </div>
+
+      <Snackbar message={snack} onDone={hideSnack} />
     </div>
   );
 }
 
-function RefreshButton({ busy, onClick, className, label }) {
+function RefreshButton({ busy, onClick, label }) {
   return (
-    <button
-      type="button"
-      className={`${className} refresh-btn`}
-      onClick={onClick}
-      disabled={busy}
-      aria-busy={busy}
-    >
+    <button type="button" className="pill refresh-btn" onClick={onClick} disabled={busy} aria-busy={busy}>
       {busy && <span className="spinner" aria-hidden="true" />}
       {busy ? 'Checking…' : label}
     </button>
