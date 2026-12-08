@@ -64,33 +64,6 @@ export function timeAgo(iso, now = Date.now()) {
   return `${days}d ago`;
 }
 
-// "The Hindu, NDTV and 3 more"
-export function sourceLine(sources, shown = 2) {
-  const names = sources.map((s) => s.name);
-  if (names.length <= shown + 1) {
-    return names.length > 1
-      ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`
-      : names[0] || '';
-  }
-  return `${names.slice(0, shown).join(', ')} and ${names.length - shown} more`;
-}
-
-// Filter options in the feed's category order, only those with stories.
-export function categoryOptions(news) {
-  const counts = {};
-  for (const s of news.stories) counts[s.category] = (counts[s.category] || 0) + 1;
-  const ordered = [
-    ...Object.keys(news.categories),
-    ...Object.keys(counts).filter((k) => !(k in news.categories)),
-  ];
-  return [
-    { key: 'all', label: 'All', count: news.stories.length },
-    ...ordered
-      .filter((k) => counts[k])
-      .map((k) => ({ key: k, label: news.categories[k] || k, count: counts[k] })),
-  ];
-}
-
 // Last good feed, so the app opens instantly and still works offline.
 const CACHE_KEY = 'shortly:news';
 
@@ -117,4 +90,43 @@ export function newer(a, b) {
   if (!a) return b;
   if (!b) return a;
   return Date.parse(b.generatedAt || 0) > Date.parse(a.generatedAt || 0) ? b : a;
+}
+
+// Liked stories, kept on this device only: { [id]: { title, link, likedAt } }.
+const LIKES_KEY = 'shortly:likes';
+const MAX_LIKES = 300;
+
+export function loadLikes(storage = globalThis.localStorage) {
+  try {
+    const raw = storage?.getItem(LIKES_KEY);
+    const likes = raw ? JSON.parse(raw) : {};
+    return likes && typeof likes === 'object' ? likes : {};
+  } catch {
+    return {};
+  }
+}
+
+// Returns a new likes object with the story liked or unliked; keeps the newest MAX_LIKES.
+export function toggleLike(likes, story, now = Date.now()) {
+  const next = { ...likes };
+  if (next[story.id]) {
+    delete next[story.id];
+    return next;
+  }
+  next[story.id] = { title: story.title, link: story.link, likedAt: now };
+  const ids = Object.keys(next);
+  if (ids.length > MAX_LIKES) {
+    ids.sort((a, b) => next[a].likedAt - next[b].likedAt)
+      .slice(0, ids.length - MAX_LIKES)
+      .forEach((id) => delete next[id]);
+  }
+  return next;
+}
+
+export function saveLikes(likes, storage = globalThis.localStorage) {
+  try {
+    storage?.setItem(LIKES_KEY, JSON.stringify(likes));
+  } catch {
+    /* quota or private mode: likes last for this visit only */
+  }
 }

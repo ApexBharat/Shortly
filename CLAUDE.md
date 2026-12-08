@@ -18,11 +18,14 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
   - `src/feeds.js` RSS 2.0 / Atom / RDF parsing
   - `test/` node:test unit tests: `npm test`
 - `.github/workflows/deploy-app.yml` tests, builds `app/` (base path from Pages) and deploys to GitHub Pages on app changes to `main`.
-- `.github/workflows/fetch-news.yml` runs hourly at :07 (when GitHub's scheduler fires; see Known issues) and on manual dispatch; a manual run with `dry_run: true` ranks and prints the full list in the log without publishing (use it to trial tuning on a branch). Force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
+- `.github/workflows/fetch-news.yml` is scheduled hourly at :07 (GitHub runs it only every few hours; see Known issues) and on manual dispatch; a manual run with `dry_run: true` ranks and prints the full list in the log without publishing (use it to trial tuning on a branch). Force-pushes `data/news.json` and `data/report.json` to the single-commit `data` branch.
 - `app/` React + Vite PWA (plain JSX). `npm run dev`, `npm run build`, `npm test`.
-  - `src/news.js` feed URL, fetch, normalize, saved copy in localStorage, formatting (unit tested)
-  - `src/App.jsx` scroll-snap feed (one card per screen), category filter, offline/stale bar, refresh on return
-  - `src/Card.jsx` one story; image flexes so text never clips; category-coloured fallback if the image fails
+  - Immersive by design: the screen shows only the card stack plus Like and Share. No top bar, tabs, filters or banners; status goes in a transient snackbar.
+  - `src/news.js` feed URL, fetch, normalize, saved copy in localStorage, likes (device-only, newest 300), formatting (unit tested)
+  - `src/App.jsx` loads/refreshes the feed, like/share actions, end card ("all caught up", start again, check for new stories)
+  - `src/CardStack.jsx` swipeable stack: swipe left = next, right = back; arrows/j/k and wheel on desktop; tap opens the article. Geometry in `src/stack.js` (unit tested)
+  - `src/Card.jsx` one story, full-bleed photo with category, age, headline and summary on a dark fade; category-coloured fallback if the image fails
+  - `src/share.js` Web Share sheet, falls back to copying the link
   - `src/pwa.js` service worker registration (updates apply when the app is in the background), image warming
   - `vite.config.js` manifest and Workbox caching: news.json network-first (cache answers tagged `X-Shortly-From-Cache`), images cache-first. `BASE_PATH` env sets the Pages base (e.g. `/shortly/`).
 
@@ -51,14 +54,14 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 
 ## Next steps
 
-1. ~~App~~ done: swipe cards, category filter, offline, install.
+1. ~~App~~ done: swipeable card stack with like and share, offline, installable.
 2. ~~Deploy~~ `.github/workflows/deploy-app.yml` builds `app/` and publishes to Pages on app changes to `main` (Pages source: GitHub Actions). Site: https://apexbharat.github.io/Shortly/
 3. **Tune (next):** review a few days of `report.json` and results; adjust rules and weights.
 
 ## Known issues
 
 - Indian Express returns HTTP 403 to all four feeds from GitHub's runners (since 2026-12-04). Not worked around; drop or replace those feeds if it persists.
-- GitHub's hourly schedule has not fired once (checked over 21h, also after the owner re-committed the cron line). News only updates on manual runs until an outside timer (e.g. cron-job.org calling the workflow_dispatch API with a fine-grained token, Actions: write) is set up.
+- GitHub's hourly schedule fires irregularly: none for the first ~21h, then every 5–13h instead of hourly (seen 2026-12-04..08). For true hourly updates use an outside timer (e.g. cron-job.org calling the workflow_dispatch API with a fine-grained token, Actions: write).
 - Some single-source picks are state-level news (e.g. a district hospital unit). A location filter would need a list of place names; not done.
 - Tail of the list can include weak 1–2 source stories; tune via rules.
 
