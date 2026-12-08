@@ -52,22 +52,13 @@ export default defineConfig({
         runtimeCaching: [
           {
             // The latest edition: network first, the saved copy when offline.
-            urlPattern: ({ url }) => url.pathname.endsWith('/api/latest'),
+            urlPattern: ({ url }) => url.pathname.endsWith('/edition.json') || url.pathname.endsWith('/api/latest'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'brief-edition',
               networkTimeoutSeconds: 5,
               expiration: { maxEntries: 2 },
               cacheableResponse: { statuses: [200] },
-            },
-          },
-          {
-            urlPattern: ({ url }) => url.hostname === 'images.unsplash.com',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'brief-photos',
-              expiration: { maxEntries: 150, maxAgeSeconds: 7 * 24 * 3600, purgeOnQuotaError: true },
-              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],

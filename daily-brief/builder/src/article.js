@@ -97,17 +97,19 @@ export function extractText(html) {
 // Returns the text the LLM may work from. The article text lives only in
 // memory for one story and is never saved or returned to readers.
 export async function sourceText(story, { fetchImpl, robots, config }) {
-  const fallback = { text: story.description, premium: false, from: 'rss' };
-  if (!robots || !allowedByRobots(robots, story.url)) return fallback;
+  const fallback = (reason) => ({ text: story.description, premium: false, from: 'rss', reason });
+  if (!robots) return fallback('robots.txt unavailable');
+  if (!allowedByRobots(robots, story.url)) return fallback('robots.txt disallows');
   try {
     const res = await fetchImpl(story.url, { headers: { 'user-agent': config.userAgent, accept: 'text/html' } });
-    if (!res.ok) return fallback;
+    if (!res.ok) return fallback(`HTTP ${res.status}`);
     const html = (await res.text()).slice(0, 600_000);
-    if (isPremium(html, story.url)) return { text: story.description, premium: true, from: 'rss' };
+    if (isPremium(html, story.url)) return { text: story.description, premium: true, from: 'rss', reason: 'premium' };
     const text = extractText(html);
-    if (wordCount(text) < config.minArticleWords) return fallback;
-    return { text: clipWords(text, config.maxSourceWords), premium: false, from: 'article' };
-  } catch {
-    return fallback;
+    const n = wordCount(text);
+    if (n < config.minArticleWords) return fallback(`only ${n} words found in the page`);
+    return { text: clipWords(text, config.maxSourceWords), premium: false, from: 'article', reason: `${n} words` };
+  } catch (err) {
+    return fallback(`fetch failed: ${err.message}`);
   }
 }

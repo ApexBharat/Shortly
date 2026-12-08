@@ -70,6 +70,16 @@ test('premium articles are summarised from the RSS description only', async () =
   assert.equal(edition.stories[0].premium, true);
 });
 
+test('the headline counts as source for the checks', async () => {
+  const writer = fakeWriter(() => goodStory({ why_it_matters: 'It is about topic0x0 and 1.5 things.' }));
+  const routesWithNumber = routes({ premium: true });
+  const { edition } = await buildEdition({ writer, fetchImpl: fakeFetch(routesWithNumber), now: clock, log: quiet, config: { limit: 1 } });
+  assert.equal(edition, null, 'the number is in neither headline nor text');
+  const ok = fakeWriter(() => goodStory({ why_it_matters: 'It is about National story 0 and more.' }));
+  const r2 = await buildEdition({ writer: ok, fetchImpl: fakeFetch(routesWithNumber), now: clock, log: quiet, config: { limit: 1 } });
+  assert.equal(r2.edition.stories.length, 1);
+});
+
 test('a rejected answer is retried once with the reason', async () => {
   const copied = goodStory({ summary: goodStory().summary + ' Officials from several ministries met on Tuesday to review the progress of the coastal programme.' });
   const writer = fakeWriter((n) => (n === 1 ? copied : goodStory()));
@@ -96,6 +106,8 @@ test('checks: invented numbers and names are caught, source ones pass', () => {
   const base = goodStory();
   assert.deepEqual(unsupported({ ...base, summary: 'The Reserve Bank held its rate at 6.5% as Malhotra explained.' }, source), []);
   assert.deepEqual(unsupported({ ...base, summary: 'The bank held the rate, said Ravi Kumar, for 2027.', backstory: 'It began in 2019.' }, source).sort(), ['2019', '2027', 'Kumar', 'Ravi'].sort());
+  // Spelling variants that share a stem pass (Kerala / Keralam).
+  assert.deepEqual(unsupported({ ...base, summary: 'Rates matter in Kerala, said Malhotra.' }, `${source} Keralam`), []);
   // Sentence starts are not names.
   assert.deepEqual(unsupported({ ...base, summary: 'Rates stayed put. Borrowers will notice.' }, source), []);
 });

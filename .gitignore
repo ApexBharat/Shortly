@@ -2,6 +2,6 @@ node_modules/
 data/
 dist/
 .DS_Store
-.wrangler/
-.dev.vars
 .env
+*.gguf
+daily-brief/builder/out/

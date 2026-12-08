@@ -69,11 +69,11 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 
 ## Daily Brief (`daily-brief/`)
 
-A separate PWA, added by the owner's decision: it uses an LLM and Cloudflare, so Shortly's no-AI and GitHub-only hosting rules don't apply to it. Setup and details: `daily-brief/README.md`.
+A separate PWA, added by the owner's decision. It uses an open language model, so Shortly's no-AI rule doesn't apply to it; like Shortly it must use no outside APIs or keys and only free GitHub hosting. Setup and details: `daily-brief/README.md`.
 
-- `worker/` Cloudflare Worker (plain JS, `@anthropic-ai/sdk`). Cron `30 18,2,10 * * *` starts an edition (The Hindu RSS, dedupe, top 30 by section quota); cron `*/5 * * * *` writes `STORIES_PER_RUN` stories per run (free plan: 50 subrequests per run); publishes to KV `edition:latest` only when complete, else keeps the previous one. `GET /api/latest`, `GET /api/status`, `POST /api/run` (RUN_TOKEN). LLM provider via `LLM_PROVIDER`/`LLM_MODEL` (anthropic default `claude-opus-5-5`, effort `low`, structured output, refusal fallback; openai; gemini). Config in `src/config.js`, prompt and validation in `src/llm.js`. Tests: `npm test` (fake fetch and KV).
-- `app/` Vite + vanilla JS PWA: home list with section chips, Medium-style reader. `npm run dev` serves `dev/sample-edition.json` (labelled sample, dev only) at `/api/latest`. `VITE_API_URL` points builds at the Worker. Tests: `npm test`.
-- Rules: never store or show full article text (in memory only); 8-word copy check with one retry; premium (`isAccessibleForFree:false`) and robots-blocked pages use the RSS description only; link every story to The Hindu; no Hindu images or logo (Unsplash with credit, gradient + emoji fallback); label summaries as AI-written.
+- `builder/` Node 22 (ESM). `.github/workflows/daily-brief.yml` runs hourly (:37); `node src/cli.js check` says if a new IST slot (00:00/08:00/16:00) has started, then `build` reads The Hindu RSS, picks the top 30 by section quota and writes each story with Qwen3 4B Instruct (GGUF, run on the runner CPU via node-llama-cpp, JSON-schema grammar). Publishes `edition.json` + `report.json` to the single-commit `brief-data` branch; too few good stories = nothing published. Model file cached with actions/cache. Pushes to non-main branches run a 3-story unpublished trial. Config in `src/config.js`, prompt in `src/prompt.js`, checks in `src/checks.js`. Tests: `npm test` (fake writer and fetch).
+- `app/` Vite + vanilla JS PWA at `<pages>/brief/` (built by `deploy-app.yml`; Shortly's service worker skips `/brief/`). Home list with section chips, Medium-style reader, drawn covers (section colours + emoji). `npm run dev` serves `dev/sample-edition.json` (labelled sample, dev only). Tests: `npm test`.
+- Rules: never store or show full article text (in memory only); 8-word copy check; numbers and summary names must appear in the source; one retry with the reason, then drop; premium (`isAccessibleForFree:false`) and robots-blocked pages use the RSS description only; link every story to The Hindu; no Hindu images or logo; label summaries as AI-written.
 
 ## Conventions
 

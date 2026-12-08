@@ -36,6 +36,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         navigateFallback: 'index.html',
+        // Daily Brief lives at <base>brief/ with its own service worker.
+        navigateFallbackDenylist: [/\/brief\//],
         cleanupOutdatedCaches: true,
         // Control the page on first visit so its images land in the cache;
         // updates still wait (no skipWaiting) until pwa.js applies them.

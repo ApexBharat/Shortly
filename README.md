@@ -46,4 +46,4 @@ Swipe up and down (or use the arrow keys) to move between stories. Tap a categor
 
 ## Daily Brief
 
-[`daily-brief/`](daily-brief/) is a separate app in this repository: news summaries with backstory and vocabulary, built from The Hindu's top stories every 8 hours with an LLM, on Cloudflare. See [its README](daily-brief/README.md) for setup.
+[`daily-brief/`](daily-brief/) is a separate app in this repository: news summaries with backstory and vocabulary, built from The Hindu's top stories three times a day by an open-source model that runs in GitHub Actions (no outside APIs or keys). It's at https://apexbharat.github.io/Shortly/brief/. See [its README](daily-brief/README.md) for setup.

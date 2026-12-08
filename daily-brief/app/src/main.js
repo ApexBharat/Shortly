@@ -112,24 +112,13 @@ async function refresh() {
   const changed = edition?.edition !== state.edition?.edition || status !== state.status;
   state.edition = edition;
   state.status = status;
-  if (!changed) return warm(status, edition);
+  if (!changed) return;
   const r = route();
   // Re-render the list; in the reader, only if the open story was waiting
   // for the edition or is no longer in it (never mid-read otherwise).
   if (r.name === 'home') renderHome();
   else if (wasLoading && !app.querySelector('.reader')) render();
   else if (!edition?.stories.some((s) => s.id === r.id)) render();
-  warm(status, edition);
-}
-
-function warm(status, edition) {
-  if (status === 'ok' && navigator.serviceWorker?.controller) warmPhotos(edition);
-}
-
-// Fetch card thumbnails once so the list has pictures offline too.
-function warmPhotos(edition) {
-  const urls = edition.stories.map((s) => s.image?.thumb).filter(Boolean);
-  for (const url of urls) fetch(url, { mode: 'no-cors' }).catch(() => {});
 }
 
 render();

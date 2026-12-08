@@ -36,6 +36,17 @@ export function validateStory(raw) {
 
 const ALWAYS_OK = new Set(['india', 'indian', 'indians']);
 
+// A word counts as known if the source has it, or a spelling that shares
+// its stem (Kerala / Keralam, Tamil Nadu's / Tamil Nadu).
+function known(word, srcWords) {
+  if (ALWAYS_OK.has(word) || srcWords.has(word)) return true;
+  if (word.length < 5) return false;
+  for (const w of srcWords) {
+    if (w.length >= 5 && (w.startsWith(word) || word.startsWith(w))) return true;
+  }
+  return false;
+}
+
 function numbers(text) {
   return (text.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/[,.]+$/, '').replace(/,/g, ''));
 }
@@ -58,7 +69,7 @@ export function unsupported(story, source) {
   for (const field of [story.summary, story.why_it_matters]) {
     for (const name of names(field)) {
       const parts = words(name);
-      if (parts.some((p) => !srcWords.has(p) && !ALWAYS_OK.has(p))) bad.add(name);
+      if (parts.some((p) => !known(p, srcWords))) bad.add(name);
     }
   }
   return [...bad];

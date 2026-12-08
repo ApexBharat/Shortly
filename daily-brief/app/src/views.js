@@ -1,18 +1,13 @@
 import { h, icon, ICONS } from './dom.js';
 import { dateLabel, highlight, paragraphs, readingMinutes, sectionGradient, sectionsOf, updatedLabel } from './format.js';
 
-export function media(story, { big = false } = {}) {
-  const fallback = () =>
-    h('div', { class: 'media fallback', style: { background: sectionGradient(story.section) }, 'aria-hidden': 'true' }, h('span', { class: 'media-emoji' }, story.emoji || '📰'));
-  if (!story.image?.url) return fallback();
-  const img = h('img', {
-    src: big ? story.image.url : story.image.thumb || story.image.url,
-    alt: story.image.alt || '',
-    loading: big ? 'eager' : 'lazy',
-    decoding: 'async',
-    onerror: (e) => e.currentTarget.parentElement?.replaceWith(fallback()),
-  });
-  return h('div', { class: 'media', style: { background: story.image.color || sectionGradient(story.section) } }, img);
+// A drawn cover: the section's colours and the story's emoji.
+export function media(story) {
+  return h(
+    'div',
+    { class: 'media', style: { background: sectionGradient(story.section) }, 'aria-hidden': 'true' },
+    h('span', { class: 'media-emoji' }, story.emoji || '📰'),
+  );
 }
 
 function meta(story) {
@@ -69,18 +64,13 @@ export function homeView({ edition, status, filter, onFilter, onTheme }) {
   root.append(chips);
   const stories = edition.stories.filter((s) => !filter || s.section === filter);
   root.append(h('main', { class: 'list' }, stories.map((s, i) => card(s, i === 0))));
-  root.append(h('footer', { class: 'foot' }, 'Summaries are written with AI from The Hindu’s reporting. Photos from Unsplash.'));
+  root.append(h('footer', { class: 'foot' }, 'Summaries are written by an open-source AI model from The Hindu’s reporting. Tap a story to read it; each links to the original.'));
   return root;
 }
 
 export function readerView(story) {
   const article = h('article', { class: 'reader' });
-  const cover = h('figure', { class: 'cover' }, media(story, { big: true }));
-  if (story.image?.credit) {
-    cover.append(
-      h('figcaption', {}, 'Photo by ', h('a', { href: story.image.credit.link, target: '_blank', rel: 'noopener' }, story.image.credit.name), ' on ', h('a', { href: story.image.unsplash, target: '_blank', rel: 'noopener' }, 'Unsplash')),
-    );
-  }
+  const cover = h('figure', { class: 'cover' }, media(story));
   article.append(cover);
 
   const col = h('div', { class: 'column' });
@@ -119,7 +109,7 @@ export function readerView(story) {
 
   col.append(h('a', { class: 'readmore', href: story.url, target: '_blank', rel: 'noopener' }, 'Read full article on The Hindu ', icon(ICONS.arrow)));
   col.append(
-    h('p', { class: 'note' }, story.premium ? 'Written with AI from the story’s public description; the full report is for The Hindu’s subscribers.' : 'Written with AI from The Hindu’s report. Read the original for full details.'),
+    h('p', { class: 'note' }, story.premium ? 'Written by an open-source AI model from the story’s public description; the full report is for The Hindu’s subscribers.' : 'Written by an open-source AI model from The Hindu’s report. AI can make mistakes: read the original for full details.'),
   );
   article.append(col);
 

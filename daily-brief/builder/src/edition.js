@@ -29,7 +29,7 @@ async function writeStory(item, source, { writer, config }) {
   for (let attempt = 0; attempt < config.attempts; attempt += 1) {
     try {
       const text = await writer.write(SYSTEM_PROMPT, userPrompt(item, source, feedback));
-      return checkStory(parseJson(text), source.text, config.ngram);
+      return checkStory(parseJson(text), `${item.title}\n${source.text}`, config.ngram);
     } catch (err) {
       lastError = err;
       feedback = `Your previous answer was rejected because ${err.message}. Write it again and follow every rule.`;
@@ -57,7 +57,7 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
   if (queue.length < needed) return { edition: null, report: { ...report, reason: 'too few stories in the feeds' } };
 
   const robots = await loadRobots(SITE, fetchImpl, config.userAgent);
-  if (!robots) log('robots.txt unavailable: using RSS descriptions only');
+  log(robots ? `robots.txt: ${robots.length} rules for us` : 'robots.txt unavailable: using RSS descriptions only');
 
   const done = [];
   for (const [i, item] of queue.entries()) {
@@ -70,11 +70,11 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
     try {
       const story = await writeStory(item, source, { writer, config });
       done.push({ id: storyId(item.url), ...story, section: item.section, url: item.url, publishedAt: item.publishedAt, premium: source.premium });
-      report.stories.push({ url: item.url, ok: true, from: source.from, seconds: Math.round((now() - t0) / 1000) });
-      log(`[${i + 1}/${queue.length}] ok (${source.from}, ${Math.round((now() - t0) / 1000)}s) ${story.title}`);
+      report.stories.push({ url: item.url, ok: true, from: source.from, why: source.reason, seconds: Math.round((now() - t0) / 1000) });
+      log(`[${i + 1}/${queue.length}] ok (${source.from}: ${source.reason}, ${Math.round((now() - t0) / 1000)}s) ${story.title}`);
     } catch (err) {
-      report.stories.push({ url: item.url, ok: false, from: source.from, error: String(err.message || err).slice(0, 300) });
-      log(`[${i + 1}/${queue.length}] dropped: ${item.title}: ${err.message}`);
+      report.stories.push({ url: item.url, ok: false, from: source.from, why: source.reason, error: String(err.message || err).slice(0, 300) });
+      log(`[${i + 1}/${queue.length}] dropped (${source.from}: ${source.reason}): ${item.title}: ${err.message}`);
     }
   }
   if (done.length < needed) return { edition: null, report: { ...report, reason: `only ${done.length} stories passed the checks` } };
