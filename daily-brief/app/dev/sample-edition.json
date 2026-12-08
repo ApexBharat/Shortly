@@ -1,0 +1,204 @@
+{
+  "edition": "sample",
+  "sample": true,
+  "note": "Sample edition for local development only. Not real news.",
+  "generatedAt": "2026-12-08T02:40:00Z",
+  "updatedAt": "2026-12-08T02:30:00Z",
+  "source": "The Hindu",
+  "sections": [
+    "National",
+    "World",
+    "Business",
+    "Science",
+    "Sport",
+    "Editorial"
+  ],
+  "stories": [
+    {
+      "id": "sample-1",
+      "section": "National",
+      "emoji": "🌧️",
+      "title": "Sample: How the monsoon’s arrival over Kerala is declared",
+      "summary": "This is a sample story that shows how a Daily Brief reads. Every year, the India Meteorological Department announces the onset of the southwest monsoon over Kerala, usually around the first of June. The date is not picked by looking at a single rainy day.\n\nForecasters check a set of criteria. Rain must be widespread across a list of weather stations in Kerala and nearby areas for two days in a row. Westerly winds must be strong and deep enough, and satellites must show thick cloud cover over the region.\n\nOnly when these signals line up is the onset declared. After that, the monsoon usually advances northwards in stages and covers the whole country by early July. A sustained, well-spread monsoon matters more to farmers than an early start.",
+      "backstory": "Indian farmers have depended on monsoon rain for centuries. The weather department has tracked the monsoon since the nineteenth century and set out formal onset rules in 2006.",
+      "why_it_matters": "About half of India’s farmland depends on rain, so the monsoon shapes food prices and rural incomes.",
+      "vocabulary": [
+        {
+          "word": "onset",
+          "meaning": "the beginning of something",
+          "example": "The onset of winter brought foggy mornings."
+        },
+        {
+          "word": "criteria",
+          "meaning": "standards used to judge or decide something",
+          "example": "The judges explained their criteria before the contest."
+        },
+        {
+          "word": "sustained",
+          "meaning": "continuing for a long time without a break",
+          "example": "Sustained practice improved her music."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    },
+    {
+      "id": "sample-2",
+      "section": "World",
+      "emoji": "🌐",
+      "title": "Sample: Why the International Date Line zigzags across the Pacific",
+      "summary": "This sample explains a piece of geography rather than today’s news. The International Date Line marks where one calendar day ends and the next begins. It roughly follows the 180° meridian, halfway around the world from Greenwich.\n\nThe line is not straight. It bends around island nations so that each country keeps a single date across its territory. Kiribati, a country spread over many islands, moved the line in 1995 so that all its islands share the same day.\n\nThe line is a convention, not a law set by any treaty. Countries decide which side of it they want to be on, often for the convenience of trade with their neighbours.",
+      "backstory": "Sailors in the age of exploration noticed they gained or lost a day when circling the globe. An agreed line on maps solved the confusion.",
+      "why_it_matters": "Shipping, flights and global business all rely on everyone agreeing what day it is.",
+      "vocabulary": [
+        {
+          "word": "meridian",
+          "meaning": "an imaginary line on the Earth from the North Pole to the South Pole",
+          "example": "The town lies close to the meridian used for India’s time."
+        },
+        {
+          "word": "territory",
+          "meaning": "an area of land controlled by a country",
+          "example": "The islands are part of the country’s territory."
+        },
+        {
+          "word": "convenience",
+          "meaning": "the state of being easy or useful",
+          "example": "For convenience, we met at the station."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    },
+    {
+      "id": "sample-3",
+      "section": "Business",
+      "emoji": "🏦",
+      "title": "Sample: What the repo rate is and why loans follow it",
+      "summary": "This sample story explains a term you often see in business news. The repo rate is the interest rate at which the Reserve Bank of India lends money to commercial banks for short periods, against government bonds.\n\nWhen the rate goes up, borrowing becomes costlier for banks, and they tend to raise the rates they charge on home and car loans. When it falls, loans can become cheaper. This passing on of changes is called transmission.\n\nThe rate is set by the Monetary Policy Committee, which meets every two months. It works as a benchmark for the economy: by moving it, the central bank tries to keep inflation in check while supporting growth and liquidity in the banking system.",
+      "backstory": "India’s central bank was set up in 1935. Since 2016, a six-member committee has set the policy rate with a legal target for inflation.",
+      "why_it_matters": "The repo rate affects the interest you pay on loans and earn on deposits.",
+      "vocabulary": [
+        {
+          "word": "transmission",
+          "meaning": "the passing of something from one place or person to another",
+          "example": "The transmission of the signal took a few seconds."
+        },
+        {
+          "word": "benchmark",
+          "meaning": "a standard used to compare or measure other things",
+          "example": "Her score became the benchmark for the class."
+        },
+        {
+          "word": "liquidity",
+          "meaning": "how easily money is available to use",
+          "example": "Banks need liquidity to meet withdrawals."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    },
+    {
+      "id": "sample-4",
+      "section": "Science",
+      "emoji": "🚀",
+      "title": "Sample: How Chandrayaan-3 landed near the Moon’s south pole",
+      "summary": "This sample recalls a past event to show the reader layout. On 23 August 2023, the Vikram lander of India’s Chandrayaan-3 mission touched down near the Moon’s south pole, making India the first country to land in that region.\n\nThe final descent was autonomous: the lander used its own sensors and software to slow down, choose a safe spot and avoid boulders and craters. Engineers had changed the design after the 2019 attempt, adding stronger legs and more fuel.\n\nAfter landing, the Pragyan rover rolled out and studied the terrain during the lunar day, which lasts about two Earth weeks, measuring the elements in the soil before the cold lunar night set in.",
+      "backstory": "Chandrayaan-2’s lander crashed in 2019 during its final descent. Engineers studied the failure and redesigned the lander to cope with errors.",
+      "why_it_matters": "The Moon’s south pole may hold water ice, which future missions could use.",
+      "vocabulary": [
+        {
+          "word": "descent",
+          "meaning": "a movement downwards",
+          "example": "The plane began its descent into Chennai."
+        },
+        {
+          "word": "autonomous",
+          "meaning": "able to act on its own without outside control",
+          "example": "The robot is fully autonomous."
+        },
+        {
+          "word": "terrain",
+          "meaning": "an area of land and its physical features",
+          "example": "The hikers crossed rocky terrain."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    },
+    {
+      "id": "sample-5",
+      "section": "Sport",
+      "emoji": "🏏",
+      "title": "Sample: How the Decision Review System works in cricket",
+      "summary": "This sample story explains a rule rather than reporting a match. The Decision Review System, or DRS, lets players challenge an umpire’s decision using technology.\n\nBall-tracking predicts the path of the ball after it hits the pad. Sound and heat sensors help show whether the ball touched the bat. A team gets a limited number of unsuccessful reviews in each innings.\n\nIf the evidence is close, the original decision stands under the rule known as umpire’s call, so only clear mistakes are overturned. The system was once contentious, and some boards were slow to accept it, but it is now used in all international formats.",
+      "backstory": "Television replays exposed umpiring errors in the 2000s. DRS was first tried in a Test series in 2008.",
+      "why_it_matters": "Fewer wrong decisions mean results depend more on skill than on luck.",
+      "vocabulary": [
+        {
+          "word": "contentious",
+          "meaning": "likely to cause disagreement",
+          "example": "The new rule was contentious among players."
+        },
+        {
+          "word": "overturned",
+          "meaning": "changed or cancelled, as a decision",
+          "example": "The court overturned the earlier ruling."
+        },
+        {
+          "word": "evidence",
+          "meaning": "facts or signs that show something is true",
+          "example": "There was no evidence of damage."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    },
+    {
+      "id": "sample-6",
+      "section": "Editorial",
+      "emoji": "🖋️",
+      "title": "Sample: What an editorial is and how to read one",
+      "summary": "This sample explains the Editorial section. An editorial is an opinion piece that gives a newspaper’s own stance on an issue, without a reporter’s byline.\n\nA good editorial states the issue, sets out the facts, weighs the arguments on each side and ends with a clear view. Reading one closely helps you see how a writer builds a case and where the nuance lies.\n\nTry this: after reading, write one sentence that sums up the argument, and one that gives a rebuttal. It is a simple way to practise both comprehension and vocabulary.",
+      "backstory": "Newspapers have long used an editorial page to set out their views, apart from the news pages that report events.",
+      "why_it_matters": "Knowing the difference between news and opinion helps you judge what you read.",
+      "vocabulary": [
+        {
+          "word": "stance",
+          "meaning": "an attitude or position on an issue",
+          "example": "The council changed its stance on parking."
+        },
+        {
+          "word": "nuance",
+          "meaning": "a small, subtle difference in meaning or opinion",
+          "example": "The translation lost the nuance of the poem."
+        },
+        {
+          "word": "rebuttal",
+          "meaning": "an argument that says another argument is wrong",
+          "example": "He wrote a rebuttal to the article."
+        }
+      ],
+      "image_keyword": "",
+      "url": "https://www.thehindu.com/",
+      "publishedAt": "2026-12-08T02:00:00Z",
+      "premium": false,
+      "image": null
+    }
+  ]
+}

@@ -4,6 +4,8 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
 
 ## Hard rules
 
+These apply to Shortly (`fetcher/`, `app/`). `daily-brief/` is a separate app with its own rules; see below.
+
 - Shortly must find and rank news by itself. No AI/LLM calls and no paid news APIs, at build time or runtime.
 - Free hosting only: GitHub Actions for the fetch job, GitHub Pages for the app.
 - Never show crime, accidents, tragedy or celebrity gossip, unless a story is covered so widely it is national news.
@@ -64,6 +66,14 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 - GitHub's hourly schedule fires irregularly: none for the first ~21h, then every 5–13h instead of hourly (seen 2026-12-04..08). For true hourly updates use an outside timer (e.g. cron-job.org calling the workflow_dispatch API with a fine-grained token, Actions: write).
 - Some single-source picks are state-level news (e.g. a district hospital unit). A location filter would need a list of place names; not done.
 - Tail of the list can include weak 1–2 source stories; tune via rules.
+
+## Daily Brief (`daily-brief/`)
+
+A separate PWA, added by the owner's decision: it uses an LLM and Cloudflare, so Shortly's no-AI and GitHub-only hosting rules don't apply to it. Setup and details: `daily-brief/README.md`.
+
+- `worker/` Cloudflare Worker (plain JS, `@anthropic-ai/sdk`). Cron `30 18,2,10 * * *` starts an edition (The Hindu RSS, dedupe, top 30 by section quota); cron `*/5 * * * *` writes `STORIES_PER_RUN` stories per run (free plan: 50 subrequests per run); publishes to KV `edition:latest` only when complete, else keeps the previous one. `GET /api/latest`, `GET /api/status`, `POST /api/run` (RUN_TOKEN). LLM provider via `LLM_PROVIDER`/`LLM_MODEL` (anthropic default `claude-opus-5-5`, effort `low`, structured output, refusal fallback; openai; gemini). Config in `src/config.js`, prompt and validation in `src/llm.js`. Tests: `npm test` (fake fetch and KV).
+- `app/` Vite + vanilla JS PWA: home list with section chips, Medium-style reader. `npm run dev` serves `dev/sample-edition.json` (labelled sample, dev only) at `/api/latest`. `VITE_API_URL` points builds at the Worker. Tests: `npm test`.
+- Rules: never store or show full article text (in memory only); 8-word copy check with one retry; premium (`isAccessibleForFree:false`) and robots-blocked pages use the RSS description only; link every story to The Hindu; no Hindu images or logo (Unsplash with credit, gradient + emoji fallback); label summaries as AI-written.
 
 ## Conventions
 

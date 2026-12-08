@@ -1,0 +1,25 @@
+name = "daily-brief"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Create the namespace with: npx wrangler kv namespace create BRIEF
+# then paste its id here.
+[[kv_namespaces]]
+binding = "BRIEF"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[triggers]
+# 18:30, 02:30 and 10:30 UTC = 00:00, 08:00 and 16:00 IST: start an edition.
+# Every 5 minutes: process the next few stories of a running edition.
+crons = ["30 18,2,10 * * *", "*/5 * * * *"]
+
+[vars]
+LLM_PROVIDER = "anthropic"
+LLM_MODEL = "claude-opus-5-5"
+LLM_EFFORT = "low"
+STORIES_PER_RUN = "4"
+
+# Secrets (never put them in this file):
+#   npx wrangler secret put LLM_API_KEY
+#   npx wrangler secret put UNSPLASH_ACCESS_KEY
+#   npx wrangler secret put RUN_TOKEN        (optional, for POST /api/run)
