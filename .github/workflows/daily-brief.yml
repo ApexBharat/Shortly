@@ -1,0 +1,128 @@
+name: Daily Brief edition
+
+# Builds a Daily Brief edition with an open model that runs right here on
+# the Actions machine (no API, no keys) and publishes edition.json to the
+# single-commit `brief-data` branch, which the app reads.
+#
+# Editions are due at 00:00, 08:00 and 16:00 IST. The job is scheduled
+# hourly and builds only when a new slot has started (GitHub's schedule
+# fires irregularly, so checking often gets closer to the slot times).
+# Pushes to other branches run a 3-story trial that is never published.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build now even if this slot already has an edition'
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Build but do not publish (the edition is attached to the run)'
+        type: boolean
+        default: false
+      limit:
+        description: 'Only write this many stories (for trials; empty = 30)'
+        type: string
+        default: ''
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'daily-brief/builder/**'
+      - '.github/workflows/daily-brief.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-brief-${{ github.event_name == 'push' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+env:
+  TRIAL: ${{ github.event_name == 'push' }}
+  DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run == true }}
+  LIMIT: ${{ github.event_name == 'push' && '3' || inputs.limit }}
+  FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: daily-brief/builder
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Is an edition due?
+        id: due
+        run: |
+          if [ "$FORCE" = "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "forced"; else node src/cli.js check; fi
+
+      - name: Install
+        if: steps.due.outputs.due == 'true'
+        run: npm ci
+
+      - name: Test
+        if: steps.due.outputs.due == 'true'
+        run: npm test
+
+      - name: Model details
+        if: steps.due.outputs.due == 'true'
+        id: model
+        run: |
+          node -e "import('./src/config.js').then(({MODEL}) => console.log('url=' + MODEL.url + '\nfile=' + MODEL.file))" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+      - name: Restore the model from cache
+        if: steps.due.outputs.due == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/daily-brief
+          key: brief-model-${{ steps.model.outputs.file }}
+
+      - name: Download the model (first run only)
+        if: steps.due.outputs.due == 'true'
+        env:
+          URL: ${{ steps.model.outputs.url }}
+          FILE: ${{ steps.model.outputs.file }}
+        run: |
+          mkdir -p ~/.cache/daily-brief
+          if [ ! -s ~/.cache/daily-brief/"$FILE" ]; then
+            curl -fL --retry 3 -o ~/.cache/daily-brief/"$FILE".part "$URL"
+            mv ~/.cache/daily-brief/"$FILE".part ~/.cache/daily-brief/"$FILE"
+          fi
+          ls -lh ~/.cache/daily-brief
+
+      - name: Write the edition
+        if: steps.due.outputs.due == 'true'
+        env:
+          FILE: ${{ steps.model.outputs.file }}
+        run: |
+          node src/cli.js build --model ~/.cache/daily-brief/"$FILE" --out "$RUNNER_TEMP/out" ${LIMIT:+--limit "$LIMIT"}
+          ls -l "$RUNNER_TEMP/out"
+
+      - name: Keep the result with this run
+        if: steps.due.outputs.due == 'true' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-brief-edition
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+
+      - name: Publish to brief-data branch
+        if: steps.due.outputs.due == 'true' && env.DRY_RUN != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          [ -s out/edition.json ] || { echo "No new edition; the previous one stays."; exit 0; }
+          mkdir -p brief-branch && cd brief-branch
+          git init -q -b brief-data
+          cp ../out/edition.json ../out/report.json .
+          git add .
+          git -c user.name="daily-brief-bot" -c user.email="daily-brief-bot@users.noreply.github.com" \
+            commit -q -m "Daily Brief edition $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" brief-data

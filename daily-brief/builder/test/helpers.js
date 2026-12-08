@@ -1,21 +1,3 @@
-export function fakeKv(initial = {}) {
-  const map = new Map(Object.entries(initial));
-  return {
-    map,
-    async get(key, type) {
-      const v = map.get(key);
-      if (v === undefined) return null;
-      return type === 'json' ? JSON.parse(v) : v;
-    },
-    async put(key, value) {
-      map.set(key, value);
-    },
-    async delete(key) {
-      map.delete(key);
-    },
-  };
-}
-
 export function respond(body, { status = 200, headers = {} } = {}) {
   const isText = typeof body === 'string';
   return new Response(isText ? body : JSON.stringify(body), {
@@ -68,17 +50,4 @@ export function goodStory(extra = {}) {
     image_keyword: 'coastline waves',
     ...extra,
   };
-}
-
-export function anthropicReply(obj, stop_reason = 'end_turn') {
-  return respond({
-    id: 'msg_1',
-    type: 'message',
-    role: 'assistant',
-    model: 'claude-opus-5-5',
-    content: [{ type: 'text', text: typeof obj === 'string' ? obj : JSON.stringify(obj) }],
-    stop_reason,
-    stop_details: null,
-    usage: { input_tokens: 10, output_tokens: 10 },
-  });
 }

@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Worker tests
-        working-directory: daily-brief/worker
+      - name: Builder tests
+        working-directory: daily-brief/builder
         run: npm ci && npm test
       - name: App tests and build
         working-directory: daily-brief/app

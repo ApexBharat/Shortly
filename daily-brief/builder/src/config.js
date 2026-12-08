@@ -15,28 +15,36 @@ export const DEFAULTS = {
   topStories: 30,
   // Only stories from the last N hours are considered.
   maxAgeHours: 24,
-  // Stories handled per processor run. Each story uses up to 5 subrequests
-  // (article, LLM, LLM retry, photo search, photo download ping); the free
-  // plan allows 50 per run. Override with the STORIES_PER_RUN variable.
-  storiesPerRun: 4,
-  // An edition is published only if at least this many stories succeeded;
-  // otherwise the previous edition stays live.
+  // An edition is published only if at least this many stories pass the
+  // checks; otherwise the previous edition stays live.
   minStories: 10,
-  // A job that hasn't finished after this long is dropped.
-  jobTimeoutHours: 4,
-  // Article text sent to the LLM is capped (words). Never stored.
-  maxSourceWords: 1500,
+  // Stop starting new stories after this many minutes and publish what is
+  // done (the job itself is cut off at 300 minutes).
+  timeBudgetMinutes: 200,
+  // Article text given to the model is capped (words). Never stored.
+  maxSourceWords: 900,
   // Below this many words the article counts as thin and only the RSS
   // description is used.
   minArticleWords: 120,
   // Originality: any run of this many words copied from the source fails.
   ngram: 8,
+  // Attempts per story (the later ones get the reason the last one failed).
+  attempts: 2,
   userAgent: 'DailyBriefBot/1.0 (+https://github.com/ApexBharat/shortly/tree/main/daily-brief)',
 };
 
-// Cron expressions from wrangler.toml. The first starts a new edition at
-// 00:00, 08:00 and 16:00 IST; the second advances the running job.
-export const START_CRON = '30 18,2,10 * * *';
-export const PROCESS_CRON = '*/5 * * * *';
+// The open model that writes the summaries. It runs inside the GitHub
+// Actions job (no API). Qwen3 4B Instruct 2507, Apache-2.0 licence.
+export const MODEL = {
+  url: 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
+  file: 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
+  contextSize: 4096,
+  maxTokens: 1100,
+  temperature: 0.4,
+};
 
-export const KEYS = { latest: 'edition:latest', job: 'job:current' };
+// New editions at 00:00, 08:00 and 16:00 IST.
+export const SLOT_HOURS_IST = [0, 8, 16];
+
+// Where the published edition lives (the app reads the same file).
+export const EDITION_URL = 'https://raw.githubusercontent.com/ApexBharat/shortly/brief-data/edition.json';
