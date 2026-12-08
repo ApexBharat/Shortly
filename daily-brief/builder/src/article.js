@@ -75,11 +75,17 @@ function jsonLdBlocks(html) {
 }
 
 // Premium (paywalled) pages are marked isAccessibleForFree=false in their
-// structured data. We treat any such sign as premium and don't use the page.
+// structured data. Returns the sign found, or '' for a free page.
+export function premiumSign(html, url = '') {
+  if (/\/premium\//i.test(url)) return 'premium URL';
+  const block = jsonLdBlocks(html).find((b) => b.isAccessibleForFree === false || String(b.isAccessibleForFree).toLowerCase() === 'false');
+  if (block) return `JSON-LD ${block['@type'] || 'block'} isAccessibleForFree=false${block.hasPart ? ' (with paywalled part)' : ''}`;
+  if (/["']?isAccessibleForFree["']?\s*:\s*["']?false/i.test(html)) return 'isAccessibleForFree=false in page';
+  return '';
+}
+
 export function isPremium(html, url = '') {
-  if (/\/premium\//i.test(url)) return true;
-  if (/["']?isAccessibleForFree["']?\s*:\s*["']?false/i.test(html)) return true;
-  return jsonLdBlocks(html).some((b) => b.isAccessibleForFree === false || b.isAccessibleForFree === 'False');
+  return premiumSign(html, url) !== '';
 }
 
 export function extractText(html) {
@@ -104,7 +110,8 @@ export async function sourceText(story, { fetchImpl, robots, config }) {
     const res = await fetchImpl(story.url, { headers: { 'user-agent': config.userAgent, accept: 'text/html' } });
     if (!res.ok) return fallback(`HTTP ${res.status}`);
     const html = (await res.text()).slice(0, 600_000);
-    if (isPremium(html, story.url)) return { text: story.description, premium: true, from: 'rss', reason: 'premium' };
+    const sign = premiumSign(html, story.url);
+    if (sign) return { text: story.description, premium: true, from: 'rss', reason: `premium: ${sign}` };
     const text = extractText(html);
     const n = wordCount(text);
     if (n < config.minArticleWords) return fallback(`only ${n} words found in the page`);

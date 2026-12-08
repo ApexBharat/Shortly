@@ -43,6 +43,7 @@ async function build() {
     }
     writeFileSync(join(out, 'edition.json'), JSON.stringify(edition));
     console.log(`Edition ready: ${edition.stories.length} stories.`);
+    if (args.includes('--print')) console.log(JSON.stringify(edition.stories, null, 2));
   } finally {
     await writer.close();
   }
