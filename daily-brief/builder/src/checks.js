@@ -10,7 +10,7 @@ function appearsIn(word, text) {
 
 // Tidies the model's JSON and checks its shape. Throws with a reason the
 // retry prompt passes back to the model.
-export function validateStory(raw) {
+export function validateStory(raw, sourceText = '') {
   const s = {
     title: str(raw.title),
     emoji: str(raw.emoji).slice(0, 8) || '📰',
@@ -20,26 +20,30 @@ export function validateStory(raw) {
     image_keyword: str(raw.image_keyword).split(/\s+/).slice(0, 3).join(' '),
   };
   if (!s.title) throw new Error('the title is missing');
+  // A short source (an RSS description) allows a short summary.
+  const min = Math.min(60, Math.max(25, wordCount(sourceText)));
   const n = wordCount(s.summary);
-  if (n < 60 || n > 280) throw new Error(`the summary has ${n} words; it must have 60 to 250`);
+  if (n < min || n > 280) throw new Error(`the summary has ${n} words; it must have ${min} to 250`);
   if (!s.backstory) throw new Error('the backstory is missing');
   if (!s.why_it_matters) throw new Error('why_it_matters is missing');
   const vocab = Array.isArray(raw.vocabulary) ? raw.vocabulary : [];
   s.vocabulary = vocab
     .map((v) => ({ word: str(v?.word), meaning: str(v?.meaning), example: str(v?.example) }))
-    .filter((v) => v.word && v.meaning && v.example && appearsIn(v.word, s.summary))
+    .filter((v) => v.word && v.meaning && v.example && (appearsIn(v.word, s.summary) || appearsIn(v.word, sourceText)))
     .filter((v, i, all) => all.findIndex((x) => x.word.toLowerCase() === v.word.toLowerCase()) === i)
     .slice(0, 5);
-  if (s.vocabulary.length < 2) throw new Error('each vocabulary word must appear, spelled the same, in your summary');
+  if (s.vocabulary.length < 2) throw new Error('the vocabulary words must come from the source text or your summary');
   return s;
 }
 
-const ALWAYS_OK = new Set(['india', 'indian', 'indians']);
+// Words a summary may use without the source spelling them out.
+const ALWAYS_OK = new Set(['india', 'indian', 'indians', 'prime', 'minister', 'chief', 'president', 'union']);
 
 // A word counts as known if the source has it, or a spelling that shares
 // its stem (Kerala / Keralam, Tamil Nadu's / Tamil Nadu).
-function known(word, srcWords) {
-  if (ALWAYS_OK.has(word) || srcWords.has(word)) return true;
+function known(raw, srcWords) {
+  const word = raw.replace(/['’]s$/, '');
+  if (ALWAYS_OK.has(word) || srcWords.has(word) || srcWords.has(raw)) return true;
   if (word.length < 5) return false;
   for (const w of srcWords) {
     if (w.length >= 5 && (w.startsWith(word) || word.startsWith(w))) return true;
@@ -77,7 +81,7 @@ export function unsupported(story, source) {
 
 // All checks for one story; returns the tidy story or throws.
 export function checkStory(raw, sourceText, n = 8) {
-  const s = validateStory(raw);
+  const s = validateStory(raw, sourceText);
   const copied = copiedPhrases(`${s.title} ${s.summary} ${s.backstory} ${s.why_it_matters}`, sourceText, n);
   if (copied.length) throw new Error(`these phrases were copied word for word from the source; reword them: "${copied.slice(0, 3).join('", "')}"`);
   const extra = unsupported(s, sourceText);

@@ -108,6 +108,8 @@ test('checks: invented numbers and names are caught, source ones pass', () => {
   assert.deepEqual(unsupported({ ...base, summary: 'The bank held the rate, said Ravi Kumar, for 2027.', backstory: 'It began in 2019.' }, source).sort(), ['2019', '2027', 'Kumar', 'Ravi'].sort());
   // Spelling variants that share a stem pass (Kerala / Keralam).
   assert.deepEqual(unsupported({ ...base, summary: 'Rates matter in Kerala, said Malhotra.' }, `${source} Keralam`), []);
+  // Possessives and common titles pass.
+  assert.deepEqual(unsupported({ ...base, summary: 'The bank and Prime Minister Malhotra’s view matter.' }, source), []);
   // Sentence starts are not names.
   assert.deepEqual(unsupported({ ...base, summary: 'Rates stayed put. Borrowers will notice.' }, source), []);
 });
@@ -116,6 +118,12 @@ test('validateStory keeps only vocabulary that appears in the summary', () => {
   const s = validateStory(goodStory({ vocabulary: [...goodStory().vocabulary, { word: 'absent', meaning: 'x', example: 'y' }] }));
   assert.deepEqual(s.vocabulary.map((v) => v.word), ['resilient', 'shield', 'steady']);
   assert.throws(() => validateStory(goodStory({ summary: 'Too short.' })), /words/);
+  // A word from the source counts even if the summary didn't use it.
+  assert.equal(validateStory(goodStory({ vocabulary: [...goodStory().vocabulary.slice(0, 1), { word: 'erosion', meaning: 'x', example: 'y' }] }), 'coastal erosion').vocabulary.length, 2);
+  // A short source allows a short summary, but not a two-word one.
+  const brief = 'Officials met to review the coastal plan for fishing villages, which aims to protect homes from erosion and high tides in four states this year.';
+  const short = { ...goodStory(), summary: 'Officials reviewed a resilient plan to shield seaside villages from erosion and tides in several states, aiming for steady progress across the coast this year and the next.' };
+  assert.equal(validateStory(short, brief).summary, short.summary);
   assert.throws(() => checkStory(goodStory(), 'source with 1999 in it', 8) && checkStory(goodStory({ backstory: 'In 2001 it began.' }), 'x', 8), /not in the source/);
 });
 

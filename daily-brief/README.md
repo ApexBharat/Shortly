@@ -84,7 +84,7 @@ cd daily-brief/builder && npm test
 cd daily-brief/app && npm test
 ```
 
-GitHub Actions runs both on every change to `daily-brief/` ([workflow](../.github/workflows/daily-brief-test.yml)). A push of builder changes to a branch other than `main` also runs a 3-story trial with the real model; its result is attached to the run as `daily-brief-edition` and is never published.
+GitHub Actions runs both on every change to `daily-brief/` ([workflow](../.github/workflows/daily-brief-test.yml)). A push of builder changes to a branch other than `main` also runs a 6-story trial with the real model; its stories are printed in the run log and it is never published.
 
 ## Settings
 

@@ -32,10 +32,10 @@ export const SYSTEM_PROMPT = `You write short, original news explainers for curi
 You get one news report: its section, headline and source text. Reply with a JSON object:
 - title: a clear headline in your own words, at most 12 words.
 - emoji: one emoji that fits the topic.
-- summary: 150 to 250 words in your own words, in 2 or 3 paragraphs separated by a blank line. If the source text is short, write less (at least 60 words). Never pad.
+- summary: 150 to 250 words in your own words, in 2 or 3 paragraphs separated by a blank line. If the source text is short, write a summary about as long as the source (one paragraph is fine). Never pad or add anything from memory.
 - backstory: 2 to 4 sentences on what led to this, using only what the source text says or clearly implies.
 - why_it_matters: one sentence on why a reader should care.
-- vocabulary: 3 to 5 useful, less common English words from the source text that you also used in your summary, spelled exactly the same. For each: a simple meaning and a new example sentence of your own.
+- vocabulary: 3 to 5 useful, less common English words copied exactly from the source text (use them in your summary where you can). For each: a simple meaning and a new example sentence of your own.
 - image_keyword: 2 or 3 general words describing the topic.
 
 Rules:
@@ -48,7 +48,7 @@ export function userPrompt(story, source, feedback = '') {
   return [
     `Section: ${story.section}`,
     `Headline: ${story.title}`,
-    source.premium ? 'Note: only a short description of this report is available.' : '',
+    source.from === 'rss' ? 'Note: only a short description of this report is available. Keep every field short and add nothing that is not in it.' : '',
     `Source text:\n"""\n${source.text}\n"""`,
     feedback,
   ].filter(Boolean).join('\n\n');
