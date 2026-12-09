@@ -4,26 +4,22 @@ import { FEEDS } from '../src/config.js';
 import { buildEdition } from '../src/edition.js';
 import { checkStory, unsupported, validateStory } from '../src/checks.js';
 import { currentSlot, isDue } from '../src/slots.js';
-import { articleHtml, fakeFetch, goodStory, respond, rss } from './helpers.js';
+import { DESCRIPTION, fakeFetch, goodStory, respond, rss } from './helpers.js';
 
 const NOW = Date.parse('2026-12-08T02:30:00Z');
 const quiet = () => {};
 const clock = () => NOW;
 
-function routes({ premium = false } = {}) {
-  return [
-    ...FEEDS.map((f, s) => [
-      (u) => u === f.url,
-      () => respond(rss(Array.from({ length: 6 }, (_, i) => ({
-        title: `${f.section} story ${i} about topic${s}x${i} and more`,
-        url: `https://www.thehindu.com/${f.section.toLowerCase()}/story-${i}.ece`,
-        description: `Short description for ${f.section} ${i}.`,
-        date: NOW - (i + s) * 1800e3,
-      })))),
-    ]),
-    [/robots\.txt$/, () => respond('User-agent: *\nDisallow: /search\n')],
-    [/thehindu\.com\/.*\.ece$/, () => respond(articleHtml({ premium }))],
-  ];
+function routes() {
+  return FEEDS.map((f, s) => [
+    (u) => u === f.url,
+    () => respond(rss(Array.from({ length: 6 }, (_, i) => ({
+      title: `${f.section} story ${i} about topic${s}x${i} and more`,
+      url: `https://www.thehindu.com/${f.section.toLowerCase()}/story-${i}.ece`,
+      description: i === 5 ? 'Too short to use.' : `${DESCRIPTION} Item ${f.section} ${i}.`,
+      date: NOW - (i + s) * 1800e3,
+    })))),
+  ]);
 }
 
 function fakeWriter(answer = () => goodStory()) {
@@ -38,18 +34,20 @@ function fakeWriter(answer = () => goodStory()) {
   };
 }
 
-test('builds an edition of 30 checked stories, keeping no article text', async () => {
+test('builds an edition from RSS descriptions only, never fetching article pages', async () => {
   const writer = fakeWriter();
-  const { edition, report } = await buildEdition({ writer, fetchImpl: fakeFetch(routes()), now: clock, log: quiet });
+  const f = fakeFetch(routes());
+  const { edition, report } = await buildEdition({ writer, fetchImpl: f, now: clock, log: quiet });
+  // 6 feeds x 5 usable items (the 6th description is too short).
   assert.equal(edition.stories.length, 30);
   assert.equal(report.stories.filter((s) => s.ok).length, 30);
   assert.equal(edition.slot, '2026-12-08T02:30:00.000Z');
+  assert.deepEqual(new Set(f.calls.map((c) => c.url)), new Set(FEEDS.map((x) => x.url)), 'only the feeds are fetched');
   const s = edition.stories[0];
   assert.match(s.url, /^https:\/\/www\.thehindu\.com\//);
   assert.ok(s.vocabulary.length >= 3);
-  assert.equal(s.image, undefined, 'no photos: the app draws a cover');
-  assert.ok(!JSON.stringify(edition).includes('Officials from several ministries'));
-  assert.ok(writer.prompts[0].includes('Officials from several ministries'), 'the model does see the article');
+  assert.ok(writer.prompts[0].includes(DESCRIPTION));
+  assert.ok(!writer.prompts.some((p) => p.includes('Too short to use')));
 });
 
 test('too few good stories: no edition, so the previous one stays', async () => {
@@ -63,25 +61,17 @@ test('feeds down: no edition', async () => {
   assert.equal(edition, null);
 });
 
-test('premium articles are summarised from the RSS description only', async () => {
-  const writer = fakeWriter();
-  const { edition } = await buildEdition({ writer, fetchImpl: fakeFetch(routes({ premium: true })), now: clock, log: quiet, config: { limit: 3 } });
-  for (const p of writer.prompts) assert.ok(!p.includes('Officials from several ministries') && p.includes('Short description'));
-  assert.equal(edition.stories[0].premium, true);
-});
-
 test('the headline counts as source for the checks', async () => {
-  const writer = fakeWriter(() => goodStory({ why_it_matters: 'It is about topic0x0 and 1.5 things.' }));
-  const routesWithNumber = routes({ premium: true });
-  const { edition } = await buildEdition({ writer, fetchImpl: fakeFetch(routesWithNumber), now: clock, log: quiet, config: { limit: 1 } });
-  assert.equal(edition, null, 'the number is in neither headline nor text');
-  const ok = fakeWriter(() => goodStory({ why_it_matters: 'It is about National story 0 and more.' }));
-  const r2 = await buildEdition({ writer: ok, fetchImpl: fakeFetch(routesWithNumber), now: clock, log: quiet, config: { limit: 1 } });
+  const bad = fakeWriter(() => goodStory({ why_it_matters: 'It is about 1.5 things.' }));
+  const r1 = await buildEdition({ writer: bad, fetchImpl: fakeFetch(routes()), now: clock, log: quiet, config: { limit: 1 } });
+  assert.equal(r1.edition, null, 'the number is in neither headline nor description');
+  const ok = fakeWriter(() => goodStory({ why_it_matters: 'It is about the story 0 topic in the National section.' }));
+  const r2 = await buildEdition({ writer: ok, fetchImpl: fakeFetch(routes()), now: clock, log: quiet, config: { limit: 1 } });
   assert.equal(r2.edition.stories.length, 1);
 });
 
 test('a rejected answer is retried once with the reason', async () => {
-  const copied = goodStory({ summary: goodStory().summary + ' Officials from several ministries met on Tuesday to review the progress of the coastal programme.' });
+  const copied = goodStory({ summary: goodStory().summary + ' Officials from several ministries met on Tuesday to review the coastal programme.' });
   const writer = fakeWriter((n) => (n === 1 ? copied : goodStory()));
   const { edition } = await buildEdition({ writer, fetchImpl: fakeFetch(routes()), now: clock, log: quiet, config: { limit: 1 } });
   assert.equal(writer.prompts.length, 2);

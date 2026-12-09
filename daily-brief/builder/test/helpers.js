@@ -27,15 +27,11 @@ export function rss(items) {
     .join('')}</channel></rss>`;
 }
 
-const PARA = 'Officials from several ministries met on Tuesday to review the progress of the coastal programme, which aims to protect fishing villages from erosion and rising tides across four states.';
-
-export function articleHtml({ premium = false, paras = 8 } = {}) {
-  const ld = { '@type': 'NewsArticle', isAccessibleForFree: !premium };
-  return `<html><head><script type="application/ld+json">${JSON.stringify(ld)}</script></head><body>${Array.from({ length: paras }, (_, i) => `<p>${PARA} Paragraph number ${i}.</p>`).join('')}</body></html>`;
-}
+// A typical RSS description: the only text the model ever sees.
+export const DESCRIPTION = 'Officials from several ministries met on Tuesday to review the coastal programme, which aims to protect fishing villages from erosion and rising tides.';
 
 export function goodStory(extra = {}) {
-  const summary = Array.from({ length: 4 }, () => 'The government has started a resilient new plan to shield seaside towns, and planners say the work will begin soon with local help and steady funding for many years ahead.').join(' ');
+  const summary = Array.from({ length: 2 }, () => 'The government has started a resilient new plan to shield seaside towns, and planners say the work will begin soon with local help and steady funding for many years ahead.').join(' ');
   return {
     title: 'Coastal plan moves ahead',
     emoji: '🌊',

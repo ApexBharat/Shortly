@@ -1,10 +1,10 @@
-import { DEFAULTS, FEEDS, SITE } from './config.js';
+import { DEFAULTS, FEEDS } from './config.js';
 import { fetchFeed } from './rss.js';
 import { dedupe, pickTop } from './select.js';
-import { loadRobots, sourceText } from './article.js';
 import { SYSTEM_PROMPT, userPrompt } from './prompt.js';
 import { checkStory } from './checks.js';
 import { currentSlot } from './slots.js';
+import { wordCount } from './text.js';
 
 export function storyId(url) {
   let h = 2166136261;
@@ -50,14 +50,14 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
     report.feeds[FEEDS[i].section] = r.status === 'fulfilled' ? r.value.length : `failed: ${r.reason?.message}`;
     if (r.status === 'fulfilled') items.push(...r.value);
   });
-  let queue = pickTop(dedupe(items), FEEDS, config, started);
+  // Only the RSS description is used, never the article page, so a story
+  // needs a description with something to summarise.
+  const usable = items.filter((it) => wordCount(it.description) >= config.minDescriptionWords);
+  let queue = pickTop(dedupe(usable), FEEDS, config, started);
   if (config.limit) queue = queue.slice(0, config.limit);
   const needed = config.limit ? Math.min(config.limit, config.minStories) : config.minStories;
-  log(`${items.length} feed items, ${queue.length} picked`);
+  log(`${items.length} feed items, ${usable.length} with a usable description, ${queue.length} picked`);
   if (queue.length < needed) return { edition: null, report: { ...report, reason: 'too few stories in the feeds' } };
-
-  const robots = await loadRobots(SITE, fetchImpl, config.userAgent);
-  log(robots ? `robots.txt: ${robots.length} rules for us` : 'robots.txt unavailable: using RSS descriptions only');
 
   const done = [];
   for (const [i, item] of queue.entries()) {
@@ -66,15 +66,15 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
       break;
     }
     const t0 = now();
-    const source = await sourceText(item, { fetchImpl, robots, config });
+    const source = { text: item.description };
     try {
       const story = await writeStory(item, source, { writer, config });
-      done.push({ id: storyId(item.url), ...story, section: item.section, url: item.url, publishedAt: item.publishedAt, premium: source.premium });
-      report.stories.push({ url: item.url, ok: true, from: source.from, why: source.reason, seconds: Math.round((now() - t0) / 1000) });
-      log(`[${i + 1}/${queue.length}] ok (${source.from}: ${source.reason}, ${Math.round((now() - t0) / 1000)}s) ${story.title}`);
+      done.push({ id: storyId(item.url), ...story, section: item.section, url: item.url, publishedAt: item.publishedAt });
+      report.stories.push({ url: item.url, ok: true, seconds: Math.round((now() - t0) / 1000) });
+      log(`[${i + 1}/${queue.length}] ok (${Math.round((now() - t0) / 1000)}s) ${story.title}`);
     } catch (err) {
-      report.stories.push({ url: item.url, ok: false, from: source.from, why: source.reason, error: String(err.message || err).slice(0, 300) });
-      log(`[${i + 1}/${queue.length}] dropped (${source.from}: ${source.reason}): ${item.title}: ${err.message}`);
+      report.stories.push({ url: item.url, ok: false, error: String(err.message || err).slice(0, 300) });
+      log(`[${i + 1}/${queue.length}] dropped: ${item.title}: ${err.message}`);
     }
   }
   if (done.length < needed) return { edition: null, report: { ...report, reason: `only ${done.length} stories passed the checks` } };

@@ -1,6 +1,6 @@
 # Daily Brief
 
-A small installable reading app. Three times a day it takes the top 30 stories from The Hindu's RSS feeds and turns each one into a short, original summary, with a backstory, why it matters, and 3 to 5 vocabulary words. Every story links to the original article on The Hindu.
+A small installable reading app. Three times a day it takes the top 30 stories from The Hindu's RSS feeds and turns each one into a short, original summary (about 40–80 words), with a line of backstory, why it matters, and 3 to 5 vocabulary words. Every story links to the full article on The Hindu.
 
 **No outside APIs and no keys.** The summaries are written by a free, open-source language model that runs inside a GitHub Actions job. The app is hosted on GitHub Pages next to Shortly. Nothing to sign up for and nothing to pay.
 
@@ -19,8 +19,8 @@ GitHub Actions: .github/workflows/daily-brief.yml (hourly check)
   is a new edition due? (00:00, 08:00, 16:00 IST)  ── no ──> stop
   read 6 RSS feeds → remove duplicates → pick the top 30 by section
   for each story:
-     read the article page (or only the RSS description, see below)
-     the open model writes title, summary, backstory, why it matters,
+     the open model reads the headline and RSS description (never the
+       article page) and writes title, summary, backstory, why it matters,
        vocabulary as JSON (a grammar forces valid JSON)
      check it; if a check fails, retry once with the reason; else drop it
   publish edition.json to the `brief-data` branch
@@ -30,16 +30,15 @@ GitHub Pages: https://apexbharat.github.io/Shortly/brief/
 ```
 
 - **The model:** [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) (Apache-2.0 licence), 4-bit GGUF file (about 2.5 GB), run with [node-llama-cpp](https://node-llama-cpp.withcat.ai) on the runner's CPU. The job downloads the file from Hugging Face on its first run and keeps it in the Actions cache after that. It is set in [`builder/src/config.js`](builder/src/config.js) (`MODEL`).
-- **Timing:** an edition takes roughly an hour to write on GitHub's free 4-core runner. If it's taking too long, the job stops starting new stories after 200 minutes and publishes what's done.
+- **Timing:** each story takes about 1–2 minutes on GitHub's free 4-core runner, so an edition takes roughly 30–60 minutes. If it's taking too long, the job stops starting new stories after 200 minutes and publishes what's done.
 - **If a run fails** (feeds down, fewer than 10 stories pass the checks, or the job errors), nothing is published and the previous edition stays live.
 
 ### Rules the code follows
 
-- **No full article text is stored or shown.** The article text is used once, in memory, to write the summary, then thrown away. Only the summary, backstory, vocabulary and link are published.
+- **Only the RSS description is used.** The Hindu marks its article pages as paywalled (`isAccessibleForFree: false`; every page tested had it), so the job never downloads them. The model works from the headline and the short description The Hindu publishes in its RSS feed. That is why summaries are short; stories whose description is too short to summarise (under 12 words) are skipped.
 - **Original wording.** The prompt asks for the model's own words. Each answer is checked: if any 8 words in a row match the source, the story is sent back once to be reworded, and dropped if it fails again.
-- **No made-up details.** Small models sometimes invent things, so every number, and every name in the summary and "why it matters", must appear in the source text. If not, the story is retried with the reason, then dropped.
+- **No made-up details.** Small models sometimes fill gaps from memory, so every number, and every name in the summary and "why it matters", must appear in the headline or description (spelling variants and titles like "Prime Minister" are allowed). If not, the story is retried with the reason, then dropped. Summaries over 120 words are rejected too, since they could only be padded.
 - **Every story links to The Hindu.**
-- **Paywalls are respected.** If a page is marked premium (`isAccessibleForFree: false`), the summary is written from the RSS description only. The job also follows The Hindu's `robots.txt`; if it can't be read, only RSS descriptions are used.
 - **No Hindu images or logo.** Covers are drawn by the app from the section's colours and the story's emoji.
 - **AI is labelled.** Each story says it was written by an open-source AI model and can contain mistakes.
 
@@ -50,7 +49,7 @@ Already done in this repository:
 1. **Edition job:** `.github/workflows/daily-brief.yml` runs on its own. It needs no secrets; it publishes with the workflow's built-in token.
 2. **App:** `.github/workflows/deploy-app.yml` builds Shortly and Daily Brief together and deploys them to GitHub Pages whenever either app changes on `main`.
 
-To get the first edition without waiting for the next slot: open the repository's **Actions** tab, choose **Daily Brief edition**, click **Run workflow**, tick **force**, and run it. About an hour later the app shows the edition.
+To get the first edition without waiting for the next slot: open the repository's **Actions** tab, choose **Daily Brief edition**, click **Run workflow**, tick **force**, and run it. Within about an hour the app shows the edition.
 
 ### Run it on your own computer
 
@@ -94,10 +93,10 @@ All in [`builder/src/config.js`](builder/src/config.js):
 |---|---|---|
 | `FEEDS` | Feed URLs and how many stories each section gets | National 8, World 6, Business 5, Science 4, Sport 3, Editorial 4 |
 | `MODEL.url`, `MODEL.file` | Which open model to download and use (any GGUF chat model works) | Qwen3 4B Instruct 2507, Q4_K_M |
-| `MODEL.temperature`, `maxTokens` | Writing randomness and answer length | 0.4, 1100 |
+| `MODEL.temperature`, `maxTokens` | Writing randomness and answer length | 0.4, 700 |
 | `DEFAULTS.minStories` | Fewest stories for an edition to be published | 10 |
 | `DEFAULTS.timeBudgetMinutes` | Stop starting new stories after this long | 200 |
-| `DEFAULTS.maxSourceWords` | How much of each article the model reads | 900 |
+| `DEFAULTS.minDescriptionWords` | Skip stories whose RSS description is shorter | 12 |
 | `SLOT_HOURS_IST` | When editions are due | 0, 8, 16 |
 
 The prompt is in [`builder/src/prompt.js`](builder/src/prompt.js) and the checks in [`builder/src/checks.js`](builder/src/checks.js).
@@ -118,12 +117,12 @@ Published at `https://raw.githubusercontent.com/ApexBharat/shortly/brief-data/ed
     "id": "k3j9x1",
     "title": "...", "emoji": "🌧️", "section": "National",
     "url": "https://www.thehindu.com/...",
-    "summary": "60–250 words, paragraphs separated by blank lines",
-    "backstory": "2–4 sentences",
+    "summary": "about 40–80 words",
+    "backstory": "1–2 sentences",
     "why_it_matters": "1 sentence",
     "vocabulary": [{ "word": "...", "meaning": "...", "example": "..." }],
     "image_keyword": "monsoon clouds",
-    "publishedAt": "ISO date", "premium": false
+    "publishedAt": "ISO date"
   }]
 }
 ```
@@ -132,8 +131,8 @@ Published at `https://raw.githubusercontent.com/ApexBharat/shortly/brief-data/ed
 
 ## Things to know
 
-- **Update times aren't exact.** GitHub runs scheduled jobs late and irregularly (Shortly's hourly job has fired only every 5 to 13 hours at times). The job checks hourly and builds as soon as it runs after a slot starts, then the edition takes about an hour to write. "Updated at" shows when the build started. For punctual editions, an outside timer would have to start the workflow, which this setup avoids.
+- **Update times aren't exact.** GitHub runs scheduled jobs late and irregularly (Shortly's hourly job has fired only every 5 to 13 hours at times). The job checks hourly and builds as soon as it runs after a slot starts, then the edition takes 30–60 minutes to write. "Updated at" shows when the build started. For punctual editions, an outside timer would have to start the workflow, which this setup avoids.
 - **Writing quality.** A 4B model running on a CPU writes plainer prose than large hosted models, and it sometimes fails the checks; those stories are dropped, so an edition can have fewer than 30. You can try a larger model in `MODEL` (slower) if GitHub's runner keeps up.
 - **Feed addresses.** National, World, Business and Science are known to work from GitHub. Sport (`/sport/feeder/default.rss`) and Editorial (`/opinion/editorial/feeder/default.rss`) follow The Hindu's usual pattern. `report.json` shows how many items each feed gave; if one shows "failed", check [thehindu.com/rssfeeds](https://www.thehindu.com/rssfeeds/) and update `builder/src/config.js`. A dead feed doesn't stop an edition; its share goes to other sections.
-- **Short sources.** When only an RSS description is available (premium stories, blocked pages), summaries are shorter rather than padded with guesses.
+- **Why not longer summaries?** Longer ones would need the article text, which The Hindu marks as paywalled. If you ever want them, the builder would have to read the article pages; that was ruled out on purpose.
 - **Check The Hindu's terms** before you share the app widely. It links to the source and doesn't copy it, but how you may use a publisher's feeds is up to the publisher.

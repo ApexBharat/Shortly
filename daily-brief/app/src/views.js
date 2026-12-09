@@ -64,7 +64,7 @@ export function homeView({ edition, status, filter, onFilter, onTheme }) {
   root.append(chips);
   const stories = edition.stories.filter((s) => !filter || s.section === filter);
   root.append(h('main', { class: 'list' }, stories.map((s, i) => card(s, i === 0))));
-  root.append(h('footer', { class: 'foot' }, 'Summaries are written by an open-source AI model from The Hindu’s reporting. Tap a story to read it; each links to the original.'));
+  root.append(h('footer', { class: 'foot' }, 'Short summaries written by an open-source AI model from The Hindu’s story descriptions. Each one links to the full article.'));
   return root;
 }
 
@@ -108,9 +108,7 @@ export function readerView(story) {
   }
 
   col.append(h('a', { class: 'readmore', href: story.url, target: '_blank', rel: 'noopener' }, 'Read full article on The Hindu ', icon(ICONS.arrow)));
-  col.append(
-    h('p', { class: 'note' }, story.premium ? 'Written by an open-source AI model from the story’s public description; the full report is for The Hindu’s subscribers.' : 'Written by an open-source AI model from The Hindu’s report. AI can make mistakes: read the original for full details.'),
-  );
+  col.append(h('p', { class: 'note' }, 'Written by an open-source AI model from The Hindu’s short description of this story. AI can make mistakes: read the full article for the details.'));
   article.append(col);
 
   // Tap a highlighted word to see its meaning just below it.

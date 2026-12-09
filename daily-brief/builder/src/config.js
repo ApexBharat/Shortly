@@ -9,8 +9,6 @@ export const FEEDS = [
   { section: 'Editorial', url: 'https://www.thehindu.com/opinion/editorial/feeder/default.rss', quota: 4 },
 ];
 
-export const SITE = 'https://www.thehindu.com';
-
 export const DEFAULTS = {
   topStories: 30,
   // Only stories from the last N hours are considered.
@@ -21,11 +19,10 @@ export const DEFAULTS = {
   // Stop starting new stories after this many minutes and publish what is
   // done (the job itself is cut off at 300 minutes).
   timeBudgetMinutes: 200,
-  // Article text given to the model is capped (words). Never stored.
-  maxSourceWords: 900,
-  // Below this many words the article counts as thin and only the RSS
-  // description is used.
-  minArticleWords: 120,
+  // Stories are written from The Hindu's RSS description only (its
+  // article pages are all marked as paywalled). Descriptions shorter than
+  // this are skipped: there is too little to summarise.
+  minDescriptionWords: 12,
   // Originality: any run of this many words copied from the source fails.
   ngram: 8,
   // Attempts per story (the later ones get the reason the last one failed).
@@ -39,7 +36,7 @@ export const MODEL = {
   url: 'https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
   file: 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf',
   contextSize: 4096,
-  maxTokens: 1100,
+  maxTokens: 700,
   temperature: 0.4,
 };
 

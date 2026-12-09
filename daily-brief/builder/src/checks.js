@@ -20,10 +20,12 @@ export function validateStory(raw, sourceText = '') {
     image_keyword: str(raw.image_keyword).split(/\s+/).slice(0, 3).join(' '),
   };
   if (!s.title) throw new Error('the title is missing');
-  // A short source (an RSS description) allows a short summary.
-  const min = Math.min(60, Math.max(25, wordCount(sourceText)));
+  // The source is a short RSS description: the summary may be about as
+  // short, and a long one would have to be padded with guesses.
+  const min = Math.min(40, Math.max(20, wordCount(sourceText)));
   const n = wordCount(s.summary);
-  if (n < min || n > 280) throw new Error(`the summary has ${n} words; it must have ${min} to 250`);
+  if (n < min) throw new Error(`the summary has ${n} words; it must have at least ${min}`);
+  if (n > 120) throw new Error(`the summary has ${n} words; keep it under 80 and add nothing beyond the description`);
   if (!s.backstory) throw new Error('the backstory is missing');
   if (!s.why_it_matters) throw new Error('why_it_matters is missing');
   const vocab = Array.isArray(raw.vocabulary) ? raw.vocabulary : [];
