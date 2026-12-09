@@ -34,7 +34,8 @@ async function build() {
   if (!modelPath) throw new Error('Pass --model path/to/model.gguf');
   const writer = await createWriter(modelPath);
   try {
-    const { edition, report } = await buildEdition({ writer, config: { limit } });
+    const { edition, stories, report } = await buildEdition({ writer, config: { limit } });
+    if (args.includes('--print')) console.log(JSON.stringify(stories, null, 2));
     mkdirSync(out, { recursive: true });
     writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));
     if (!edition) {
@@ -43,7 +44,6 @@ async function build() {
     }
     writeFileSync(join(out, 'edition.json'), JSON.stringify(edition));
     console.log(`Edition ready: ${edition.stories.length} stories.`);
-    if (args.includes('--print')) console.log(JSON.stringify(edition.stories, null, 2));
   } finally {
     await writer.close();
   }

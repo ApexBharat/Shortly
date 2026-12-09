@@ -77,7 +77,7 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
       log(`[${i + 1}/${queue.length}] dropped: ${item.title}: ${err.message}`);
     }
   }
-  if (done.length < needed) return { edition: null, report: { ...report, reason: `only ${done.length} stories passed the checks` } };
+  if (done.length < needed) return { edition: null, stories: done, report: { ...report, reason: `only ${done.length} stories passed the checks` } };
   const edition = {
     edition: new Date(started).toISOString(),
     slot: currentSlot(started),
@@ -87,5 +87,5 @@ export async function buildEdition({ writer, fetchImpl = fetch, now = Date.now, 
     sections: FEEDS.map((f) => f.section).filter((s) => done.some((d) => d.section === s)),
     stories: done,
   };
-  return { edition, report };
+  return { edition, stories: done, report };
 }
