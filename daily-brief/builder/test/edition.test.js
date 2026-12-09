@@ -14,7 +14,7 @@ function routes() {
   return FEEDS.map((f, s) => [
     (u) => u === f.url,
     () => respond(rss(Array.from({ length: 6 }, (_, i) => ({
-      title: `${f.section} story ${i} about topic${s}x${i} and more`,
+      title: `subject${s}x${i} sees progress`,
       url: `https://www.thehindu.com/${f.section.toLowerCase()}/story-${i}.ece`,
       description: i === 5 ? 'Too short to use.' : `${DESCRIPTION} Item ${f.section} ${i}.`,
       date: NOW - (i + s) * 1800e3,

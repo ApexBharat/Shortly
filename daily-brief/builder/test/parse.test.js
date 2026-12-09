@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseRss } from '../src/rss.js';
-import { dedupe, pickTop, similarity } from '../src/select.js';
+import { dedupe, pickTop, sameStory, similarity } from '../src/select.js';
 import { copiedPhrases } from '../src/originality.js';
 import { rss } from './helpers.js';
 
@@ -39,4 +39,10 @@ test('copiedPhrases finds 8-word runs and ignores shorter overlaps', () => {
   const src = 'The finance minister said on Monday that the new tax rules will start in April.';
   assert.equal(copiedPhrases('Reports say new tax rules will begin in April next year.', src).length, 0);
   assert.ok(copiedPhrases('She said on Monday that the new tax rules will start soon.', src).length > 0);
+});
+
+test('sameStory: shared name plus another word is one story; a shared state name alone is not', () => {
+  assert.equal(sameStory('Cyclone Kaani strengthening, moving west-southwest toward Sri Lanka', 'Cyclone Kaani to intensify into severe cyclonic storm today'), true);
+  assert.equal(sameStory('Karnataka cabinet approves new water policy', 'Karnataka High Court rejects bail plea'), false);
+  assert.equal(sameStory('Sensex rises 300 points', 'Rupee rises 3 paise'), false);
 });

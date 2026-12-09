@@ -24,14 +24,32 @@ export function similarity(a, b) {
   return both / (A.size + B.size - both);
 }
 
-// Same link in several feeds, or near-identical headlines, count once.
+// Capitalised words in a headline (names like "Kaani"), lower-cased.
+function nameWords(title) {
+  return new Set((title.match(/(?<![\p{L}])[\p{Lu}][\p{L}]{3,}/gu) || []).map((w) => w.toLowerCase()).filter((w) => !STOP.has(w)));
+}
+
+// Two headlines are about the same story if they are near-identical, or
+// share at least two words of which one is a name (Cyclone Kaani ...).
+export function sameStory(a, b, threshold = 0.6) {
+  if (similarity(a, b) >= threshold) return true;
+  const A = titleSet(a);
+  const shared = [...titleSet(b)].filter((w) => A.has(w));
+  if (shared.length < 2) return false;
+  const names = nameWords(a);
+  const namesB = nameWords(b);
+  return shared.some((w) => names.has(w) && namesB.has(w));
+}
+
+// Same link in several feeds, or the same story twice, count once
+// (the first one, i.e. the feed order, wins).
 export function dedupe(items, threshold = 0.6) {
   const seen = new Set();
   const kept = [];
   for (const item of items) {
     const key = canonicalUrl(item.url);
     if (seen.has(key)) continue;
-    if (kept.some((k) => similarity(k.title, item.title) >= threshold)) continue;
+    if (kept.some((k) => sameStory(k.title, item.title, threshold))) continue;
     seen.add(key);
     kept.push(item);
   }
