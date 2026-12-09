@@ -4,6 +4,8 @@ A news PWA, like InShorts, that shows only the news worth knowing from the last 
 
 ## Hard rules
 
+These apply to Shortly (`fetcher/`, `app/`). `daily-brief/` is a separate app with its own rules; see below.
+
 - Shortly must find and rank news by itself. No AI/LLM calls and no paid news APIs, at build time or runtime.
 - Free hosting only: GitHub Actions for the fetch job, GitHub Pages for the app.
 - Never show crime, accidents, tragedy or celebrity gossip, unless a story is covered so widely it is national news.
@@ -64,6 +66,14 @@ Read it from `https://raw.githubusercontent.com/ApexBharat/shortly/data/data/new
 - GitHub's hourly schedule fires irregularly: none for the first ~21h, then every 5–13h instead of hourly (seen 2026-12-04..08). For true hourly updates use an outside timer (e.g. cron-job.org calling the workflow_dispatch API with a fine-grained token, Actions: write).
 - Some single-source picks are state-level news (e.g. a district hospital unit). A location filter would need a list of place names; not done.
 - Tail of the list can include weak 1–2 source stories; tune via rules.
+
+## Daily Brief (`daily-brief/`)
+
+A separate PWA, added by the owner's decision. It uses an open language model, so Shortly's no-AI rule doesn't apply to it; like Shortly it must use no outside APIs or keys and only free GitHub hosting. Setup and details: `daily-brief/README.md`.
+
+- `builder/` Node 22 (ESM). `.github/workflows/daily-brief.yml` runs hourly (:37); `node src/cli.js check` says if a new IST slot (00:00/08:00/16:00) has started, then `build` reads The Hindu RSS, picks the top 30 by section quota and writes each story from its headline and description with Qwen3 4B Instruct (GGUF, run on the runner CPU via node-llama-cpp, JSON-schema grammar). Publishes `edition.json` + `report.json` to the single-commit `brief-data` branch; too few good stories = nothing published. Model file cached with actions/cache. Pushes to non-main branches run a 6-story unpublished trial (stories printed in the log). Config in `src/config.js`, prompt in `src/prompt.js`, checks in `src/checks.js`. Tests: `npm test` (fake writer and fetch).
+- `app/` Vite + vanilla JS PWA at `<pages>/brief/` (built by `deploy-app.yml`; Shortly's service worker skips `/brief/`). Home list with section chips, Medium-style reader, drawn covers (section colours + emoji). `npm run dev` serves `dev/sample-edition.json` (labelled sample, dev only). Tests: `npm test`.
+- Rules: write only from the RSS headline + description, never fetch article pages (all Hindu pages are marked `isAccessibleForFree:false`; owner chose to respect it, so summaries are ~40–80 words); 8-word copy check; numbers and summary names must appear in the headline/description; one retry with the reason, then drop; link every story to The Hindu; no Hindu images or logo; label summaries as AI-written.
 
 ## Conventions
 

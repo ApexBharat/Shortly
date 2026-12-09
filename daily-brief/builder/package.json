@@ -1,0 +1,12 @@
+{
+  "name": "daily-brief-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-edition": "node src/cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "node-llama-cpp": "^3.22.4"
+  }
+}

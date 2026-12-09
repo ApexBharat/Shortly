@@ -1,0 +1,22 @@
+name: Daily Brief tests
+
+on:
+  push:
+    paths: ['daily-brief/**', '.github/workflows/daily-brief-test.yml']
+  pull_request:
+    paths: ['daily-brief/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Builder tests
+        working-directory: daily-brief/builder
+        run: npm ci && npm test
+      - name: App tests and build
+        working-directory: daily-brief/app
+        run: npm ci && npm test && npm run build

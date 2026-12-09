@@ -1,12 +1,14 @@
 name: Deploy app
 
-# Build app/ and publish it to GitHub Pages. News is not baked in: the app
-# reads news.json live from the `data` branch, so this only runs on app changes.
+# Build app/ (Shortly) and daily-brief/app/ (at brief/) and publish both to
+# GitHub Pages. News is not baked in: the apps read their data live from the
+# `data` and `brief-data` branches, so this only runs on app changes.
 on:
   push:
     branches: [main]
     paths:
       - 'app/**'
+      - 'daily-brief/app/**'
       - '.github/workflows/deploy-app.yml'
   workflow_dispatch:
 
@@ -22,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +32,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: app/package-lock.json
+          cache-dependency-path: |
+            app/package-lock.json
+            daily-brief/app/package-lock.json
 
       - id: pages
         uses: actions/configure-pages@v5
@@ -49,6 +53,16 @@ jobs:
           # e.g. "/Shortly" -> "/Shortly/"; matches the repo name's exact case.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: npm run build
+
+      - name: Build Daily Brief
+        working-directory: daily-brief/app
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/brief/
+        run: |
+          npm ci
+          npm test
+          npm run build
+          cp -r dist ../../app/dist/brief
 
       - uses: actions/upload-pages-artifact@v4
         with:

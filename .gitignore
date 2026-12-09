@@ -2,3 +2,6 @@ node_modules/
 data/
 dist/
 .DS_Store
+.env
+*.gguf
+daily-brief/builder/out/
