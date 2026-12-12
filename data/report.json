@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-12T07:36:03.685Z",
+  "durationMs": 1875,
+  "feeds": {
+    "ok": 26,
+    "failed": 4,
+    "details": [
+      {
+        "id": "thehindu-national",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-business",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-scitech",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-world",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "ie-india",
+        "ok": false,
+        "error": "HTTP 403"
+      },
+      {
+        "id": "ie-business",
+        "ok": false,
+        "error": "HTTP 403"
+      },
+      {
+        "id": "ie-tech",
+        "ok": false,
+        "error": "HTTP 403"
+      },
+      {
+        "id": "ie-world",
+        "ok": false,
+        "error": "HTTP 403"
+      },
+      {
+        "id": "ht-india",
+        "ok": true,
+        "items": 100
+      },
+      {
+        "id": "ht-business",
+        "ok": true,
+        "items": 10
+      },
+      {
+        "id": "toi-india",
+        "ok": true,
+        "items": 19
+      },
+      {
+        "id": "ndtv-india",
+        "ok": true,
+        "items": 20
+      },
+      {
+        "id": "mint",
+        "ok": true,
+        "items": 35
+      },
+      {
+        "id": "et-economy",
+        "ok": true,
+        "items": 50
+      },
+      {
+        "id": "scroll",
+        "ok": true,
+        "items": 100
+      },
+      {
+        "id": "bbc-india",
+        "ok": true,
+        "items": 34
+      },
+      {
+        "id": "bbc-world",
+        "ok": true,
+        "items": 28
+      },
+      {
+        "id": "bbc-science",
+        "ok": true,
+        "items": 42
+      },
+      {
+        "id": "guardian-world",
+        "ok": true,
+        "items": 45
+      },
+      {
+        "id": "aljazeera",
+        "ok": true,
+        "items": 25
+      },
+      {
+        "id": "dw",
+        "ok": true,
+        "items": 12
+      },
+      {
+        "id": "thehindu-science",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-health",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-environment",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "thehindu-education",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "businessline-economy",
+        "ok": true,
+        "items": 60
+      },
+      {
+        "id": "mongabay-india",
+        "ok": true,
+        "items": 20
+      },
+      {
+        "id": "downtoearth",
+        "ok": true,
+        "items": 6
+      },
+      {
+        "id": "bbc-health",
+        "ok": true,
+        "items": 55
+      },
+      {
+        "id": "bbc-tech",
+        "ok": true,
+        "items": 21
+      }
+    ]
+  },
+  "fetched": 1162,
+  "last24h": 453,
+  "noiseItems": 42,
+  "clusters": 366,
+  "droppedAsNoise": 33,
+  "published": 30,
+  "byCategory": {
+    "politics": 4,
+    "world": 9,
+    "environment": 4,
+    "education": 4,
+    "economy": 1,
+    "science-tech": 2,
+    "governance": 2,
+    "india": 4
+  }
+}
