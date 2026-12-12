@@ -1,0 +1,162 @@
+{
+  "feeds": {
+    "National": 60,
+    "World": 60,
+    "Business": 60,
+    "Science": 60,
+    "Sport": 60,
+    "Editorial": 60
+  },
+  "stories": [
+    {
+      "url": "https://www.thehindu.com/news/national/maharashtra/religious-prayers-cannot-obstruct-public-roads-maharashtra-human-rights-commission/article71805669.ece",
+      "ok": true,
+      "seconds": 138
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/pm-narendra-modi-four-nation-tour-canada-toronto-rally-mark-carney-trade-deal-us-belgium-live-updates-december-12-2026/article71806755.ece",
+      "ok": true,
+      "seconds": 63
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/ed-arrests-punjab-doctor-for-turning-rehab-centres-into-417-crore-drug-racket/article71806787.ece",
+      "ok": true,
+      "seconds": 69
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/ladakh/congress-committed-to-ladakhs-special-status-safeguards-says-rajya-sabha-mp-hussain/article71805520.ece",
+      "ok": true,
+      "seconds": 145
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/worlds-oldest-person-ethel-caterham-dies-at-117-researchers/article71806760.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: United, States"
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/nigerian-authorities-confirm-large-scale-data-breach-of-world-leaders-travel-documents-including-pm-modis/article71803437.ece",
+      "ok": true,
+      "seconds": 123
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/bihar/in-bihar-everyone-feels-the-pinch-of-inflation/article71804574.ece",
+      "ok": true,
+      "seconds": 145
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+      "ok": true,
+      "seconds": 144
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/gadi-eisenkotisraelprime-minister-whoare-ministers-in-new-government/article71803014.ece",
+      "ok": true,
+      "seconds": 129
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/haryana/haryana-issues-advisory-on-nipah-virus-death-of-sirsa-residents-under-scrutiny/article71805746.ece",
+      "ok": true,
+      "seconds": 153
+    },
+    {
+      "url": "https://www.thehindu.com/news/cities/chennai/vandalur-tiger-escaped-key-day-wise-updates-massive-search-gfd-22-chennai/article71794899.ece",
+      "ok": true,
+      "seconds": 138
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/venezuela-clears-idb-arrears-with-us-treasury-bridge-loan/article71806765.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: International, Development, Bank, American"
+    },
+    {
+      "url": "https://www.thehindu.com/news/cities/mumbai/kerala-student-held-for-selling-stolen-sbi-customer-data-on-dark-web-3500-customers-affected/article71804121.ece",
+      "ok": true,
+      "seconds": 64
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/shooting-at-us-islamic-centre-in-milwaukee-victims/article71805771.ece",
+      "ok": true,
+      "seconds": 143
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/kyiv-car-bomb-kills-4-including-a-senior-military-commander-and-russian-bus-attack-kills-20/article71805394.ece",
+      "ok": false,
+      "error": "the summary has 30 words; it must have at least 36"
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/israeli-strikes-kill-nine-in-gaza-say-emergency-workers/article71805741.ece",
+      "ok": true,
+      "seconds": 138
+    },
+    {
+      "url": "https://www.thehindu.com/news/cities/mumbai/mumbai-school-transport-operators-threaten-december-18-strike-2000-vehicles-likely-to-be-affected/article71803574.ece",
+      "ok": true,
+      "seconds": 62
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/maharashtra/deputy-chief-minister-eknath-shindes-visit-to-religious-leader-sparks-outrage/article71804919.ece",
+      "ok": true,
+      "seconds": 64
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/triple-talaq-forwarded-on-video-message-to-wife-prompts-police-case-in-kashmirs-bandipora/article71804875.ece",
+      "ok": true,
+      "seconds": 66
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/odisha/majhi-calls-for-odisha-to-become-a-500-billion-economy-by-2036/article71804867.ece",
+      "ok": true,
+      "seconds": 146
+    },
+    {
+      "url": "https://www.thehindu.com/business/sebi-probes-spicejet-as-airline-fights-for-survival/article71805557.ece",
+      "ok": true,
+      "seconds": 63
+    },
+    {
+      "url": "https://www.thehindu.com/business/sun-pharma-completes-1175-bn-organon-acquisition-creates-a-top-25-global-pharma-entity/article71805546.ece",
+      "ok": true,
+      "seconds": 61
+    },
+    {
+      "url": "https://www.thehindu.com/business/vedanta-iron-and-steel-board-approves-amalgamation-of-esl-sesa-resources-sesa-mining-corp/article71805524.ece",
+      "ok": true,
+      "seconds": 135
+    },
+    {
+      "url": "https://www.thehindu.com/business/rbi-tightens-grip-on-nbfc-ownership-puts-trust-structures-under-scanner/article71804979.ece",
+      "ok": true,
+      "seconds": 66
+    },
+    {
+      "url": "https://www.thehindu.com/business/irfc-becomes-first-railway-psu-to-get-maharatna-status/article71805501.ece",
+      "ok": true,
+      "seconds": 64
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/ind-vs-sl-odis-is-the-pressure-on-shreyas-odi-spot-justified/article71804956.ece",
+      "ok": true,
+      "seconds": 65
+    },
+    {
+      "url": "https://www.thehindu.com/sport/tennis/some-weeks-you-just-have-to-hit-hard-whoever-hits-harder-wins-nishesh-basavareddy/article71804235.ece",
+      "ok": true,
+      "seconds": 64
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/big-bash-league-in-chennai-preview-melbourne-renegades-perth-scorchers/article71804197.ece",
+      "ok": true,
+      "seconds": 73
+    },
+    {
+      "url": "https://www.thehindu.com/life-and-style/travel/geminid-meteor-shower-best-camping-and-stargazing-spots-near-visakhapatnam/article71798332.ece",
+      "ok": true,
+      "seconds": 66
+    },
+    {
+      "url": "https://www.thehindu.com/sci-tech/science/daily-quiz-on-apollo-17-mission/article71802884.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: 20, Moon"
+    }
+  ]
+}
