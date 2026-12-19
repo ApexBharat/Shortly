@@ -1,0 +1,674 @@
+{
+  "generatedAt": "2026-12-19T18:13:25.687Z",
+  "windowHours": 24,
+  "categories": {
+    "politics": "Politics",
+    "governance": "Policy & Governance",
+    "economy": "Economy & Business",
+    "science-tech": "Science & Tech",
+    "environment": "Environment",
+    "health": "Health",
+    "education": "Education",
+    "sports": "Sports",
+    "world": "World",
+    "india": "India"
+  },
+  "stories": [
+    {
+      "id": "eged-voter-roll-entry-before-citizenship-article71834588-ece",
+      "title": "Delhi court directs police to register FIR over Sonia Gandhi’s electoral roll inclusion before acquiring Indian citizenship",
+      "summary": "The court directs the Station House Officer of the Tughlak Road police station to register an FIR and investigate the allegations",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/delhi-court-orders-fir-against-sonia-gandhi-for-alleged-voter-roll-entry-before-citizenship/article71834588.ece",
+      "image": "https://th-i.thgim.com/public/incoming/xqwoa2/article71834609.ece/alternates/LANDSCAPE_1200/PTI11_16_2026_000372B.jpg",
+      "publishedAt": "2026-12-19T17:46:20.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/delhi-court-orders-fir-against-sonia-gandhi-for-alleged-voter-roll-entry-before-citizenship/article71834588.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/delhi-police-files-fir-against-sonia-gandhi-hours-after-court-order-over-alleged-voter-list-inclusion-before-citizenship-101797685423956.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/voter-list-row-delhi-police-files-fir-against-sonia-gandhi-after-court-order/articleshow/136875462.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/what-fir-against-sonia-gandhi-says-serial-number-388-on-a-1980-voter-roll-and-a-forgery-charge-12487921#publisher=newsstand"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097863/delhi-court-orders-fir-against-sonia-gandhi-for-alleged-entry-in-voter-roll-before-citizenship?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 5,
+      "score": 2.3646
+    },
+    {
+      "id": "stan-condemns-killing-of-civilian-by-bsf-article71834949-ece",
+      "title": "Pakistan condemns killing of 'civilian' by BSF",
+      "summary": "On December 17, the Border Security Force killed an armed Pakistani intruder along the International Border in Punjab's Ferozepur district",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/international/pakistan-condemns-killing-of-civilian-by-bsf/article71834949.ece",
+      "image": "https://th-i.thgim.com/public/incoming/m8bfwp/article71834968.ece/alternates/LANDSCAPE_1200/20250812312L.jpg",
+      "publishedAt": "2026-12-19T17:50:01.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/pakistan-condemns-killing-of-civilian-by-bsf/article71834949.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/factually-incorrect-devoid-of-truth-bsf-rejects-pakistan-s-civilian-claim-over-intruder-killed-in-punjab-101797701619622.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/intruder-opened-fire-india-rejects-pakistans-claim-over-civilian-killing-at-border/articleshow/136882605.cms"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.8295
+    },
+    {
+      "id": "al-harassment-case-bars-him-from-campus-101797648758650-html",
+      "title": "Delhi court grants Chaitanyananda bail in sexual harassment case, bars him from campus",
+      "summary": "Chaitanyananda had been in custody since September 2025 in a case involving allegations of sexual harassment of female students at a Vasant Kunj institute.",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/delhi-court-grants-chaitanyananda-bail-in-sexual-harassment-case-bars-him-from-campus-101797648758650.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/Chaitanyananda-faces-five-criminal-cases--includin_1797648811004_fdTM.jpg",
+      "publishedAt": "2026-12-19T14:01:49.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/delhi-court-grants-chaitanyananda-bail-in-sexual-harassment-case-bars-him-from-campus-101797648758650.html"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097866/delhi-court-grants-bail-to-manager-of-ashram-run-institute-in-sexual-harassment-case?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.2699
+    },
+    {
+      "id": "kuri-search-operation-toll-remains-at-42-article71835834-ece",
+      "title": "Army divers to join Chinakuri search operation; toll remains at 42",
+      "summary": "34 bodies handed over for post-mortem, eight bodies located, says Chief Minister; presence of water in the underground mine slows down efforts; three, including director of mine operator, surrender before court",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/west-bengal/army-divers-to-join-chinakuri-search-operation-toll-remains-at-42/article71835834.ece",
+      "image": "https://th-i.thgim.com/public/incoming/j0o7tu/article71836221.ece/alternates/LANDSCAPE_1200/PTI12_19_2026_000480A.jpg",
+      "publishedAt": "2026-12-19T17:47:36.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-chinakuri-explosion-asansol-blast-rescue-operations-rising-death-toll-live-updates-december-19-2026/article71833928.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/west-bengal-asansol-coal-mine-blast-live-updates-death-tolls-rescue-operation-cm-suvendu-adhikari-families-victim-modi-101797642247278.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/bengal-mine-blast-7-days-on-whats-causing-delays-in-asansol-rescue-operations/articleshow/136876932.cms"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.8276
+    },
+    {
+      "id": "uk-news-articles-cwkgrrjdgek1o-at-medium-RSS-at-campaign-rss",
+      "title": "US soldier found guilty of wire fraud in $400,000 bet on Maduro's removal",
+      "summary": "Gannon Ken Van Dyke was acquitted on four other charges, including using confidential information unlawfully to bet on the Venezuelan leader's capture.",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/66ea/live/651e0590-fb39-11f1-aee0-8b21f96a9291.jpg",
+      "publishedAt": "2026-12-19T15:11:18.000Z",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/us-news/us-soldier-van-dyke-convicted-of-wire-fraud-over-polymarket-bets-on-maduro-raid-case-details-11797643382394.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7689
+    },
+    {
+      "id": "tor-urges-students-to-aim-for-wow-moment-article71835717-ece",
+      "title": "Visakhapatnam Collector urges students to aim for ‘Wow moment’",
+      "summary": "Visakhapatnam Collector urges students to aim for ‘Wow moment’",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/visakhapatnam-collector-urges-students-to-aim-for-wow-moment/article71835717.ece",
+      "image": "https://th-i.thgim.com/public/incoming/qbtbzu/article71836274.ece/alternates/LANDSCAPE_1200/6726_19_12_2026_22_28_56_2_00001SAI.JPG",
+      "publishedAt": "2026-12-19T18:05:52.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/visakhapatnam-collector-urges-students-to-aim-for-wow-moment/article71835717.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9967
+    },
+    {
+      "id": "-govt-says-monitoring-situation-closely-101797689949212-html",
+      "title": "Panama-flagged tanker carrying 2 Indians targeted in Black Sea, govt says ‘monitoring situation closely’",
+      "summary": "The vessel was subsequently abandoned, but both Indian seafarers escaped without injuries and were evacuated to Romania, Sonowal said in a post on X.",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/panamaflagged-tanker-carrying-2-indians-targeted-in-black-sea-govt-says-monitoring-situation-closely-101797689949212.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/UKRAINE-CRISIS-ROMANIA-BLACK_sea_1797694747739_YyVa_1797694747926_hncg_d33b321e-57d2-4a95-84d7-cc3f47f93053_7CTi.JPG",
+      "publishedAt": "2026-12-19T15:22:34.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/panamaflagged-tanker-carrying-2-indians-targeted-in-black-sea-govt-says-monitoring-situation-closely-101797689949212.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/black-sea-drone-strike-hits-oil-tankers-embassy-says-2-indian-seafarers-on-board-safe/articleshow/136876350.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/2-indian-seafarers-safe-after-panama-flagged-tanker-targeted-in-black-sea-12488064#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.6647
+    },
+    {
+      "id": "rim-bail-to-attend-to-his-ailing-mother-101797672436579-html",
+      "title": "Umar Khalid gets 4-day interim bail to attend to his ailing mother",
+      "summary": "The plea was moved by Khalid, who submitted that his mother is scheduled to undergo a heart procedure at a private hospital in Delhi on December 23.",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/2020-delhi-riots-case-umar-khalid-gets-4-day-interim-bail-to-attend-to-his-ailing-mother-101797672436579.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/PTI01-05-2026-000093B-0_1767617260968_1767617281728_1797672923847_CXga_fb17a39b-ce6e-472b-ae2d-7acbe166d9bc_tdWN.jpg",
+      "publishedAt": "2026-12-19T13:14:03.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/2020-delhi-riots-case-umar-khalid-gets-4-day-interim-bail-to-attend-to-his-ailing-mother-101797672436579.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/evening-news-wrap-sonia-gandhi-faces-fir-umar-khalid-gets-bail-more/articleshow/136877435.cms"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097865/umar-khalid-gets-four-day-interim-bail-in-2020-delhi-riots-case?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.5666
+    },
+    {
+      "id": "nstalls-high-resolution-manometry-system-article71835917-ece",
+      "title": "Pinnacle Hospital installs high-resolution manometry system",
+      "summary": "Pinnacle Hospital installs high-resolution manometry system",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/pinnacle-hospital-installs-high-resolution-manometry-system/article71835917.ece",
+      "image": null,
+      "publishedAt": "2026-12-19T17:56:26.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/pinnacle-hospital-installs-high-resolution-manometry-system/article71835917.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9927
+    },
+    {
+      "id": "5-years-in-prison-in-health-exec-killing-article71832960-ece",
+      "title": "Luigi Mangione sentenced to 35 years in prison for killing UnitedHealthcare CEO Brian Thompson",
+      "summary": "Federal prosecutors had initially sought the death penalty against Mangione until the judge handling the case, Margaret Garnett, dismissed the charges that would have made him eligible for capital punishment",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/ny-judge-sentences-mangione-to-35-years-in-prison-in-health-exec-killing/article71832960.ece",
+      "image": "https://th-i.thgim.com/public/incoming/yhd3i9/article71832964.ece/alternates/LANDSCAPE_1200/AFP__20261218__E2XT4WE__v1__HighRes__FilesUsJusticeCourtHealthMangione.jpg",
+      "publishedAt": "2026-12-19T04:48:31.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/ny-judge-sentences-mangione-to-35-years-in-prison-in-health-exec-killing/article71832960.ece"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/us-news/unitedhealthcare-ceo-murder-luigi-mangione-gets-more-than-35-years-in-prison-for-killing-brian-thompson-11797643187255.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.487
+    },
+    {
+      "id": "ed-energy-facilities-across-saudi-arabia-article71834119-ece",
+      "title": "Yemen's Houthis say they targeted energy facilities across Saudi Arabia",
+      "summary": "The ‌group ⁠attacked two refineries and two power stations ⁠in Riyadh and Jazan, and a gas facility in the Eastern Province, Houthi spokesperson Yahya Saree posted on Telegram",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/yemens-houthis-say-they-targeted-energy-facilities-across-saudi-arabia/article71834119.ece",
+      "image": "https://th-i.thgim.com/public/incoming/ozi3qm/article71834133.ece/alternates/LANDSCAPE_1200/2026-12-09T005125Z_350328553_RC2T3PA9XMV8_RTRMADP_3_IRAN-CRISIS-SAUDI-YEMEN-ATTACK.JPG",
+      "publishedAt": "2026-12-19T17:19:35.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/yemens-houthis-say-they-targeted-energy-facilities-across-saudi-arabia/article71834119.ece"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/saudi-led-strikes-hit-sanaa-as-houthis-target-saudi-power-stations?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4766
+    },
+    {
+      "id": "ion-plan-to-tackle-drinking-water-crisis-article71835380-ece",
+      "title": "Raichur ZP CEO directs officials to submit action plan to tackle drinking water crisis",
+      "summary": "​Raichur Zilla Panchayat Chief Executive Officer Ishwar Kumar Kandoo has stressed that ensuring uninterrupted drinking water supply to affected habitations must be treated as top priority",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/karnataka/raichur-zp-ceo-directs-officials-to-submit-action-plan-to-tackle-drinking-water-crisis/article71835380.ece",
+      "image": null,
+      "publishedAt": "2026-12-19T17:39:38.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/karnataka/raichur-zp-ceo-directs-officials-to-submit-action-plan-to-tackle-drinking-water-crisis/article71835380.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9856
+    },
+    {
+      "id": "trike-in-beed-over-maratha-quota-demands-article71834294-ece",
+      "title": "Manoj Jarange Patil resumes hunger strike in Beed over unfulfilled Maratha reservation demands",
+      "summary": "The Maratha activist accused the State of stalling Kunbi certificates, pending government resolutions (GRs) and case withdrawals despite assurances made by Ministers in September",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/maharashtra/jarange-launches-indefinite-hunger-strike-in-beed-over-maratha-quota-demands/article71834294.ece",
+      "image": "https://th-i.thgim.com/public/incoming/o13s76/article71834329.ece/alternates/LANDSCAPE_1200/MH-JARANGE-LD-CGD1GN4015.3.jpg.jpg",
+      "publishedAt": "2026-12-19T16:59:37.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/maharashtra/jarange-launches-indefinite-hunger-strike-in-beed-over-maratha-quota-demands/article71834294.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/maratha-quota-activist-jarange-patil-resumes-hunger-strike-says-maharashtra-govt-failed-to-keep-promises-101797654339872.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4643
+    },
+    {
+      "id": "ebate-in-parliament-on-tribal-unrest-sir-article71834378-ece",
+      "title": "Kharge, Rahul write to Modi seeking debate on tribal rights, SIR in Winter Session",
+      "summary": "The Winter Session of Parliament will start on December 21 and is expected to end on December 30",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kharge-rahul-write-to-modi-seek-debate-in-parliament-on-tribal-unrest-sir/article71834378.ece",
+      "image": "https://th-i.thgim.com/public/incoming/cit4m2/article71834398.ece/alternates/LANDSCAPE_1200/PTI11_28_2026_000058B.jpg",
+      "publishedAt": "2026-12-19T16:30:49.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kharge-rahul-write-to-modi-seek-debate-in-parliament-on-tribal-unrest-sir/article71834378.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/massive-disenfranchisement-rahul-gandhi-kharge-write-to-pm-modi-seek-sir-debate-in-winter-session-101797662871315.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.447
+    },
+    {
+      "id": "mage-triggering-panic-in-nellore-village-article71835592-ece",
+      "title": "Man held over AI-generated tiger image triggering panic in Nellore village",
+      "summary": "Man held over AI-generated tiger image triggering panic in Nellore village",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/man-held-over-ai-generated-tiger-image-triggering-panic-in-nellore-village/article71835592.ece",
+      "image": null,
+      "publishedAt": "2026-12-19T17:19:48.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/man-held-over-ai-generated-tiger-image-triggering-panic-in-nellore-village/article71835592.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9774
+    },
+    {
+      "id": "raeli-fire-that-killed-four-peacekeepers-article71835827-ece",
+      "title": "Syria, Nepal push for independent UN probe of Israeli fire that killed four peacekeepers",
+      "summary": "The killings ​were the deadliest incident for the UN Disengagement ⁠Observer Force in decades and prompted international pressure on Israel to halt its military operations in southern Syria and pull back from the UN-maintained buffer zone",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece",
+      "image": "https://th-i.thgim.com/public/incoming/p5j9hc/article71836011.ece/alternates/LANDSCAPE_1200/Nepal_Israel_UN_Peackeepers_87859.jpg",
+      "publishedAt": "2026-12-19T16:01:02.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers/article71835827.ece"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/nepal-syria-press-israel-for-accountability-over-peacekeepers-deaths?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4296
+    },
+    {
+      "id": "arking-facilities-stretched-adgp-vijayan-article71835922-ece",
+      "title": "Sabarimala rush exceeds capacity, parking facilities stretched: ADGP Vijayan",
+      "summary": "He says more than one lakh devotees made darshan on December 18; additional police personnel deployed to manage the situation",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kerala/sabarimala-rush-exceeds-capacity-parking-facilities-stretched-adgp-vijayan/article71835922.ece",
+      "image": "https://th-i.thgim.com/public/incoming/w2lg41/article71835975.ece/alternates/LANDSCAPE_1200/80693_19_12_2026_18_55_52_1_MANALPURAM.JPG",
+      "publishedAt": "2026-12-19T15:53:14.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kerala/sabarimala-rush-exceeds-capacity-parking-facilities-stretched-adgp-vijayan/article71835922.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/sabarimala-rush-exceeds-capacity-parking-facilities-stretched-adgp-vijayan-101797674563018.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4251
+    },
+    {
+      "id": "for-transgender-persons-in-visakhapatnam-article71835807-ece",
+      "title": "Free medical camp for transgender persons in Visakhapatnam",
+      "summary": "Free medical camp for transgender persons in Visakhapatnam",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/free-medical-camp-for-transgender-persons-in-visakhapatnam/article71835807.ece",
+      "image": null,
+      "publishedAt": "2026-12-19T16:48:19.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/free-medical-camp-for-transgender-persons-in-visakhapatnam/article71835807.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9646
+    },
+    {
+      "id": "sh-reaffirms-alliance-for-up-polls-2027-101797645558778-html",
+      "title": "Priyanka Gandhi to lead Congress seat-sharing talks with SP after Akhilesh reaffirms alliance for UP polls",
+      "summary": "Priyanka Gandhi, along with Congress general secretary KC Venugopal, has been holding initial discussions with SP leaders over seat-sharing arrangement.",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/priyanka-gandhi-to-lead-congress-seat-sharing-talks-with-sp-after-akhilesh-reaffirms-alliance-for-up-polls-2027-101797645558778.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/priyanka_akhilesh_1797646014763_Gtpa_1797646017408_k1DE_65e1eee9-7f0d-49d0-be89-acf3a89b2336_bzqo.jpg",
+      "publishedAt": "2026-12-19T16:48:33.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/priyanka-gandhi-to-lead-congress-seat-sharing-talks-with-sp-after-akhilesh-reaffirms-alliance-for-up-polls-2027-101797645558778.html"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/60-vs-85-its-between-rahul-gandhi-akhilesh-yadav-as-up-seat-talks-crawl-focus-now-on-2024-samajwadi-congress-lok-sabha-formula-12488341#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3824
+    },
+    {
+      "id": "-would-leak-info-to-bjp-prashant-kishor-101797699902932-html",
+      "title": "Nitish barred Sanjay Jha from home during 2015 polls over fears he would leak info to BJP: Prashant Kishor",
+      "summary": "Prashant Kishor said those interested in verifying the claim could ask Sanjay Jha about his role in the 2015 assembly elections.",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/nitish-barred-sanjay-jha-from-home-during-2015-polls-over-fears-he-would-leak-info-to-bjp-prashant-kishor-101797699902932.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/ANI-20261218097-0_1797699949009_5Fj5_1797699958728_KxKg_2dc8b73d-31d1-4ec8-8123-cb0cd22e6f05_GJY7.jpg",
+      "publishedAt": "2026-12-19T17:08:00.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/nitish-barred-sanjay-jha-from-home-during-2015-polls-over-fears-he-would-leak-info-to-bjp-prashant-kishor-101797699902932.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/might-leak-info-to-bjp-nitish-barred-sanjay-jha-from-residence-during-2015-polls-claims-prashant-kishor/articleshow/136880181.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3406
+    },
+    {
+      "id": "spitalisation-from-cardiac-disease-study-article71835706-ece",
+      "title": "Preventive dose of statins means lower deaths and hospitalisation from cardiac disease: study",
+      "summary": "Researchers at the University of Glasgow investigated the long-term impact of taking preventive statin treatment, comparing data from both arms of the original study: those originally given statin treatment and those given a placebo for five years",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/sci-tech/health/preventive-dose-of-statins-means-lower-deaths-and-hospitalisation-from-cardiac-disease-study/article71835706.ece",
+      "image": "https://th-i.thgim.com/public/incoming/knx77c/article71836077.ece/alternates/LANDSCAPE_1200/iStock-490758634.jpg",
+      "publishedAt": "2026-12-19T16:27:21.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/health/preventive-dose-of-statins-means-lower-deaths-and-hospitalisation-from-cardiac-disease-study/article71835706.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9563
+    },
+    {
+      "id": "oman-son-illegally-detained-for-33-days-101797694189238-html",
+      "title": "Gauhati HC orders ₹2 lakh compensation to woman, son illegally detained for 33 days",
+      "summary": "The bench directed the state government to pay ₹1 lakh each to Jakir Hussain’s wife, Fatema Begum, and their son, Habibar Hussain, within three months",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/gauhati-hc-orders-2-lakh-compensation-to-woman-son-illegally-detained-for-33-days-101797694189238.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/The-court--in-its-judgment-on-a-petition-filed-by-_1797694180540_WdcI.jpg",
+      "publishedAt": "2026-12-19T15:29:48.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/gauhati-hc-orders-2-lakh-compensation-to-woman-son-illegally-detained-for-33-days-101797694189238.html"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097856/assam-fined-rs-2-lakh-for-illegally-detaining-woman-son-for-33-days-despite-no-case?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3138
+    },
+    {
+      "id": "uk-news-articles-c804w4evprzko-at-medium-RSS-at-campaign-rss",
+      "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+      "summary": "The plan said China was Japan's \"greatest strategic challenge\", prompting Beijing to accuse Tokyo of threatening regional peace.",
+      "category": "economy",
+      "region": "india",
+      "link": "https://www.bbc.co.uk/news/articles/c804w4evprzko?at_medium=RSS&at_campaign=rss",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/afc7/live/e5009a90-fb55-11f1-8179-a9cbd7e1acc8.jpg",
+      "publishedAt": "2026-12-19T11:02:39.000Z",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/world/japan-is-rethinking-its-military-future-five-big-changes-in-its-new-defence-strategy-11797675941167.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c804w4evprzko?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3014
+    },
+    {
+      "id": "a-captured-moved-to-dubare-elephant-camp-article71834192-ece",
+      "title": "Karnataka: Tusker that killed four persons in Kodagu captured, moved to Dubare elephant camp",
+      "summary": "With questions over the circumstances leading to the elephant suddenly going on a rampage, Ramalinga Reddy has directed Forest Department officials and the police to conduct a detailed investigation",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/karnataka/tusker-that-killed-four-persons-in-kodagu-in-karnataka-captured-moved-to-dubare-elephant-camp/article71834192.ece",
+      "image": "https://th-i.thgim.com/public/incoming/7m20d7/article71835977.ece/alternates/LANDSCAPE_1200/Shifting%20to%20DubareA.JPG",
+      "publishedAt": "2026-12-19T15:50:48.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/karnataka/tusker-that-killed-four-persons-in-kodagu-in-karnataka-captured-moved-to-dubare-elephant-camp/article71834192.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9423
+    },
+    {
+      "id": "unless-two-countries-reach-deal-on-trade-article71832965-ece",
+      "title": "Trump threatens to pull U.S. troops from South Korea unless two countries reach deal on trade",
+      "summary": "‘Hopefully we can work something out. And if we can't, we'll have to leave.’ Donald Trump said",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/trump-threatens-to-pull-us-troops-from-south-korea-unless-two-countries-reach-deal-on-trade/article71832965.ece",
+      "image": "https://th-i.thgim.com/public/incoming/u7r9h3/article71832967.ece/alternates/LANDSCAPE_1200/Trump_78612.jpg",
+      "publishedAt": "2026-12-19T10:08:36.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/trump-says-to-meet-north-koreas-kim-jong-un-sometime-next-year/article71834357.ece"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.2988
+    },
+    {
+      "id": "ldrens-access-to-social-media-and-games-101797645849671-html",
+      "title": "No autoplay, algorithmic feeds: Social media restrictions proposed for children",
+      "summary": "Obligations under the Digital Personal Data Protection (DPDP) Act, 2023, such as verifiable parental consent, apply from May 13, 2027.",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/national-commission-for-protection-of-child-rights-new-draft-rules-seek-tighter-controls-on-childrens-access-to-social-media-and-games-101797645849671.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/kj_1797647164597_D56K_1797647164722_QnNR_749cc2fb-4d24-4ff6-9b13-0bbadde0262e_vaAf.jpg",
+      "publishedAt": "2026-12-19T13:16:47.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/national-commission-for-protection-of-child-rights-new-draft-rules-seek-tighter-controls-on-childrens-access-to-social-media-and-games-101797645849671.html"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097864/rights-body-proposes-no-autoplay-personalised-ads-among-social-media-curbs-for-children?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.2488
+    },
+    {
+      "id": "ou-need-to-know-body-dysmorphic-disorder-article71817330-ece",
+      "title": "All you need to know: body dysmorphic disorder",
+      "summary": "All you need to know: body dysmorphic disorder",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/sci-tech/health/all-you-need-to-know-body-dysmorphic-disorder/article71817330.ece",
+      "image": "https://th-i.thgim.com/public/incoming/k3v0ze/article71834179.ece/alternates/LANDSCAPE_1200/iStock-2159023680.jpg",
+      "publishedAt": "2026-12-19T14:18:25.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/health/all-you-need-to-know-body-dysmorphic-disorder/article71817330.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9089
+    },
+    {
+      "id": "ficials-target-us-iran-related-sanctions-article71833921-ece",
+      "title": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+      "summary": "U.S. sanctions Tuticorin-based Aacen Shipping Agencies and Mumbai-based customs broker U.M. Khona and Co. for facilitating Iranian petroleum product trade under Operation Economic Outcast",
+      "category": "economy",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+      "image": "https://th-i.thgim.com/public/incoming/scw797/article70705887.ece/alternates/LANDSCAPE_1200/2026-03-04T201557Z_1941821930_RC20XJASPAZ7_RTRMADP_3_IRAN-CRISIS-OIL-PRICES.JPG",
+      "publishedAt": "2026-12-19T01:29:32.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece"
+        },
+        {
+          "name": "Economic Times",
+          "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-imposes-iran-linked-sanctions-on-two-indian-companies-their-three-officials/articleshow/136866610.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.0897
+    },
+    {
+      "id": "ld-parent-teacher-meeting-on-december-22-article71835968-ece",
+      "title": "NTR district to hold Parent-Teacher Meeting on December 22",
+      "summary": "NTR district to hold Parent-Teacher Meeting on December 22",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/ntr-district-to-hold-parent-teacher-meeting-on-december-22/article71835968.ece",
+      "image": "https://th-i.thgim.com/public/incoming/fvygod/article71836275.ece/alternates/LANDSCAPE_1200/vjkvg-ntr%201.JPG",
+      "publishedAt": "2026-12-19T18:03:53.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/ntr-district-to-hold-parent-teacher-meeting-on-december-22/article71835968.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9959
+    },
+    {
+      "id": "e-migratory-birds-to-keralam-this-season-article71834340-ece",
+      "title": "Why monsoon deficit in parts of northwestern India is driving more migratory birds to Keralam this season",
+      "summary": "Influx apparently due to shifts in migration patterns triggered by food shortages and changing wetland conditions in parts of northwestern India following a severe monsoon rainfall deficit, partly attributed to El Niño",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kerala/why-monsoon-deficit-in-parts-of-northwestern-india-is-driving-more-migratory-birds-to-keralam-this-season/article71834340.ece",
+      "image": "https://th-i.thgim.com/public/incoming/21l465/article71834403.ece/alternates/LANDSCAPE_1200/11073_19_12_2026_12_38_44_2_20TVKZ2_BLACKTAILED.JPEG",
+      "publishedAt": "2026-12-19T13:39:44.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kerala/why-monsoon-deficit-in-parts-of-northwestern-india-is-driving-more-migratory-birds-to-keralam-this-season/article71834340.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8958
+    }
+  ]
+}
