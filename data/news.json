@@ -1,0 +1,702 @@
+{
+  "generatedAt": "2026-12-26T20:45:08.119Z",
+  "windowHours": 24,
+  "categories": {
+    "politics": "Politics",
+    "governance": "Policy & Governance",
+    "economy": "Economy & Business",
+    "science-tech": "Science & Tech",
+    "environment": "Environment",
+    "health": "Health",
+    "education": "Education",
+    "sports": "Sports",
+    "world": "World",
+    "india": "India"
+  },
+  "stories": [
+    {
+      "id": "search-underway-for-those-feared-trapped-article71858445-ece",
+      "title": "Search begins for trapped miners in Meghalaya coal mine",
+      "summary": "Autopsies conducted on at least eight victims who died in explosion; HC-appointed panel investigating illegal coal trade seeks a report on the incident from the Directorate of Mineral Resources",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/meghalaya/sdrf-team-deployed-at-meghalaya-mine-blast-site-search-underway-for-those-feared-trapped/article71858445.ece",
+      "image": "https://th-i.thgim.com/public/news/national/yr1l11/article71859991.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-26%20at%205.45.22%20PM.jpeg",
+      "publishedAt": "2026-12-26T16:23:31.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/meghalaya/sdrf-team-deployed-at-meghalaya-mine-blast-site-search-underway-for-those-feared-trapped/article71858445.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/they-chose-coal-mafia-over-workers-lives-rahul-gandhi-as-7-workers-killed-in-meghalaya-rat-hole-mine-101798280568842.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/meghalaya-mine-blast-many-still-trapped-after-nine-bodies-recovered/articleshow/137065225.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/no-bodies-recovered-on-first-day-of-rescue-operation-at-meghalaya-coal-mine-12516017#publisher=newsstand"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/india/meghalaya-rat-hole-coal-mine-blast-at-least-8-people-from-assam-feared-dead-several-trapped-what-we-know-so-far-11798262192807.html"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1097998/meghalaya-rat-hole-mine-blast-toll-rises-to-eight?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 6,
+      "score": 2.358
+    },
+    {
+      "id": "-islamabad-bureau-over-regulatory-issues-article71857593-ece",
+      "title": "Pakistan closes Al Jazeera’s Islamabad bureau over regulatory issues",
+      "summary": "Al Jazeera condemned the closure of its Islamabad bureau, describing it as ‘a serious escalation that undermines press freedom and the independence of journalism,’ and called for an immediate reversal of the decision",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/pakistan-closes-al-jazeeras-islamabad-bureau-over-regulatory-issues/article71857593.ece",
+      "image": "https://th-i.thgim.com/public/incoming/cp4nvr/article71858957.ece/alternates/LANDSCAPE_1200/Pakistan_Al-Jazeera_768_.jpg",
+      "publishedAt": "2026-12-26T15:46:05.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/pakistan-closes-al-jazeeras-islamabad-bureau-over-regulatory-issues/article71857593.ece"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 4,
+      "score": 2.0083
+    },
+    {
+      "id": "r-rs-2-500-crore-cross-border-cyber-fraud-syndicate-12516290",
+      "title": "Assam Police Arrest Key Suspect In Kolkata In Rs 2,500-Crore Cyber Fraud Case",
+      "summary": "The arrested man allegedly served as a critical financial conduit for the syndicate by coordinating and operating a web of mule bank accounts spread across Kolkata and Murshidabad.",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.ndtv.com/india-news/assam-stf-arrests-key-suspect-in-kolkata-over-rs-2-500-crore-cross-border-cyber-fraud-syndicate-12516290#publisher=newsstand",
+      "image": "https://c.ndtvimg.com/2026-08/qie5fmpk_facebook-loan-app-scam-gwalior-online-loan-fraud-cyber-crime_625x300_19_August_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+      "publishedAt": "2026-12-26T18:25:23.000Z",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/assam-stf-arrests-alleged-mastermind-of-pakistan-linked-cyber-fraud-network-in-kolkata/articleshow/137058548.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/assam-stf-arrests-key-suspect-in-kolkata-over-rs-2-500-crore-cross-border-cyber-fraud-syndicate-12516290#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3004
+    },
+    {
+      "id": "rport-as-anti-government-protests-resume-article71859167-ece",
+      "title": "Hezbollah supporters block Beirut airport as anti-government protests resume",
+      "summary": "The Lebanese government is seeking to disarm the group, which opposes the effort and has cast its current stand-off with the authorities in existential terms",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/hezbollah-supporters-block-beirut-airport-as-anti-government-protests-resume/article71859167.ece",
+      "image": "https://th-i.thgim.com/public/incoming/c7rx49/article71859265.ece/alternates/LANDSCAPE_1200/2026-12-26T130139Z_1898081045_RC2NFPAAQ9AX_RTRMADP_3_LEBANON-SECURITY-HEZBOLLAH.JPG",
+      "publishedAt": "2026-12-26T18:27:47.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/hezbollah-supporters-block-beirut-airport-as-anti-government-protests-resume/article71859167.ece"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-block-beirut-airport-road-as-protests-resume?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.8365
+    },
+    {
+      "id": "lation-after-protest-over-downed-missile-article71858326-ece",
+      "title": "Finland reports new suspected Russian plane violation after protest over downed missile",
+      "summary": "The Defence Ministry said the plane was monitored over the Gulf of Finland near the southern city of Porvoo",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece",
+      "image": "https://th-i.thgim.com/public/incoming/bah24l/article71858328.ece/alternates/LANDSCAPE_1200/Finnish-presideGLGGVUFT2.3.jpg.jpg",
+      "publishedAt": "2026-12-26T16:48:08.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/finland-reports-new-suspected-russian-plane-violation-after-protest-over-downed-missile/article71858326.ece"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/world/finlands-airspace-violated-after-it-says-dec-23-missile-was-russian-11798235685331.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7832
+    },
+    {
+      "id": "-269-crore-transactions-in-state-in-2026-article71859448-ece",
+      "title": "MeeSeva records over 2.69 crore transactions in State in 2026",
+      "summary": "Minister Sridhar Babu said government is taking steps to leverage artificial intelligence (AI) and blockchain technology to improve public service delivery, ensure authenticity of certificates and address public grievances",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/telangana/meeseva-records-over-269-crore-transactions-in-state-in-2026/article71859448.ece",
+      "image": null,
+      "publishedAt": "2026-12-26T18:05:21.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/telangana/meeseva-records-over-269-crore-transactions-in-state-in-2026/article71859448.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9358
+    },
+    {
+      "id": "diers-and-some-militia-members-also-died-article71858776-ece",
+      "title": "Attack by Boko Haram killed 56 Chadian soldiers; some 200 militia members dead",
+      "summary": "The attack happened on December 24th in the Lake Chad region when the armed group stormed a military patrol in one of the deadliest attacks against the military of the central African country",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece",
+      "image": "https://th-i.thgim.com/public/incoming/sd4ouv/article71858811.ece/alternates/LANDSCAPE_1200/Chad_Soldiers_Killed_36327.jpg",
+      "publishedAt": "2026-12-26T15:19:58.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/attack-by-boko-haram-killed-many-chadian-soldiers-and-some-militia-members-also-died/article71858776.ece"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7421
+    },
+    {
+      "id": "sinas-party-announces-december-28-return-article71858961-ece",
+      "title": "Bangladesh witnesses fresh unrest after Hasina’s party announces December 28 return",
+      "summary": "Local media reported attacks on Bangladesh Nationalist Party (BNP) activists, arson targeting vehicles, clashes involving Awami League supporters and security personnel",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/international/bangladesh-witnesses-fresh-unrest-after-hasinas-party-announces-december-28-return/article71858961.ece",
+      "image": "https://th-i.thgim.com/public/incoming/mrbyyg/article71858974.ece/alternates/LANDSCAPE_1200/2026-12-26T105247Z_1860859716_RC2MFPAF798Z_RTRMADP_3_BANGLADESH-POLITICS-HASINA.JPG",
+      "publishedAt": "2026-12-26T16:14:23.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/bangladesh-witnesses-fresh-unrest-after-hasinas-party-announces-december-28-return/article71858961.ece"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1098006/sheikh-hasina-says-she-is-returning-to-bangladesh-to-join-democratic-struggle?utm_source=rss&utm_medium=public"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7271
+    },
+    {
+      "id": "-in-rishikesh-one-held-with-88-passbooks-article71859652-ece",
+      "title": "Cyber ​​fraud network using mule accounts busted in Rishikesh; one held with 88 passbooks",
+      "summary": "The accused, Mohit Singh, 20, a resident of Kannauj in Uttar Pradesh, was arrested in Rishikesh with 88 bank passbooks, 22 chequebooks, 12 ATM cards, and other documents related to the crime",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/uttarakhand/cyber-fraud-network-using-mule-accounts-busted-in-rishikesh-one-held-with-88-passbooks/article71859652.ece",
+      "image": "https://th-i.thgim.com/public/news/national/jhxfw/article71859876.ece/alternates/LANDSCAPE_1200/178f25f9-d535-4d54-b3eb-54a42db5b71d.jpg",
+      "publishedAt": "2026-12-26T16:27:18.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/uttarakhand/cyber-fraud-network-using-mule-accounts-busted-in-rishikesh-one-held-with-88-passbooks/article71859652.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9011
+    },
+    {
+      "id": "-and-fog-predicted-check-affected-states-11798255195033-html",
+      "title": "IMD forecast weather today, December 26: Heavy snowfall, rain and fog predicted; check affected states",
+      "summary": "An active western disturbance is expected to bring heavy rain, snowfall and possible hailstorms to parts of northern India through December 29, with the strongest activity forecast for December 25 and 26.&nbsp;",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.livemint.com/news/india/imd-forecast-weather-today-december-26-heavy-snowfall-rain-and-fog-predicted-check-affected-states-11798255195033.html",
+      "image": "https://www.livemint.com/lm-img/img/2026/12/26/1600x900/logo/snowfall_1798255640490_prOX_1798255648144_rvsZ_c4c70e87-a22f-450f-a457-ef5c7276bd4d_DY69.jpg",
+      "publishedAt": "2026-12-26T17:50:14.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/7-killed-in-j-k-in-24-hours-amid-weather-chaos-all-flights-at-srinagar-airport-cancelled-vaishno-devi-yatra-suspended-101798263849350.html"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/snow-heavy-rain-disrupt-travel-in-srinagar-cancel-40-flights-and-16-trains-12516228#publisher=newsstand"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/india/imd-forecast-weather-today-december-26-heavy-snowfall-rain-and-fog-predicted-check-affected-states-11798255195033.html"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7191
+    },
+    {
+      "id": "betting-app-case-remanded-in-cbi-custody-article71859568-ece",
+      "title": "Key accused in Mahadev betting app case remanded in CBI custody",
+      "summary": "UAE authorities handed Agrawal over to a CBI team on Friday based on an Interpol Red Notice",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/chhattisgarh/key-accused-in-mahadev-betting-app-case-remanded-in-cbi-custody/article71859568.ece",
+      "image": "https://th-i.thgim.com/public/incoming/j4lrt9/article71859985.ece/alternates/LANDSCAPE_1200/20261226173L.jpg",
+      "publishedAt": "2026-12-26T16:17:11.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/chhattisgarh/key-accused-in-mahadev-betting-app-case-remanded-in-cbi-custody/article71859568.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/special-court-in-raipur-grants-cbi-10-day-custody-of-accused-in-mahadev-betting-app-case-101798287057174.html"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/india/who-is-anil-agrawal-meet-key-suspect-in-mahadev-betting-case-brought-back-from-dubai-here-s-what-he-is-accused-of-11798275955565.html"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7118
+    },
+    {
+      "id": "ake-part-in-abvp-procession-in-hyderabad-article71859800-ece",
+      "title": "Students from across India take part in ABVP procession in Hyderabad",
+      "summary": "Students showcase regional cultures during 72nd National Conference procession",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/telangana/students-from-across-india-take-part-in-abvp-procession-in-hyderabad/article71859800.ece",
+      "image": "https://th-i.thgim.com/public/incoming/iu5hn1/article71859982.ece/alternates/LANDSCAPE_1200/_DSC1854.JPG",
+      "publishedAt": "2026-12-26T16:14:11.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/telangana/students-from-across-india-take-part-in-abvp-procession-in-hyderabad/article71859800.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8967
+    },
+    {
+      "id": "lliance-secures-majority-in-civic-polls-101798287502402-html",
+      "title": "‘Thank you, Chandigarh’: PM Modi hails civic poll win, BJP calls it ‘signal’ for Punjab elections",
+      "summary": "PM Modi thanked voters for their support, saying their message of backing the BJP’s development agenda would be heard far and wide.",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/when-chandigarh-speaks-impact-travels-far-and-wide-pm-modi-thanks-voters-as-bjp-sad-alliance-secures-majority-in-civic-polls-101798287502402.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/ANI-20261225592-0_1798287513283_CCSI_1798287521107_GGpN_142112e1-9add-4d5f-8a83-fb48c658309c_OxUk.jpg",
+      "publishedAt": "2026-12-26T18:51:37.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/when-chandigarh-speaks-impact-travels-far-and-wide-pm-modi-thanks-voters-as-bjp-sad-alliance-secures-majority-in-civic-polls-101798287502402.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/thank-you-chandigarh-pm-modi-reacts-to-bjp-sad-alliances-civic-poll-win/articleshow/137061920.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/punjab-loading-what-bjps-chandigarh-municipal-election-win-says-about-2027-assembly-polls-in-punjab-12515513#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7034
+    },
+    {
+      "id": "tpal-to-attend-parliament-from-dec-2830-101798304877561-html",
+      "title": "Amritsar court allows jailed MP Amritpal to attend Parliament from Dec 28-30",
+      "summary": "The expenses for his travel and other arrangements shall be borne by the applicant, it said.",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/amritsar-court-allows-jailed-mp-amritpal-to-attend-parliament-from-dec-2830-101798304877561.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/amritpal_1720155761793_1798305050412_bYak_41b76c2f-8ac6-427c-beee-db3e4c14c34d_xzjb.jpg",
+      "publishedAt": "2026-12-26T17:12:14.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/amritsar-court-allows-jailed-mp-amritpal-to-attend-parliament-from-dec-2830-101798304877561.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/akali-dal-waris-punjab-de-president-amritpal-singh-gets-custodial-parole-to-attend-parliament-session-for-the-first-time/articleshow/137064922.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/jailed-mp-amritpal-singh-gets-parole-to-attend-parliament-for-the-first-time-12515708#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.6376
+    },
+    {
+      "id": "sun-before-counting-steps-doctors-advise-article71859560-ece",
+      "title": "Wait for the sun before counting steps, doctors advise",
+      "summary": "Chilly mornings and warmer afternoons are raising respiratory concerns, with pulmonologists advising early risers, particularly senior citizens and those with existing lung conditions, to take precautions",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/telangana/wait-for-the-sun-before-counting-steps-doctors-advise/article71859560.ece",
+      "image": "https://th-i.thgim.com/public/incoming/1u6bqx/article71859912.ece/alternates/LANDSCAPE_1200/DSC_4639.jpg",
+      "publishedAt": "2026-12-26T15:49:22.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/telangana/wait-for-the-sun-before-counting-steps-doctors-advise/article71859560.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8885
+    },
+    {
+      "id": "home-fire-deaths-injury-december-26-2026-article71858440-ece",
+      "title": "Retirement home fire kills 14, injures eight in Brazil",
+      "summary": "The Santa Catarina Military Fire Department responded to the fire in southern Brazil, reporting that the fire \"is now under control\"",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/brazil-retirement-home-fire-deaths-injury-december-26-2026/article71858440.ece",
+      "image": "https://th-i.thgim.com/public/incoming/th5094/article71858460.ece/alternates/LANDSCAPE_1200/AFP_E3EP6G3.jpg",
+      "publishedAt": "2026-12-26T12:10:29.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/brazil-retirement-home-fire-deaths-injury-december-26-2026/article71858440.ece"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.6334
+    },
+    {
+      "id": "1-candidates-for-2027-goa-assembly-polls-article71859903-ece",
+      "title": "Congress announces first list of 11 candidates for 2027 Goa Assembly polls",
+      "summary": "Goa has 40 assembly seats while a Union government law mandating seats be reserved for scheduled tribes communities remains contested before the High Court",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/goa/congress-announces-first-list-of-11-candidates-for-2027-goa-assembly-polls/article71859903.ece",
+      "image": "https://th-i.thgim.com/public/incoming/gce2d4/article71860125.ece/alternates/LANDSCAPE_1200/28_FLAG_HOISTING_28_12_DELHI.jpg",
+      "publishedAt": "2026-12-26T17:24:53.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/goa/congress-announces-first-list-of-11-candidates-for-2027-goa-assembly-polls/article71859903.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/congress-names-11-candidates-for-goa-polls-retains-3-sitting-mlas-101798297079942.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3917
+    },
+    {
+      "id": "ion-secretary-of-pursuing-bjp-rss-agenda-article71859849-ece",
+      "title": "R. Bindu accuses Keralam Higher Education Secretary of ‘pursuing BJP-RSS agenda’",
+      "summary": "CPI(M) leader says controversy over doctoral theses was an attempt to divert attention from the government’s education policies",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kerala/r-bindu-accuses-keralam-higher-education-secretary-of-pursuing-bjp-rss-agenda/article71859849.ece",
+      "image": "https://th-i.thgim.com/public/incoming/y462fh/article71859863.ece/alternates/LANDSCAPE_1200/IMG_NH26Rbindu03_2_1_9RE76FJH.jpg",
+      "publishedAt": "2026-12-26T15:39:54.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kerala/r-bindu-accuses-keralam-higher-education-secretary-of-pursuing-bjp-rss-agenda/article71859849.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8854
+    },
+    {
+      "id": "ework-safety-oversight-for-bullet-trains-article71859854-ece",
+      "title": "Centre proposes separate regulatory framework, safety oversight for bullet trains",
+      "summary": "The Bill proposes to introduce the term ‘notified railway’, which will empower the government to designate a particular railway, or a part thereof, as a notified railway and exempt it from any of the provisions of the existing Railways Act",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/centre-proposes-separate-regulatory-framework-safety-oversight-for-bullet-trains/article71859854.ece",
+      "image": "https://th-i.thgim.com/public/incoming/fb9ut/article71860103.ece/alternates/LANDSCAPE_1200/PTI12_03_2026_000421A.jpg",
+      "publishedAt": "2026-12-26T17:13:50.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/centre-proposes-separate-regulatory-framework-safety-oversight-for-bullet-trains/article71859854.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/centre-proposes-separate-regulatory-framework-alternative-safety-oversight-for-bullet-trains-101798282500239.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3858
+    },
+    {
+      "id": "s-target-kyiv-after-christmas-truce-ends-article71858317-ece",
+      "title": "Russian missiles target Kyiv after Christmas truce ends",
+      "summary": "At least two explosions were heard on either side of midnight (2200 GMT) in the Ukrainian capital, about an hour after the 48-hour truce had finished",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece",
+      "image": "https://th-i.thgim.com/public/incoming/d91hzr/article71858318.ece/alternates/LANDSCAPE_1200/AFP_E3EF6WG.jpg",
+      "publishedAt": "2026-12-26T14:39:23.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/russian-missiles-target-kyiv-after-christmas-truce-ends/article71858317.ece"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3523
+    },
+    {
+      "id": "gal-drug-sales-in-andhra-pradesh-in-2026-article71859060-ece",
+      "title": "EAGLE steps up crackdown on illegal drug sales in Andhra Pradesh in 2026",
+      "summary": "Statewide raids under Operation Garuda expose medical shops selling narcotic medicines without prescriptions and illegally stocking Tramadol and Alprazolam",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/andhra-pradesh/eagle-steps-up-crackdown-on-illegal-drug-sales-in-andhra-pradesh-in-2026/article71859060.ece",
+      "image": "https://th-i.thgim.com/public/incoming/sococ6/article71859877.ece/alternates/LANDSCAPE_1200/10215_26_12_2026_20_8_43_1_IMG_20261226_WA0091.JPG",
+      "publishedAt": "2026-12-26T15:35:37.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/andhra-pradesh/eagle-steps-up-crackdown-on-illegal-drug-sales-in-andhra-pradesh-in-2026/article71859060.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.884
+    },
+    {
+      "id": "forces-kill-people-in-gaza-civil-defence-article71859466-ece",
+      "title": "Israeli strikes in Gaza kill eight people, Palestinian officials say",
+      "summary": "At least 57 Palestinians have been killed in attacks since Gadi Eisenkot ​took office, among them ‌at least seven children and four women, according to Palestinian health officials",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece",
+      "image": "https://th-i.thgim.com/public/incoming/22lj5f/article71859508.ece/alternates/LANDSCAPE_1200/AFP_E3F36T4.jpg",
+      "publishedAt": "2026-12-26T15:40:25.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3381
+    },
+    {
+      "id": "ts-says-bjd-will-return-to-power-in-2029-article71858737-ece",
+      "title": "BJP failed to win people’s confidence, BJD will form govt. in Odisha in 2029: Naveen Patnaik",
+      "summary": "Naveen Patnaik accuses the BJP’s government of working against the interests of Odisha ever since it came to power in the State",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/odisha/naveen-patnaik-accuses-bjp-of-compromising-odishas-interests-says-bjd-will-return-to-power-in-2029/article71858737.ece",
+      "image": "https://th-i.thgim.com/public/incoming/mkfpbx/article71858762.ece/alternates/LANDSCAPE_1200/BJD-welcomes-paGGAGSPJ9F.3.jpg.jpg",
+      "publishedAt": "2026-12-26T15:22:00.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/odisha/naveen-patnaik-accuses-bjp-of-compromising-odishas-interests-says-bjd-will-return-to-power-in-2029/article71858737.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/odisha-bjd-will-fight-form-government-in-2029-says-naveen-patnaik-101798284536350.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3292
+    },
+    {
+      "id": "de-as-10-people-injured-during-fireworks-article71859643-ece",
+      "title": "Case against temple functionaries at Puthiyappa in Kozhikode as 10 people injured during fireworks",
+      "summary": "Police say the fireworks were held without a legal licence or permission from the police and the District Collector; seven persons are undergoing treatment at a private hospital in the city",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kerala/case-against-temple-functionaries-at-puthiyappa-in-kozhikode-as-10-people-injured-during-fireworks/article71859643.ece",
+      "image": "https://th-i.thgim.com/public/incoming/z2ic6c/article71859756.ece/alternates/LANDSCAPE_1200/80692_26_12_2026_19_27_33_1_27TVKZVELLAIL.JPG",
+      "publishedAt": "2026-12-26T15:33:11.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kerala/case-against-temple-functionaries-at-puthiyappa-in-kozhikode-as-10-people-injured-during-fireworks/article71859643.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8833
+    },
+    {
+      "id": "us-on-obcs-sp-also-announces-three-names-article71859608-ece",
+      "title": "BJP names MLC candidates in U.P. with focus on OBCs; SP also announces three names",
+      "summary": "Twelve seats in the Legislative Council are up for biennial elections as the term of outgoing members ends on January 30, 2027",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/uttar-pradesh/bjp-names-mlc-candidates-in-up-with-focus-on-obcs-sp-also-announces-three-names/article71859608.ece",
+      "image": "https://th-i.thgim.com/public/incoming/kszlzm/article71860037.ece/alternates/LANDSCAPE_1200/HZHYYSea4AA1BZb.jpg",
+      "publishedAt": "2026-12-26T16:37:10.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/uttar-pradesh/bjp-names-mlc-candidates-in-up-with-focus-on-obcs-sp-also-announces-three-names/article71859608.ece"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/bjp-names-five-new-faces-for-up-council-polls-drops-7-retiring-mlcs-sp-announces-3-candidates/articleshow/137061979.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.32
+    },
+    {
+      "id": "sm-at-bengal-cinema-halls-over-a-scene-in-srks-king-12515958",
+      "title": "Vandalism At Bengal Cinema Halls Over A Scene In Shah Rukh Khan's 'King'",
+      "summary": "‘… the last thing we would ever want is to hurt anyone’s sentiments,’ ‘King’ director Siddharth Anand said on social media.",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.ndtv.com/india-news/vandalism-at-bengal-cinema-halls-over-a-scene-in-srks-king-12515958#publisher=newsstand",
+      "image": "https://c.ndtvimg.com/2026-12/qp9tapzcx_king-legal-notice_625x300_26_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+      "publishedAt": "2026-12-26T18:13:29.000Z",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/vandalism-at-bengal-cinema-halls-over-a-scene-in-srks-king-12515958#publisher=newsstand"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1098008/shah-rukh-khan-starrer-king-drops-action-scene-set-in-a-durga-pandal?utm_source=rss&utm_medium=public"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.32
+    },
+    {
+      "id": "f-delays-in-affordable-generic-medicines-article71859042-ece",
+      "title": "IPA opposes data exclusivity, warns of delays in affordable generic medicines",
+      "summary": "Indian Pharmaceutical Alliance challenges the argument that stronger data protection is necessary to attract investment in pharmaceutical research",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/sci-tech/health/ipa-opposes-data-exclusivity-warns-of-delays-in-affordable-generic-medicines/article71859042.ece",
+      "image": "https://th-i.thgim.com/public/incoming/k40qot/article71859123.ece/alternates/LANDSCAPE_1200/PO23_Lab.jpg",
+      "publishedAt": "2026-12-26T12:52:18.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/health/ipa-opposes-data-exclusivity-warns-of-delays-in-affordable-generic-medicines/article71859042.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8354
+    },
+    {
+      "id": "am-after-parents-allege-forced-marriage-101798299225978-html",
+      "title": "Kumbh Mela viral girl’s husband held in Keralam after parents allege forced marriage",
+      "summary": "Mohammed Farman Khan allegedly jumped out of an apartment window while trying to escape the police, suffering injuries in the fall.",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/kumbh-mela-viral-girl-s-husband-held-in-keralam-after-parents-allege-forced-marriage-101798299225978.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/PTI02-14-2025-000406B-0_1740574488997_1798299530208_5GIT_39b69eb9-3189-4547-a7e2-0281261cc888_G0K0.jpg",
+      "publishedAt": "2026-12-26T16:21:40.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/kumbh-mela-viral-girl-s-husband-held-in-keralam-after-parents-allege-forced-marriage-101798299225978.html"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/shes-a-minor-forcibly-married-husband-of-viral-kumbh-mela-girl-arrested-12515745#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.2885
+    },
+    {
+      "id": "hildren-cops-seize-objectionable-videos-101798301958590-html",
+      "title": "US couple detained in Jaipur for sexual exploitation of children; cops seize objectionable videos",
+      "summary": "The cops, who were acting on intelligence inputs, raided a rented house in the Karbala area under the jurisdiction of Brahmpuri police station.",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/us-couple-detained-in-jaipur-for-sexual-exploitation-of-children-cops-seize-objectionable-videos-101798301958590.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/police_1798303661415_gqxj_1798303661672_hzoD_51262373-dea5-4b0e-b2b7-e3ebd8a8c620_MNoY.jpg",
+      "publishedAt": "2026-12-26T16:58:32.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/us-couple-detained-in-jaipur-for-sexual-exploitation-of-children-cops-seize-objectionable-videos-101798301958590.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/us-couple-arrested-in-jaipur-for-allegedly-filming-obscene-videos-of-children/articleshow/137067073.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.2569
+    },
+    {
+      "id": "er-suv-hits-divider-overturns-in-bhopal-101798297530056-html",
+      "title": "3 university students among 4 killed in Bhopal after SUV hits divider, overturns",
+      "summary": "The incident took place early on Saturday morning, at around 4 am near Minar Kanta in the Kabadkhana area.",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/3-female-university-students-among-4-killed-after-suv-hits-divider-overturns-in-bhopal-101798297530056.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/police_1798298421004_0u6C_1798298421164_c2ZE_6c3174cc-2d9a-4b03-afbc-448013a2b9e8_QjVo.jpg",
+      "publishedAt": "2026-12-26T17:36:23.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/3-female-university-students-among-4-killed-after-suv-hits-divider-overturns-in-bhopal-101798297530056.html"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8212
+    }
+  ]
+}
