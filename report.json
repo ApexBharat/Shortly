@@ -1,0 +1,162 @@
+{
+  "feeds": {
+    "National": 60,
+    "World": 60,
+    "Business": 60,
+    "Science": 60,
+    "Sport": 60,
+    "Editorial": 60
+  },
+  "stories": [
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-united-on-all-irrigation-projects-including-mekedatu-bommai/article71859815.ece",
+      "ok": true,
+      "seconds": 116
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/kerala/veteran-congress-leader-vs-vijayaraghavan-passes-away/article71860141.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"in the lok sabha three times in 1980\", \"the lok sabha three times in 1980 1984\", \"lok sabha three times in 1980 1984 and\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/kerala/customs-seize-gold-worth-6559-lakh-from-two-passengers-at-thiruvananthapuram-airport/article71860175.ece",
+      "ok": true,
+      "seconds": 49
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/andhra-pradesh/naidu-asks-officials-to-remain-alert-as-pilgrim-footfalls-rise-at-major-temples/article71859983.ece",
+      "ok": true,
+      "seconds": 44
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/telangana/meeseva-records-over-269-crore-transactions-in-state-in-2026/article71859448.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: 26.9"
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/australia-slump-to-81-3-as-rain-plays-havoc-in-third-new-zealand-test/article71860160.ece",
+      "ok": true,
+      "seconds": 47
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/maharashtra/jarange-hints-at-mumbai-agitation-says-his-fight-is-for-marathas-from-across-maharashtra/article71859660.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"has been on an indefinite hunger strike since\", \"been on an indefinite hunger strike since december\", \"on an indefinite hunger strike since december 19\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/bihar/lalu-prasad-did-not-send-notice-to-rjd-mps-for-cross-voting-on-delimitation-bihar-unit-president-mandal/article71859688.ece",
+      "ok": true,
+      "seconds": 51
+    },
+    {
+      "url": "https://www.thehindu.com/business/Industry/ambuja-cements-gets-gst-orders-involving-102-crore-in-tax-penalty-plans-to-file-appeal/article71860117.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"a penalty of 6 88 crore and interest\", \"penalty of 6 88 crore and interest of\", \"of 6 88 crore and interest of 21\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/ladakh/several-people-dead-and-many-rescued-following-avalanche-in-ladakh/article71858625.ece",
+      "ok": true,
+      "seconds": 105
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-anganwadi-workers-call-off-protest-after-govt-agrees-to-consider-honorarium-hike-in-budget/article71860098.ece",
+      "ok": true,
+      "seconds": 53
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/chhattisgarh/tribal-departments-name-to-be-unchanged-reservation-to-continue-chhattisgarh-minister-after-panel-meeting/article71859904.ece",
+      "ok": true,
+      "seconds": 116
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/centre-proposes-separate-regulatory-framework-safety-oversight-for-bullet-trains/article71859854.ece",
+      "ok": true,
+      "seconds": 56
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/uttar-pradesh/uttar-pradesh-transformed-by-development-initiatives-under-bjp-nitin-nabin/article71859719.ece",
+      "ok": true,
+      "seconds": 50
+    },
+    {
+      "url": "https://www.thehindu.com/business/infosys-tcs-new-h-1b-approvals-jump-in-fy26-but-registrations-plunge-over-90/article71860084.ece",
+      "ok": true,
+      "seconds": 59
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/residents-corporation-come-together-to-make-garbage-free-streets-in-vellore-town/article71859150.ece",
+      "ok": true,
+      "seconds": 53
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/nari-shakti-vandan-adhiniyam-will-transform-womens-political-representation-says-nirmala-sitharaman/article71859615.ece",
+      "ok": true,
+      "seconds": 51
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/iraq-authorities-vow-to-respond-with-iron-fist-after-pro-iran-group-threats/article71860041.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"prime minister ali al zaidi's financial interests and\", \"minister ali al zaidi's financial interests and associates\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/west-bengal/bengal-minister-questions-polices-competence-over-death-of-truck-driver-in-encounter/article71858887.ece",
+      "ok": true,
+      "seconds": 52
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/uttar-pradesh/bjp-names-mlc-candidates-in-up-with-focus-on-obcs-sp-also-announces-three-names/article71859608.ece",
+      "ok": false,
+      "error": "the summary has 37 words; it must have at least 38"
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/2-women-killed-in-saudi-capital-by-debris-from-intercepted-missile/article71860002.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"from yemen syria egypt bangladesh the philippines india\", \"yemen syria egypt bangladesh the philippines india and\", \"syria egypt bangladesh the philippines india and ethiopia\""
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/india-vs-sri-lanka-third-t20i-men-in-blue-look-to-end-the-year-in-style/article71859754.ece",
+      "ok": true,
+      "seconds": 118
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/israeli-forces-kill-people-in-gaza-civil-defence/article71859466.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"at least seven children and four women according\", \"least seven children and four women according to\", \"seven children and four women according to palestinian\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/south-korean-begins-work-on-nuclear-submarine-seeks-fuel-from-us/article71859818.ece",
+      "ok": true,
+      "seconds": 116
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/hazare-trophy-sai-sudharsan-ruled-out-of-last-two-league-games/article71859829.ece",
+      "ok": true,
+      "seconds": 53
+    },
+    {
+      "url": "https://www.thehindu.com/business/Industry/samsonite-sharpens-indias-export-push-as-american-tourister-demand-rises/article71859760.ece",
+      "ok": true,
+      "seconds": 107
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says/article71859599.ece",
+      "ok": true,
+      "seconds": 117
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/maldives-reassures-tourists-over-christmas-celebrations-after-ban-drew-criticism/article71859377.ece",
+      "ok": true,
+      "seconds": 99
+    },
+    {
+      "url": "https://www.thehindu.com/education/what-we-know-so-far-about-the-iit-accenture-campus-recruitment-row/article71821260.ece",
+      "ok": true,
+      "seconds": 52
+    },
+    {
+      "url": "https://www.thehindu.com/business/at-100-kirloskar-brothers-commits-to-innovations-sustainability/article71856951.ece",
+      "ok": true,
+      "seconds": 52
+    }
+  ]
+}
