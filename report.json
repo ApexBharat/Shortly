@@ -1,0 +1,162 @@
+{
+  "feeds": {
+    "National": 60,
+    "World": 60,
+    "Business": 60,
+    "Science": 60,
+    "Sport": 60,
+    "Editorial": 60
+  },
+  "stories": [
+    {
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-parties-leaders-condemn-joint-israel-us-strikes-on-iran/article71884713.ece",
+      "ok": true,
+      "seconds": 116
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/kerala/plea-seeks-directive-to-keep-sabarimala-temple-open-throughout-the-year/article71881300.ece",
+      "ok": true,
+      "seconds": 58
+    },
+    {
+      "url": "https://www.thehindu.com/sport/v-pranav-rapid-rise-world-rapid-champion-chess/article71884599.ece",
+      "ok": true,
+      "seconds": 54
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/donroe-doctrine-history-repeating-itself/article71884594.ece",
+      "ok": true,
+      "seconds": 120
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/appointment-of-pu-lecturers-as-mentors-for-bharat-jodo-yuva-sanghas-in-karnataka-opposed/article71827501.ece",
+      "ok": true,
+      "seconds": 119
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/kerala/draupadi-takes-centre-stage-as-mahabharata-retold-at-rapadi-auditorium/article71876793.ece",
+      "ok": true,
+      "seconds": 55
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/bengalurus-madanayakanahalli-police-station-records-highest-number-of-firs-in-karnataka-at-1345/article71883929.ece",
+      "ok": true,
+      "seconds": 123
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/mojtaba-khamenei-the-cleric-who-inherited-a-revolution/article71884734.ece",
+      "ok": true,
+      "seconds": 48
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/vikram-misri-appointed-additional-national-security-advisor-for-two-years/article71883151.ece",
+      "ok": true,
+      "seconds": 53
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/telangana/tg-will-seek-hc-judge-led-inquiry-into-ootycyte-case-adluri/article71883137.ece",
+      "ok": true,
+      "seconds": 50
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/karnataka-congress-seeks-review-of-disaster-relief-release-to-states-since-2014-15/article71883974.ece",
+      "ok": true,
+      "seconds": 54
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/tamil-nadu/mekedatu-issue-anbumani-tagore-slam-union-government-for-siding-with-karnataka/article71884107.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: Nadu"
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/telangana/three-youths-held-after-new-year-firecracker-stunt-on-hyderabad-road-goes-viral/article71884475.ece",
+      "ok": true,
+      "seconds": 53
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/saeed-jalili-the-death-of-the-living-martyr/article71883488.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: Western"
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/centre-frames-quality-and-safety-standard-for-school-shoes/article71883805.ece",
+      "ok": true,
+      "seconds": 54
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/colombia-military-kills-31-in-strike-on-drug-trafficking-group/article71884620.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"airstrike in la guajira killed at least 31\", \"in la guajira killed at least 31 people\""
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/vijay-hazare-trophy-beating-good-teams-in-league-phase-important-says-gujarat-skipper/article71884636.ece",
+      "ok": true,
+      "seconds": 110
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/hezbollah-condemns-israeli-american-aggression-against-iran/article71884621.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: Middle, East"
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/bihar/bihar-cm-samrat-choudhary-makes-u-turn-orders-35-reservation-for-women-in-government-jobs-to-be-left-unchanged/article71883957.ece",
+      "ok": true,
+      "seconds": 51
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/telangana/telangana-sir-650-duplicate-triplicate-entries-in-rajendranagar-constituency-cast-a-shadow-over-the-entire-process/article71883522.ece",
+      "ok": false,
+      "error": "these details are not in the source text; leave them out: Pradesh, Congress, Committee"
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/karnataka/pm-modi-distributes-71000-appointment-letters-says-pm-vbry-created-50-lakh-jobs/article71884470.ece",
+      "ok": true,
+      "seconds": 57
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/forecast-of-fresh-snowfall-causes-panic-in-gurez-stranded-locals-urge-govt-to-intensify-evacuation/article71884351.ece",
+      "ok": true,
+      "seconds": 55
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/ladakh/congress-councillors-to-head-drass-nubra-hill-councils-independent-councillor-to-lead-kargil-hill-council/article71884440.ece",
+      "ok": true,
+      "seconds": 112
+    },
+    {
+      "url": "https://www.thehindu.com/news/international/awami-league-alleges-pakistan-isi-role-in-bangladesh-violence-seeks-international-intervention/article71884500.ece",
+      "ok": true,
+      "seconds": 119
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/amit-shah-releases-book-on-sikh-leader-sardar-teja-singh-samundri-highlights-role-in-sgpc-struggle/article71884504.ece",
+      "ok": true,
+      "seconds": 63
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/karan-singh-resigns-from-congress-primary-membership/article71883034.ece",
+      "ok": true,
+      "seconds": 113
+    },
+    {
+      "url": "https://www.thehindu.com/news/national/west-bengal/16-arrested-after-clashes-erupt-in-ranaghat-over-attack-on-christian-families/article71884346.ece",
+      "ok": true,
+      "seconds": 60
+    },
+    {
+      "url": "https://www.thehindu.com/sport/cricket/india-zimbabwe-first-odi-roko-fever-grips-eden-gardens-ahead-of-series-opener/article71883272.ece",
+      "ok": true,
+      "seconds": 61
+    },
+    {
+      "url": "https://www.thehindu.com/business/indias-telecom-sector-gears-up-for-ai-native-shift-and-6g-roadmap-in-2027-coai/article71869894.ece",
+      "ok": false,
+      "error": "these phrases were copied word for word from the source; reword them: \"to grow from 570 million in 2026 to\", \"grow from 570 million in 2026 to 1\", \"from 570 million in 2026 to 1 2\""
+    },
+    {
+      "url": "https://www.thehindu.com/news/cities/bangalore/ik-amitha-the-forgotten-pioneer-of-the-watch-industry-from-karnataka/article71882711.ece",
+      "ok": false,
+      "error": "the summary has 32 words; it must have at least 40"
+    }
+  ]
+}
