@@ -1,0 +1,682 @@
+{
+  "generatedAt": "2027-01-02T21:31:17.394Z",
+  "windowHours": 24,
+  "categories": {
+    "politics": "Politics",
+    "governance": "Policy & Governance",
+    "economy": "Economy & Business",
+    "science-tech": "Science & Tech",
+    "environment": "Environment",
+    "health": "Health",
+    "education": "Education",
+    "sports": "Sports",
+    "world": "World",
+    "india": "India"
+  },
+  "stories": [
+    {
+      "id": "ai-after-missile-debris-fall-on-building-article71882845-ece",
+      "title": "Indian national killed in Dubai after missile debris fall on building",
+      "summary": "The Indian Embassy in Abu Dhabi and the Consulate General of India in Dubai said they are closely monitoring the situation.",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/international/indian-national-killed-in-dubai-after-missile-debris-fall-on-building/article71882845.ece",
+      "image": "https://th-i.thgim.com/public/incoming/iql54q/article71882885.ece/alternates/LANDSCAPE_1200/2026-12-09T041613Z_1659441380_RC2F5KAS0OIY_RTRMADP_3_AVIATION-CONFLICT.JPG",
+      "publishedAt": "2027-01-02T17:07:59.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/indian-national-killed-in-dubai-after-missile-debris-fall-on-building/article71882845.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/dubai-attack-news-live-updates-nad-al-sheba-kuwait-dubai-war-uae-missiles-india-advisory-flights-airspace-iran-war-101798878913655.html"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/world/indian-national-killed-in-dubai-in-nad-al-sheba-area-in-us-iran-war-as-debris-falls-who-was-he-still-not-known-11798869420608.html"
+        },
+        {
+          "name": "Scroll",
+          "url": "https://scroll.in/latest/1098134/updates-us-israel-resume-strikes-on-iran?utm_source=rss&utm_medium=public"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2027/jan/02/eight-countries-hit-after-us-israel-strikes-on-iran"
+        }
+      ],
+      "sourceCount": 6,
+      "score": 2.4283
+    },
+    {
+      "id": "ed-jalili-the-death-of-the-living-martyr-article71883488-ece",
+      "title": "Saeed Jalili: The death of the ‘living martyr’",
+      "summary": "For six years Jalili served as Iran’s chief nuclear negotiator and defended the country’s enrichment rights and ruled out concessions; during this period, tensions rose between Iran and the West; the West piled sanctions on Iran, while Tehran expanded its nuclear enrichment.",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/saeed-jalili-the-death-of-the-living-martyr/article71883488.ece",
+      "image": "https://th-i.thgim.com/public/news/national/tpev44/article71884601.ece/alternates/LANDSCAPE_1200/Saeed_Jalili.jpg",
+      "publishedAt": "2027-01-02T21:06:21.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/world/trump-claims-irans-supreme-leader-mojtaba-khamenei-is-dead-calls-it-a-colossal-military-victory-11798912124590.html"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-clip-iranians-rally-tehran-trump-mojtaba-khamenei-death?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 4,
+      "score": 2.2088
+    },
+    {
+      "id": "cy-cast-a-shadow-over-the-entire-process-article71883522-ece",
+      "title": "Telangana SIR: 650 duplicate & triplicate entries in Rajendranagar constituency cast a shadow over the entire process",
+      "summary": "TPCC cites 650 repeated entries in Rajendranagar alone, including 13 instances of triplicate names, and alleges lapses in enumeration, verification and software scrutiny, seeking an independent inquiry and accountability",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/telangana/telangana-sir-650-duplicate-triplicate-entries-in-rajendranagar-constituency-cast-a-shadow-over-the-entire-process/article71883522.ece",
+      "image": "https://th-i.thgim.com/public/incoming/l2wra2/article71884427.ece/alternates/LANDSCAPE_1200/SIR%20Telangana.jpg",
+      "publishedAt": "2027-01-02T17:32:27.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/telangana/telangana-sir-650-duplicate-triplicate-entries-in-rajendranagar-constituency-cast-a-shadow-over-the-entire-process/article71883522.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9076
+    },
+    {
+      "id": "-national-security-advisor-for-two-years-article71883151-ece",
+      "title": "Vikram Misri appointed Additional National Security Adviser for two-year term",
+      "summary": "Days after he retired as Foreign Secretary, Mr. Misri gets the second seniormost job in the National Security Council Secretariat. Move shows how much he ‘enjoys the trust of PM’, say insiders",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/vikram-misri-appointed-additional-national-security-advisor-for-two-years/article71883151.ece",
+      "image": "https://th-i.thgim.com/public/incoming/t6ntqd/article71883160.ece/alternates/LANDSCAPE_1200/20261216036L.jpg",
+      "publishedAt": "2027-01-02T20:54:21.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/vikram-misri-appointed-additional-national-security-advisor-for-two-years/article71883151.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/vikram-misri-appointed-additional-nsa-for-2-year-term-national-security-advisor-101798884040229.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/ex-foreign-secretary-vikram-misri-is-now-additional-nsa/articleshow/137258392.cms"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/india/meet-vikram-misri-former-foreign-secretary-who-served-three-pms-joins-ajit-doval-s-team-as-additional-nsa-11798890100620.html"
+        }
+      ],
+      "sourceCount": 4,
+      "score": 2.1358
+    },
+    {
+      "id": "gurez-kashmir-third-such-rescue-miracle-101798880615571-html",
+      "title": "Woman pulled out alive from snow in avalanche-hit Gurez, third such rescue miracle",
+      "summary": "A woman was found conscious beneath the snow at GG Sheikh, joining a teenage boy and a child rescued alive in earlier operations.",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/woman-pulled-out-alive-from-snow-in-avalanche-hit-gurez-kashmir-third-such-rescue-miracle-101798880615571.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2027/01/02/1600x900/logo/gurez_gg_sheikh_1798881317089_SpiW_1798881317248_Hgvj_62c6f15e-d545-4bd3-9c2a-f22cda18c608_TkeB.png",
+      "publishedAt": "2027-01-02T19:03:25.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/woman-pulled-out-alive-from-snow-in-avalanche-hit-gurez-kashmir-third-such-rescue-miracle-101798880615571.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/woman-pulled-alive-from-snow-after-6-days-jks-gurez-toll-hits-74-overall-89/articleshow/137257643.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/7-days-buried-in-snow-woman-rescued-alive-in-gurez-as-death-count-hits-78-12543664#publisher=newsstand"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-01-clip-woman-rescued-alive-six-days-after-gurez-avalanche?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 4,
+      "score": 1.9787
+    },
+    {
+      "id": "pital-on-iit-madras-campus-says-director-article71884249-ece",
+      "title": "Medicine-engineering integration project to start this year with building of hospital on IIT-Madras campus, says Director",
+      "summary": "A location within IIT-M campus would be selected soon since having the facility outside the campus would not be practical",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/tamil-nadu/medicine-engineering-integration-project-to-start-this-year-with-building-of-hospital-on-iit-madras-campus-says-director/article71884249.ece",
+      "image": "https://th-i.thgim.com/public/incoming/5uxrtp/article71884433.ece/alternates/LANDSCAPE_1200/DSC_4896.JPG",
+      "publishedAt": "2027-01-02T16:22:49.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/medicine-engineering-integration-project-to-start-this-year-with-building-of-hospital-on-iit-madras-campus-says-director/article71884249.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8844
+    },
+    {
+      "id": "h-sp-says-will-prepare-for-all-403-seats-article71883081-ece",
+      "title": "Stalemate continues in SP-Congress talks over seat-sharing in Uttar Pradesh",
+      "summary": "U.P. Congress in-charge points out that SP’s offer of 44 seats makes no sense as it has completed screening for over 100 seats; State working president says party has made every sacrifice possible for the alliance",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/uttar-pradesh/up-congress-chief-confident-of-auspicious-alliance-with-sp-says-will-prepare-for-all-403-seats/article71883081.ece",
+      "image": "https://th-i.thgim.com/public/incoming/f63n77/article71883090.ece/alternates/LANDSCAPE_1200/20261105306L.jpg",
+      "publishedAt": "2027-01-02T20:15:56.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/uttar-pradesh/up-congress-chief-confident-of-auspicious-alliance-with-sp-says-will-prepare-for-all-403-seats/article71883081.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/no-more-waiting-congress-mp-imran-masood-on-up-poll-preparation-amid-sp-seat-sharing-talks-101798890650001.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/congress-rejects-sps-44-seat-offer-hints-its-keeping-options-open/articleshow/137258174.cms"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.7898
+    },
+    {
+      "id": "at-us-military-says-it-used-against-iran-article71882658-ece",
+      "title": "A look at ‘mother of all bombs’ that U.S. Military says it used against Iran",
+      "summary": "The 21,000-pound munition is considered to be the most powerful non-nuclear bomb in the U.S. military arsenal and is typically carried by a C-130 cargo plane, not a fighter jet or bomber, due to its massive size",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece",
+      "image": "https://th-i.thgim.com/public/incoming/644mna/article71882662.ece/alternates/LANDSCAPE_1200/AP01_02_2027_000038B.jpg",
+      "publishedAt": "2027-01-02T15:20:32.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/world/what-is-mother-of-all-bombs-all-about-the-powerful-non-nuclear-weapon-reportedly-used-by-us-against-iran-11798866735350.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cx7vv79ge32yo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.6982
+    },
+    {
+      "id": "native-shift-and-6g-roadmap-in-2027-coai-article71869894-ece",
+      "title": "India’s telecom sector gears up for AI-native shift and 6G roadmap in 2027: COAI",
+      "summary": "Looking ahead to 2027, the sector was shifting toward 5G Standalone, 5G-Advanced, and AI-native architectures, with 5G subscriptions projected to grow from 570 million in 2026 to 1.2 billion by 2032",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/business/indias-telecom-sector-gears-up-for-ai-native-shift-and-6g-roadmap-in-2027-coai/article71869894.ece",
+      "image": null,
+      "publishedAt": "2027-01-02T15:07:38.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/business/indias-telecom-sector-gears-up-for-ai-native-shift-and-6g-roadmap-in-2027-coai/article71869894.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.861
+    },
+    {
+      "id": "-in-government-jobs-to-be-left-unchanged-article71883957-ece",
+      "title": "Bihar CM Samrat Choudhary makes U-turn, orders 35% reservation for women in government jobs to be left unchanged",
+      "summary": "Earlier, the Bihar Chief Minister had approved a proposal to fill vacant posts reserved for women with male candidates",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/bihar/bihar-cm-samrat-choudhary-makes-u-turn-orders-35-reservation-for-women-in-government-jobs-to-be-left-unchanged/article71883957.ece",
+      "image": "https://th-i.thgim.com/public/incoming/wd8i4e/article71866550.ece/alternates/LANDSCAPE_1200/PTI12_27_2026_000175B.jpg",
+      "publishedAt": "2027-01-02T17:33:52.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/bihar/bihar-cm-samrat-choudhary-makes-u-turn-orders-35-reservation-for-women-in-government-jobs-to-be-left-unchanged/article71883957.ece"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/bihar-reverses-order-to-fill-womens-quota-vacancies-with-men-retains-35-reservation/articleshow/137247738.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/education/bihar-chief-minister-samrat-choudhary-sets-aside-order-allowing-men-to-fill-vacancies-under-35-womens-quota-12542219#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.6781
+    },
+    {
+      "id": "sk-force-to-track-delimitation-exercise-101798895573786-html",
+      "title": "Congress sets up seven-member task force to track delimitation exercise",
+      "summary": "The Lok Sabha Speaker will nominate five MPs representing the state or Union territory concerned, while the speaker of legislative assemblies will nominate five MLAs",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/congress-sets-up-seven-member-task-force-to-track-delimitation-exercise-101798895573786.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2027/01/02/1600x900/logo/The-task-force--constituted-by-Congress-president-_1798895563884_huj4.jpg",
+      "publishedAt": "2027-01-02T13:44:30.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/congress-sets-up-seven-member-task-force-to-track-delimitation-exercise-101798895573786.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/congress-sets-up-national-task-force-on-delimitation-ajay-maken-to-convene-panel/articleshow/137246979.cms"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/congress-forms-task-force-to-monitor-delimitation-exercise-priyanka-gandhi-named-member-12542655#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 3,
+      "score": 1.4956
+    },
+    {
+      "id": "-by-cancer-diagnosis-urges-family-to-bring-boy-back-12543706",
+      "title": "Gujarat Institute Stands By Cancer Diagnosis, Urges Family To Bring Boy Back",
+      "summary": "The institute maintains that its committee found care followed standard medical guidelines and that limb-salvage surgery remains the primary goal.",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.ndtv.com/india-news/gujarat-institute-stands-by-cancer-diagnosis-urges-family-to-bring-boy-back-12543706#publisher=newsstand",
+      "image": "https://c.ndtvimg.com/2027-01/ddxgmfweo_ahmedabad-cancer-doctor_625x300_02_January_27.jpeg",
+      "publishedAt": "2027-01-02T18:29:11.000Z",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/gujarat-institute-stands-by-cancer-diagnosis-urges-family-to-bring-boy-back-12543706#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8233
+    },
+    {
+      "id": "flict-orders-evacuation-near-uk-air-base-article71884531-ece",
+      "title": "Cyprus intercepts aerial threats amid Iran conflict, orders evacuation near U.K. air base",
+      "summary": "Cyprus is the European Union’s easternmost State and the closest to West Asia, ‌lying about 160 km (100 miles) west of the shores of Lebanon and Syria",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/cyprus-intercepts-aerial-threats-amid-iran-conflict-orders-evacuation-near-uk-air-base/article71884531.ece",
+      "image": "https://th-i.thgim.com/public/incoming/v6fmpe/article71884533.ece/alternates/LANDSCAPE_1200/2027-01-02T163238Z_698015569_RC2EKPARR43C_RTRMADP_3_IRAN-CRISIS-CYPRUS.JPG",
+      "publishedAt": "2027-01-02T20:50:03.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/cyprus-intercepts-aerial-threats-amid-iran-conflict-orders-evacuation-near-uk-air-base/article71884531.ece"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/cyprus-says-not-involved-in-war-on-iran-as-uk-bases-face-threats?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4845
+    },
+    {
+      "id": "etters-says-pm-vbry-created-50-lakh-jobs-article71884470-ece",
+      "title": "PM Modi distributes 71,000 appointment letters, says PM-VBRY created 50 lakh jobs",
+      "summary": "The Prime Minister said over 20,000 women were among those receiving appointment letters.",
+      "category": "politics",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/karnataka/pm-modi-distributes-71000-appointment-letters-says-pm-vbry-created-50-lakh-jobs/article71884470.ece",
+      "image": "https://th-i.thgim.com/public/incoming/fk7eil/article71884628.ece/alternates/LANDSCAPE_1200/20270102100L.jpg",
+      "publishedAt": "2027-01-02T20:48:45.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/karnataka/pm-modi-distributes-71000-appointment-letters-says-pm-vbry-created-50-lakh-jobs/article71884470.ece"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/50-lakh-pvt-sector-jobs-created-under-govt-scheme-in-1-5-years-pm-modi/articleshow/137258379.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.4331
+    },
+    {
+      "id": "arn-bridging-neuroscience-and-classrooms-article71821911-ece",
+      "title": "How minds learn: bridging neuroscience and classrooms",
+      "summary": "How minds learn: bridging neuroscience and classrooms",
+      "category": "education",
+      "region": "india",
+      "link": "https://www.thehindu.com/education/how-minds-learn-bridging-neuroscience-and-classrooms/article71821911.ece",
+      "image": "https://th-i.thgim.com/public/incoming/a0yf1g/article71883284.ece/alternates/LANDSCAPE_1200/Gemini_Generated_Image_f2ac6e1415107e3b.png",
+      "publishedAt": "2027-01-02T11:52:22.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/education/how-minds-learn-bridging-neuroscience-and-classrooms/article71821911.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8077
+    },
+    {
+      "id": "ents-permission-for-exploratory-drilling-article71883226-ece",
+      "title": "Mekedatu project: Tamil Nadu Minister condemns Karnataka government’s permission for exploratory drilling",
+      "summary": "Tamil Nadu would not compromise on its rights under any circumstances and would continue to pursue its legal battle against such actions with utmost urgency and intensity, State’s Water Resources Minister N. Anand said",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/tamil-nadu/mekedatu-project-tamil-nadu-minister-condemns-karnataka-governments-permission-for-exploratory-drilling/article71883226.ece",
+      "image": "https://th-i.thgim.com/public/incoming/hqom4t/article71883598.ece/alternates/LANDSCAPE_1200/PTI12_28_2026_000297B.jpg",
+      "publishedAt": "2027-01-02T18:14:33.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/mekedatu-project-tamil-nadu-minister-condemns-karnataka-governments-permission-for-exploratory-drilling/article71883226.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/tamil-nadu-will-not-compromise-on-cauvery-rights-says-tvk-101798893580138.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3936
+    },
+    {
+      "id": "ity-and-safety-standard-for-school-shoes-article71883805-ece",
+      "title": "Centre frames quality and safety standard for school shoes",
+      "summary": "“School shoes are worn for several hours every day, making their durability, comfort and safety important considerations for children’s well-being and consumer protection,” the Ministry said.",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/centre-frames-quality-and-safety-standard-for-school-shoes/article71883805.ece",
+      "image": "https://th-i.thgim.com/public/incoming/y90yq4/article71884683.ece/alternates/LANDSCAPE_1200/iStock-1459402869.jpg",
+      "publishedAt": "2027-01-02T17:54:53.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/centre-frames-quality-and-safety-standard-for-school-shoes/article71883805.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/bis-introduces-india-s-first-national-standard-for-school-shoes-101798893470482.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3831
+    },
+    {
+      "id": "ottest-year-on-record-breaking-a-125-year-temperature-record",
+      "title": "2026 was India's hottest year on record, breaking a 125-year temperature record",
+      "summary": "India recorded its highest annual average temperature in 2026, making the year the hottest since record-keeping began in 1901. Annual rainfall was also 14 per cent below normal. Temperatures were above average throughout the year, from winter to the monsoon and the post-monsoon period.",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.downtoearth.org.in/climate-change/2026-was-indias-hottest-year-on-record-breaking-a-125-year-temperature-record",
+      "image": "https://cf-images.assettype.com/downtoearth/2027-01-02/pdrurn1v/downtoearth-hindi-2027-01-02-lj5pnlrj-043A7877.jpg.avif",
+      "publishedAt": "2027-01-02T17:33:26.000Z",
+      "sources": [
+        {
+          "name": "Down To Earth",
+          "url": "https://www.downtoearth.org.in/climate-change/2026-was-indias-hottest-year-on-record-breaking-a-125-year-temperature-record"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8058
+    },
+    {
+      "id": "iolence-seeks-international-intervention-article71884500-ece",
+      "title": "Awami League alleges Pakistan-ISI role in Bangladesh violence; seeks international intervention",
+      "summary": "ladAt a virtual press conference, senior Awami League leaders alleged that Pakistan was involved in the continuing unrest and claimed to possess evidence to substantiate the charge",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/awami-league-alleges-pakistan-isi-role-in-bangladesh-violence-seeks-international-intervention/article71884500.ece",
+      "image": "https://th-i.thgim.com/public/incoming/g1e8np/article71884616.ece/alternates/LANDSCAPE_1200/2027-01-02T085000Z_1067736866_RC27KPAC1YFZ_RTRMADP_3_BANGLADESH-POLITICS-VIOLENCE.JPG",
+      "publishedAt": "2027-01-02T17:21:20.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/awami-league-alleges-pakistan-isi-role-in-bangladesh-violence-seeks-international-intervention/article71884500.ece"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-bangladesh-six-killed-hasina-gopalganj-clashes?traffic_source=rss"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3655
+    },
+    {
+      "id": "sion-seeks-cooling-off-period-for-judges-article71883595-ece",
+      "title": "Lawyers’ body opposes Justice Sharma heading Delimitation Commission, seeks cooling-off period for judges",
+      "summary": "A representation by the Lawyers’ Association for Constitution says Justice Sharma’s acceptance of the post a month after he demitted office has dented public confidence in the judiciary",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/lawyers-body-opposes-justice-sharma-heading-delimitation-commission-seeks-cooling-off-period-for-judges/article71883595.ece",
+      "image": "https://th-i.thgim.com/public/incoming/4slbwj/article71883945.ece/alternates/LANDSCAPE_1200/20261231077L.jpg",
+      "publishedAt": "2027-01-02T16:38:48.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/lawyers-body-opposes-justice-sharma-heading-delimitation-commission-seeks-cooling-off-period-for-judges/article71883595.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/lawyers-body-objects-to-justice-sharma-s-appointment-as-delimitation-commission-chairperson-101798872706623.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3441
+    },
+    {
+      "id": "-and-the-importance-of-partner-treatment-article71864806-ece",
+      "title": "Why do vaginal infections recur and the importance of partner treatment",
+      "summary": "Changes in the vaginal microbiome, incorrect diagnoses and reduced susceptibility to antifungal medicines can contribute to recurring symptoms",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.thehindu.com/sci-tech/health/why-do-vaginal-infections-recur-and-the-importance-of-partner-treatment/article71864806.ece",
+      "image": "https://th-i.thgim.com/public/incoming/xfn253/article71864829.ece/alternates/LANDSCAPE_1200/Vaginal_candidiasis_Gram_stain.jpg",
+      "publishedAt": "2027-01-02T11:32:04.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sci-tech/health/why-do-vaginal-infections-recur-and-the-importance-of-partner-treatment/article71864806.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.8027
+    },
+    {
+      "id": "s-in-jammu-and-kashmir-for-next-24-hours-article71884413-ece",
+      "title": "Avalanche warning issued for 13 districts in Jammu and Kashmir for next 24 hours",
+      "summary": "A 'high-level' avalanche warning has been issued for four districts, while six districts have a 'moderate-level' warning, and three have a 'low-level' warning",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-warning-issued-for-13-districts-in-jammu-and-kashmir-for-next-24-hours/article71884413.ece",
+      "image": "https://th-i.thgim.com/public/incoming/zaeir5/article71884469.ece/alternates/LANDSCAPE_1200/20270102629L.jpg",
+      "publishedAt": "2027-01-02T16:20:42.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/avalanche-warning-issued-for-13-districts-in-jammu-and-kashmir-for-next-24-hours/article71884413.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/avalanche-warning-issued-for-13-districts-of-jammu-and-kashmir-for-next-24-hours-101798902230295.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3352
+    },
+    {
+      "id": "assistance-for-advocates-stranded-in-uae-article71884045-ece",
+      "title": "Supreme Court bar body seeks evacuation, consular assistance for advocates stranded in UAE",
+      "summary": "SCAORA writes to Foreign Secretary Pavan Kapoor, urging the MEA to coordinate with Indian missions in Abu Dhabi and Dubai and facilitate the safe return of advocates and their families amid regional tensions and flight disruptions",
+      "category": "governance",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/supreme-court-bar-body-seeks-evacuation-consular-assistance-for-advocates-stranded-in-uae/article71884045.ece",
+      "image": "https://th-i.thgim.com/public/incoming/o9vvfm/article71884356.ece/alternates/LANDSCAPE_1200/2024-06-15T181039Z_1141618638_RC2SB8ADL2EX_RTRMADP_3_UKRAINE-CRISIS-SUMMIT.JPG",
+      "publishedAt": "2027-01-02T15:51:17.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/supreme-court-bar-body-seeks-evacuation-consular-assistance-for-advocates-stranded-in-uae/article71884045.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/sc-bar-body-writes-to-mea-seeks-evacuation-consular-assistance-for-advocates-stranded-in-uae-101798890536915.html"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.3212
+    },
+    {
+      "id": "igation-into-leaked-customer-data-widens-11798901044604-html",
+      "title": "SBI data breach: Maharashtra Cyber arrests second suspect as investigation into leaked customer data widens",
+      "summary": "Maharashtra Cyber has arrested a second suspect in the alleged theft and circulation of 3.75 lakh SBI customer records. Investigators are examining Telegram links, seized devices and a possible wider network involved in sharing the data.",
+      "category": "science-tech",
+      "region": "india",
+      "link": "https://www.livemint.com/news/india/sbi-data-breach-maharashtra-cyber-arrests-second-suspect-as-investigation-into-leaked-customer-data-widens-11798901044604.html",
+      "image": "https://www.livemint.com/lm-img/img/2027/01/02/1600x900/logo/SBI_Data_Breach_Alert_1798901954714_KUAU_1798901954903_x6iW_45f888bf-1f49-4df5-bfda-0fc2e92db6b4_pH0d.png",
+      "publishedAt": "2027-01-02T15:01:26.000Z",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/india/sbi-data-breach-maharashtra-cyber-arrests-second-suspect-as-investigation-into-leaked-customer-data-widens-11798901044604.html"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.7956
+    },
+    {
+      "id": "ions-erupt-in-west-asia-and-gulf-region-101798883360456-html",
+      "title": "Iran-US war: MEA sets up 24x7 special control room as tensions erupt in West Asia and Gulf region",
+      "summary": "MEA on Saturday set up a 24x7 Control Room as fresh Israel-US strikes against Iran escalated tensions in West Asia and the Gulf region.",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.hindustantimes.com/india-news/iranus-war-mea-sets-up-24x7-special-control-room-as-tensions-erupt-in-west-asia-and-gulf-region-101798883360456.html",
+      "image": "https://www.hindustantimes.com/ht-img/img/2027/01/02/1600x900/logo/Ministry_of_External_Affairs_1798883709743_gaEY_1798883709903_k0nq_83b2f9d9-9cde-438b-96ad-5231185925d6_itaN.jpg",
+      "publishedAt": "2027-01-02T10:53:49.000Z",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/iranus-war-mea-sets-up-24x7-special-control-room-as-tensions-erupt-in-west-asia-and-gulf-region-101798883360456.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/west-asia-conflict-india-sets-up-24x7-mea-control-room-for-assistance-to-citizens/articleshow/137246256.cms"
+        }
+      ],
+      "sourceCount": 2,
+      "score": 1.094
+    },
+    {
+      "id": "-condemn-joint-israel-us-strikes-on-iran-article71884713-ece",
+      "title": "J&K parties, leaders condemn joint Israel-U.S. strikes on Iran",
+      "summary": "Leaders call out strikes on places of worship and killing of civilians as deeply disturbing",
+      "category": "world",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-parties-leaders-condemn-joint-israel-us-strikes-on-iran/article71884713.ece",
+      "image": "https://th-i.thgim.com/public/incoming/xeiqy4/article71884747.ece/alternates/LANDSCAPE_1200/PTI12_02_2026_000177B.jpg",
+      "publishedAt": "2027-01-02T20:00:53.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-parties-leaders-condemn-joint-israel-us-strikes-on-iran/article71884713.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9625
+    },
+    {
+      "id": "-son-granted-two-day-bail-to-attend-mothers-funeral-12543426",
+      "title": "Asaram's Son Granted Two-Day Bail To Attend Mother's Funeral",
+      "summary": "Laxmi Devi passed away at around 5 pm at a private hospital in Vadodara following cardiac illness after roughly 10 days of hospitalisation.",
+      "category": "health",
+      "region": "india",
+      "link": "https://www.ndtv.com/india-news/asarams-son-granted-two-day-bail-to-attend-mothers-funeral-12543426#publisher=newsstand",
+      "image": "https://c.ndtvimg.com/2025-06/f4u5vchg_asaram-babu-and-narayan-sai_625x300_23_June_25.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+      "publishedAt": "2027-01-02T16:57:07.000Z",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/asarams-son-granted-two-day-bail-to-attend-mothers-funeral-12543426#publisher=newsstand"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.7949
+    },
+    {
+      "id": "barimala-temple-open-throughout-the-year-article71881300-ece",
+      "title": "Plea seeks directive to keep Sabarimala temple open throughout the year",
+      "summary": "The plea cites the need to prevent overcrowding at the temple during the annual pilgrimage season",
+      "category": "india",
+      "region": "india",
+      "link": "https://www.thehindu.com/news/national/kerala/plea-seeks-directive-to-keep-sabarimala-temple-open-throughout-the-year/article71881300.ece",
+      "image": "https://th-i.thgim.com/public/incoming/283cwc/article71884558.ece/alternates/LANDSCAPE_1200/20270102554L.jpg",
+      "publishedAt": "2027-01-02T19:54:22.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/kerala/plea-seeks-directive-to-keep-sabarimala-temple-open-throughout-the-year/article71881300.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9599
+    },
+    {
+      "id": "donroe-doctrine-history-repeating-itself-article71884594-ece",
+      "title": "Donroe Doctrine | History repeating itself",
+      "summary": "The U.S. under President Donald Trump resorts to unilateral militarism and crony capitalism to re-establish American hegemony in the Western Hemisphere, but Latin America’s response has been divided",
+      "category": "world",
+      "region": "world",
+      "link": "https://www.thehindu.com/news/international/donroe-doctrine-history-repeating-itself/article71884594.ece",
+      "image": "https://th-i.thgim.com/public/incoming/wff41j/article71884590.ece/alternates/LANDSCAPE_1200/AP01_02_2027_000006B.jpg",
+      "publishedAt": "2027-01-02T19:40:55.000Z",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/international/donroe-doctrine-history-repeating-itself/article71884594.ece"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.9546
+    },
+    {
+      "id": "odiversity-farm-with-350-plant-varieties-11798900003615-html",
+      "title": "Bengaluru techie quits IT job at 41, turns 13 acres near Magadi into biodiversity farm with 350 plant varieties",
+      "summary": "Srivathsa Govindaraju was drawn back to agriculture by his early connection to his native village, Borasandra, in Sira Taluk of Karnataka’s Tumakuru district",
+      "category": "environment",
+      "region": "india",
+      "link": "https://www.livemint.com/news/trends/bengaluru-techie-quits-it-job-at-41-turns-13-acres-near-magadi-into-biodiversity-farm-with-350-plant-varieties-11798900003615.html",
+      "image": "https://www.livemint.com/lm-img/img/2027/01/02/1600x900/logo/Gemini_Generated_Image_47788c69c9dc7465_1798900387_1798900402017_2Thf_1798900402162_ZHhZ_07a15d15-b5cd-432d-a64f-c70c4ce7c01b_KH4P.png",
+      "publishedAt": "2027-01-02T14:50:32.000Z",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/news/trends/bengaluru-techie-quits-it-job-at-41-turns-13-acres-near-magadi-into-biodiversity-farm-with-350-plant-varieties-11798900003615.html"
+        }
+      ],
+      "sourceCount": 1,
+      "score": 0.7926
+    }
+  ]
+}
